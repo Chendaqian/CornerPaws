@@ -1,0 +1,26 @@
+{
+  "name": "Xavier",
+  "description": "Vampire bat",
+  "tags": [
+    "pixel art",
+    "bat",
+    "halloween"
+  ],
+  "speed": 3,
+  "scale": 2.0,
+  "visibility": "public",
+  "iconLength": 4,
+  "iconSpeed": 0.2,
+  "idleLength": 4,
+  "idleSpeed": 0.2,
+  "walkLength": 4,
+  "walkSpeed": 0.2,
+  "runLength": 4,
+  "runSpeed": 0.3,
+  "petLength": 4,
+  "petSpeed": 0.2,
+  "dragLength": 3,
+  "dragSpeed": 0.15,
+  "fallLength": 4,
+  "fallSpeed": 0.3
+}

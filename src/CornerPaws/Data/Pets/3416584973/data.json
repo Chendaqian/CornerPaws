@@ -1,0 +1,27 @@
+{
+  "name": "Edgar",
+  "description": "A duplicate of Poe, for your raven-flocking pleasure! Smaller and faster than Poe.",
+  "visibility": "public",
+  "speed": 2,
+  "scale": 1.9,
+  "tags": [
+    "Raven",
+    "Crow",
+    "Duplicate",
+    "Poe"
+  ],
+  "iconLength": 12,
+  "iconSpeed": 0.5,
+  "idleLength": 12,
+  "idleSpeed": 0.3,
+  "walkLength": 16,
+  "walkSpeed": 0.3,
+  "runLength": 6,
+  "runSpeed": 0.4,
+  "petLength": 12,
+  "petSpeed": 0.5,
+  "dragLength": 16,
+  "dragSpeed": 0.6,
+  "fallLength": 4,
+  "fallSpeed": 0.2
+}

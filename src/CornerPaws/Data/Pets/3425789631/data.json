@@ -1,0 +1,25 @@
+{
+  "name": "Kirby",
+  "description": "*made for personal use - only walking and idle animations*",
+  "visibility": "public",
+  "speed": 1,
+  "scale": 2.0,
+  "tags": [
+    "Pet",
+    "Pixel Art"
+  ],
+  "iconLength": 10,
+  "iconSpeed": 0.2,
+  "idleLength": 26,
+  "idleSpeed": 0.1,
+  "walkLength": 10,
+  "walkSpeed": 0.2,
+  "runLength": 10,
+  "runSpeed": 0.2,
+  "petLength": 10,
+  "petSpeed": 0.2,
+  "dragLength": 16,
+  "dragSpeed": 0.15,
+  "fallLength": 10,
+  "fallSpeed": 0.2
+}

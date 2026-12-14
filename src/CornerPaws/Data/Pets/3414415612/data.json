@@ -1,0 +1,25 @@
+{
+  "name": "Talepoux",
+  "description": "Smart fox",
+  "visibility": "public",
+  "speed": 4,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "fox"
+  ],
+  "iconLength": 8,
+  "iconSpeed": 0.3,
+  "idleLength": 8,
+  "idleSpeed": 0.3,
+  "walkLength": 15,
+  "walkSpeed": 0.65,
+  "runLength": 7,
+  "runSpeed": 0.45,
+  "petLength": 22,
+  "petSpeed": 0.7,
+  "dragLength": 7,
+  "dragSpeed": 0.3,
+  "fallLength": 7,
+  "fallSpeed": 0.6
+}

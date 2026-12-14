@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build and verify release version
+        id: version
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($architecture in 'x86', 'x64') {
+              dotnet build src/CornerPaws.sln -c Release "-p:Platform=$architecture" --nologo -v:minimal
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+              $version = & ./scripts/Get-ReleaseVersion.ps1 -AssemblyPath "./src/CornerPaws/bin/$architecture/Release/net8.0-windows/win-$architecture/CornerPaws.dll"
+              if ($env:GITHUB_REF_NAME -cnotin @($version, "v$version")) {
+                  throw "标签 $env:GITHUB_REF_NAME 与 $architecture 程序集版本 $version 不一致。"
+              }
+          }
+          "version=$version" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding UTF8
+
+      - name: Read changelog
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $notes = & ./scripts/Get-ReleaseNotes.ps1 -Version $env:RELEASE_VERSION
+          $notes | Set-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'cornerpaws-release-notes.md') -Encoding UTF8
+
+      - name: Run tests
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($architecture in 'x86', 'x64') {
+              dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj --no-build -c Release --arch $architecture "-p:Platform=$architecture"
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Package Windows x86 and x64 ZIPs
+        id: package
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $artifacts = & ./scripts/Publish-Artifacts.ps1 -ExpectedVersion $env:RELEASE_VERSION -NoLaunch
+          foreach ($artifact in $artifacts) {
+              $archivePath = "$($artifact.Path).zip"
+              Compress-Archive -Path (Join-Path $artifact.Path '*') -DestinationPath $archivePath -Force
+              "$($artifact.Architecture)=$archivePath" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding UTF8
+          }
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3.0.5
+        with:
+          name: v${{ steps.version.outputs.version }}
+          body_path: ${{ runner.temp }}/cornerpaws-release-notes.md
+          files: |
+            ${{ steps.package.outputs.x86 }}
+            ${{ steps.package.outputs.x64 }}
+          fail_on_unmatched_files: true
+          overwrite_files: true

@@ -1,0 +1,25 @@
+{
+  "name": "Cooper",
+  "description": "Racoon",
+  "visibility": "public",
+  "speed": 4,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "racoon"
+  ],
+  "iconLength": 8,
+  "iconSpeed": 0.4,
+  "idleLength": 8,
+  "idleSpeed": 0.4,
+  "walkLength": 8,
+  "walkSpeed": 0.3,
+  "runLength": 8,
+  "runSpeed": 0.4,
+  "petLength": 6,
+  "petSpeed": 0.3,
+  "dragLength": 3,
+  "dragSpeed": 0.3,
+  "fallLength": 8,
+  "fallSpeed": 0.6
+}

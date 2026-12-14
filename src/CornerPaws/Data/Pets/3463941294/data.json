@@ -1,0 +1,22 @@
+{
+  "name": "lil fox",
+  "description": "",
+  "visibility": "public",
+  "speed": 1,
+  "scale": 2.0,
+  "tags": [],
+  "iconLength": 8,
+  "iconSpeed": 0.4,
+  "idleLength": 10,
+  "idleSpeed": 0.5,
+  "walkLength": 10,
+  "walkSpeed": 0.5,
+  "runLength": 8,
+  "runSpeed": 0.4,
+  "petLength": 8,
+  "petSpeed": 0.4,
+  "dragLength": 8,
+  "dragSpeed": 0.4,
+  "fallLength": 8,
+  "fallSpeed": 0.4
+}

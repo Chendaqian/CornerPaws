@@ -1,0 +1,25 @@
+{
+  "name": "Soca",
+  "description": "Forest turtle",
+  "visibility": "public",
+  "speed": 1,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "turtle"
+  ],
+  "iconLength": 5,
+  "iconSpeed": 0.15,
+  "idleLength": 5,
+  "idleSpeed": 0.15,
+  "walkLength": 3,
+  "walkSpeed": 0.15,
+  "runLength": 3,
+  "runSpeed": 0.25,
+  "petLength": 4,
+  "petSpeed": 0.15,
+  "dragLength": 4,
+  "dragSpeed": 0.1,
+  "fallLength": 5,
+  "fallSpeed": 0.5
+}

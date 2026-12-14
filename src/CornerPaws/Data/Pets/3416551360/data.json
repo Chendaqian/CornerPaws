@@ -1,0 +1,26 @@
+{
+  "name": "Greg",
+  "description": "A recolour of Cooper to turn them into a red panda :D",
+  "visibility": "public",
+  "speed": 1,
+  "scale": 5.0,
+  "tags": [
+    "pixel art",
+    "red panda",
+    "pet"
+  ],
+  "iconLength": 8,
+  "iconSpeed": 0.25,
+  "idleLength": 8,
+  "idleSpeed": 0.25,
+  "walkLength": 8,
+  "walkSpeed": 0.25,
+  "runLength": 8,
+  "runSpeed": 0.35,
+  "petLength": 8,
+  "petSpeed": 0.4,
+  "dragLength": 3,
+  "dragSpeed": 0.25,
+  "fallLength": 8,
+  "fallSpeed": 0.3
+}

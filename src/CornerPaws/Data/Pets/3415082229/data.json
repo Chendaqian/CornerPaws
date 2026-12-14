@@ -1,0 +1,25 @@
+{
+  "name": "Spike",
+  "description": "Tiny forest critter",
+  "visibility": "public",
+  "speed": 3,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "hedgehod"
+  ],
+  "iconLength": 20,
+  "iconSpeed": 0.5,
+  "idleLength": 20,
+  "idleSpeed": 0.3,
+  "walkLength": 8,
+  "walkSpeed": 0.3,
+  "runLength": 3,
+  "runSpeed": 0.35,
+  "petLength": 22,
+  "petSpeed": 0.5,
+  "dragLength": 2,
+  "dragSpeed": 0.2,
+  "fallLength": 4,
+  "fallSpeed": 0.4
+}

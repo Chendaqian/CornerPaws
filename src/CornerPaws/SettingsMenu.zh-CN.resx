@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>设置分类</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="Pets" xml:space="preserve">
+    <value>宠物</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Startup" xml:space="preserve">
+    <value>登录时自动启动</value>
+  </data>
+  <data name="StartupHint" xml:space="preserve">
+    <value>登录 Windows 后自动运行 CornerPaws。</value>
+  </data>
+  <data name="AlwaysOnTop" xml:space="preserve">
+    <value>宠物置顶</value>
+  </data>
+  <data name="AlwaysOnTopHint" xml:space="preserve">
+    <value>让宠物显示在其他窗口和任务栏前面。</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>显示语言</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>切换后即可预览，保存后下次启动时生效。</value>
+  </data>
+  <data name="PetScale" xml:space="preserve">
+    <value>默认大小</value>
+  </data>
+  <data name="PetScaleHint" xml:space="preserve">
+    <value>大小为 1～10 倍。速度、大小和交互模式会即时生效并自动保存。</value>
+  </data>
+  <data name="UseDefaultSize" xml:space="preserve">
+    <value>跟随默认</value>
+  </data>
+  <data name="VerticalOffset" xml:space="preserve">
+    <value>垂直位置</value>
+  </data>
+  <data name="VerticalOffsetHint" xml:space="preserve">
+    <value>置顶时设为 0 可与底部任务栏下沿对齐。</value>
+  </data>
+  <data name="WalkingBoundary" xml:space="preserve">
+    <value>活动范围</value>
+  </data>
+  <data name="WalkingBoundaryHint" xml:space="preserve">
+    <value>拖动手柄设置范围，其他屏幕按宽度等比例调整。</value>
+  </data>
+  <data name="BoundaryEdit" xml:space="preserve">
+    <value>调整</value>
+  </data>
+  <data name="BoundaryDone" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Avoidance" xml:space="preserve">
+    <value>躲避距离</value>
+  </data>
+  <data name="AvoidanceHint" xml:space="preserve">
+    <value>躲避模式下，鼠标进入此范围时宠物会跑开（50～250 像素）。</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>已保存更改</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ResetPrompt" xml:space="preserve">
+    <value>要恢复默认设置和默认宠物吗？点击「应用」或「保存」后生效。</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>无法读取或迁移设置，本次启动将使用默认值。</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>保存设置失败</value>
+  </data>
+  <data name="Friendly" xml:space="preserve">
+    <value>友好模式</value>
+  </data>
+  <data name="Displays" xml:space="preserve">
+    <value>显示器</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>显示器</value>
+  </data>
+  <data name="MainDisplay" xml:space="preserve">
+    <value>主屏</value>
+  </data>
+  <data name="DisplayMode" xml:space="preserve">
+    <value>活动屏幕</value>
+  </data>
+  <data name="DisplayModeHint" xml:space="preserve">
+    <value>点击屏幕切换启用状态。蓝色表示已启用。</value>
+  </data>
+  <data name="Primary" xml:space="preserve">
+    <value>仅主显示器</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>指定显示器</value>
+  </data>
+  <data name="Roam" xml:space="preserve">
+    <value>跨屏漫游</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自动分配</value>
+  </data>
+  <data name="DisplayUnavailable" xml:space="preserve">
+    <value>屏幕不可用（临时自动分配）</value>
+  </data>
+  <data name="KeepDisplay" xml:space="preserve">
+    <value>至少启用一块屏幕</value>
+  </data>
+  <data name="HideFullscreen" xml:space="preserve">
+    <value>全屏时隐藏宠物</value>
+  </data>
+  <data name="HideFullscreenHint" xml:space="preserve">
+    <value>只隐藏全屏应用所在屏幕的宠物，退出全屏后自动恢复。</value>
+  </data>
+  <data name="Assignment" xml:space="preserve">
+    <value>宠物所在屏幕</value>
+  </data>
+  <data name="AssignmentHint" xml:space="preserve">
+    <value>选择固定屏幕后，宠物会留在该屏幕。自动分配的宠物可在漫游模式下跨屏。</value>
+  </data>
+  <data name="Interaction" xml:space="preserve">
+    <value>交互模式</value>
+  </data>
+  <data name="InteractionHint" xml:space="preserve">
+    <value>左键拖动或甩出，右键抚摸。躲避模式下宠物会避开鼠标，观赏模式可穿透。</value>
+  </data>
+  <data name="Avoid" xml:space="preserve">
+    <value>躲避模式</value>
+  </data>
+  <data name="Observe" xml:space="preserve">
+    <value>观赏模式</value>
+  </data>
+  <data name="Speed" xml:space="preserve">
+    <value>速度</value>
+  </data>
+  <data name="PetScaleColumn" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="ForceBoundary" xml:space="preserve">
+    <value>强制活动边界</value>
+  </data>
+  <data name="ForceBoundaryHint" xml:space="preserve">
+    <value>关闭后，宠物躲避或被拖动时可暂时越界，随后自行返回。</value>
+  </data>
+  <data name="ActivePets" xml:space="preserve">
+    <value>已选宠物</value>
+  </data>
+  <data name="SlotHint" xml:space="preserve">
+    <value>拖动可排序，点击可移除。从列表拖入宠物可替换。</value>
+  </data>
+  <data name="EmptySlot" xml:space="preserve">
+    <value>空位</value>
+  </data>
+  <data name="Behavior" xml:space="preserve">
+    <value>行为</value>
+  </data>
+  <data name="Catalog" xml:space="preserve">
+    <value>宠物列表</value>
+  </data>
+  <data name="AllPets" xml:space="preserve">
+    <value>全部宠物</value>
+  </data>
+  <data name="CatalogHint" xml:space="preserve">
+    <value>单击添加，双击已选宠物可移除。最多 12 只。</value>
+  </data>
+  <data name="FullSlots" xml:space="preserve">
+    <value>已选满，拖动可替换</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>版本更新</value>
+  </data>
+  <data name="UpdateHint" xml:space="preserve">
+    <value>从 GitHub 获取 CornerPaws 的最新正式版信息。</value>
+  </data>
+  <data name="Releases" xml:space="preserve">
+    <value>在 GitHub 查看发布记录</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>正在检查最新版本…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>检查更新失败，请稍后重试或前往 GitHub 查看发布记录。</value>
+  </data>
+  <data name="NoRelease" xml:space="preserve">
+    <value>暂未找到公开发布的版本。</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>你使用的已是最新版本。</value>
+  </data>
+  <data name="NewRelease" xml:space="preserve">
+    <value>发现新版本</value>
+  </data>
+  <data name="OpenRelease" xml:space="preserve">
+    <value>是否打开下载页面？</value>
+  </data>
+  <data name="OpenFailed" xml:space="preserve">
+    <value>无法打开以下链接。</value>
+  </data>
+  <data name="ProjectInfo" xml:space="preserve">
+    <value>项目信息</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>开发者　Chendaqian</value>
+  </data>
+  <data name="PetArtwork" xml:space="preserve">
+    <value>宠物素材来源</value>
+  </data>
+  <data name="SteamWorkshop" xml:space="preserve">
+    <value>Steam 创意工坊</value>
+  </data>
+  <data name="Libraries" xml:space="preserve">
+    <value>开源依赖</value>
+  </data>
+  <data name="CreativeCommons" xml:space="preserve">
+    <value>查看 CC BY 4.0 许可说明</value>
+  </data>
+  <data name="JsonLicense" xml:space="preserve">
+    <value>查看 Newtonsoft.Json 的 MIT 许可证</value>
+  </data>
+  <data name="AiDisclosure" xml:space="preserve">
+    <value>查看猫爪图标使用的 AI 生成标识说明</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="Theme" xml:space="preserve"><value>外观主题</value></data>
+  <data name="ThemeHint" xml:space="preserve"><value>设置窗口和托盘菜单使用相同的主题。</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>浅色</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>深色</value></data>
+</root>

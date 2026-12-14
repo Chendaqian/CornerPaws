@@ -1,0 +1,25 @@
+{
+  "name": "Niko",
+  "description": "White Labrador Retriever",
+  "visibility": "public",
+  "speed": 5,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "dog"
+  ],
+  "iconLength": 5,
+  "iconSpeed": 0.25,
+  "idleLength": 5,
+  "idleSpeed": 0.25,
+  "walkLength": 8,
+  "walkSpeed": 0.4,
+  "runLength": 6,
+  "runSpeed": 0.35,
+  "petLength": 6,
+  "petSpeed": 0.3,
+  "dragLength": 4,
+  "dragSpeed": 0.3,
+  "fallLength": 5,
+  "fallSpeed": 0.6
+}

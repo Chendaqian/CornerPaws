@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<ApplicationIcon>Resources\app.ico</ApplicationIcon>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<Version>1.0.0</Version>
+		<NeutralLanguage>en</NeutralLanguage>
+		<Platforms>AnyCPU;x86;x64</Platforms>
+		<RuntimeIdentifier Condition="'$(Platform)' == 'x86'">win-x86</RuntimeIdentifier>
+		<RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+		<PackageProjectUrl>https://github.com/Chendaqian/CornerPaws</PackageProjectUrl>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="2.0.1" />
+		<PackageReference Include="BouncyCastle.Cryptography" Version="2.4.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<InternalsVisibleTo Include="CornerPaws.Tests" />
+		<Resource Include="Resources\*.png;Resources\app.ico" />
+		<EmbeddedResource Include="Data\Data.json;Data\WorkshopPets.json;Data\VSCodePets\index.json" />
+		<Content Include="Data\VSCodePets\**\*.gif;Data\VSCodePets\**\*.txt;Data\VSCodePets\finley\LICENSE;Data\VSCodePets\CREDITS.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<Content Include="Data\Pets\**\*.json;Data\Pets\**\*.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+</Project>

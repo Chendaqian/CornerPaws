@@ -1,0 +1,25 @@
+{
+  "name": "EggSheeran",
+  "description": "",
+  "visibility": "public",
+  "speed": 2,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "chicken"
+  ],
+  "iconLength": 4,
+  "iconSpeed": 0.2,
+  "idleLength": 9,
+  "idleSpeed": 0.2,
+  "walkLength": 8,
+  "walkSpeed": 0.25,
+  "runLength": 4,
+  "runSpeed": 0.3,
+  "petLength": 8,
+  "petSpeed": 0.4,
+  "dragLength": 3,
+  "dragSpeed": 0.0,
+  "fallLength": 5,
+  "fallSpeed": 5.0
+}

@@ -1,0 +1,10 @@
+<Window x:Class="CornerPaws.Views.PetOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:CornerPaws.Views.Controls"
+        Title="CornerPaws" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False"
+        ShowActivated="False" Topmost="True" Focusable="False" Left="0"
+        MouseLeftButtonDown="OnPress" MouseLeftButtonUp="OnRelease" MouseRightButtonUp="OnPetClick" MouseMove="OnMove">
+    <controls:PetCanvas x:Name="Surface" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+</Window>

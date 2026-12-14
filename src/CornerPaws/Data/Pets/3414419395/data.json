@@ -1,0 +1,25 @@
+{
+  "name": "Twinkletoes",
+  "description": "Santa's right hand",
+  "visibility": "public",
+  "speed": 3,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "christmas"
+  ],
+  "iconLength": 21,
+  "iconSpeed": 0.4,
+  "idleLength": 21,
+  "idleSpeed": 0.4,
+  "walkLength": 9,
+  "walkSpeed": 0.3,
+  "runLength": 6,
+  "runSpeed": 0.4,
+  "petLength": 19,
+  "petSpeed": 0.45,
+  "dragLength": 3,
+  "dragSpeed": 0.4,
+  "fallLength": 4,
+  "fallSpeed": 0.4
+}

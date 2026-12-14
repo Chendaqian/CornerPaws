@@ -1,0 +1,25 @@
+{
+  "name": "ChiChi",
+  "desc": "",
+  "tags": [
+    "pixel art",
+    "chinchila"
+  ],
+  "speed": 4,
+  "scale": 2.0,
+  "visibility": "public",
+  "iconLength": 5,
+  "iconSpeed": 0.2,
+  "idleLength": 5,
+  "idleSpeed": 0.2,
+  "walkLength": 3,
+  "walkSpeed": 0.2,
+  "runLength": 3,
+  "runSpeed": 0.225,
+  "petLength": 8,
+  "petSpeed": 0.2,
+  "dragLength": 4,
+  "dragSpeed": 0,
+  "fallLength": 4,
+  "fallSpeed": 4.0
+}

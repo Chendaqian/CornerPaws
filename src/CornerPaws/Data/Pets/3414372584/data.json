@@ -1,0 +1,26 @@
+{
+  "name": "Capy",
+  "description": "First Pal ever!",
+  "visibility": "public",
+  "speed": 3,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "capybara",
+    "capy"
+  ],
+  "iconLength": 4,
+  "iconSpeed": 0.2,
+  "idleLength": 4,
+  "idleSpeed": 0.2,
+  "walkLength": 4,
+  "walkSpeed": 0.2,
+  "runLength": 4,
+  "runSpeed": 0.3,
+  "petLength": 4,
+  "petSpeed": 0.2,
+  "dragLength": 2,
+  "dragSpeed": 0.2,
+  "fallLength": 4,
+  "fallSpeed": 0.25
+}

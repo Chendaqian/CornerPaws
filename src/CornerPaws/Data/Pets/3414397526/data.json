@@ -1,0 +1,25 @@
+{
+  "name": "Oranz",
+  "description": "German Shepherd",
+  "visibility": "public",
+  "speed": 5,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "dog"
+  ],
+  "iconLength": 5,
+  "iconSpeed": 0.25,
+  "idleLength": 5,
+  "idleSpeed": 0.25,
+  "walkLength": 8,
+  "walkSpeed": 0.4,
+  "runLength": 6,
+  "runSpeed": 0.5,
+  "petLength": 7,
+  "petSpeed": 0.25,
+  "dragLength": 4,
+  "dragSpeed": 0.25,
+  "fallLength": 4,
+  "fallSpeed": 0.4
+}

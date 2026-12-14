@@ -1,0 +1,802 @@
+{
+  "3414166175": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Ajs",
+        "desc": "A lively husky with a brisk, bouncy trot."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "阿吉",
+        "desc": "步子轻快的哈士奇，总像是刚听见出门的口令。"
+      }
+    }
+  ],
+  "3414371515": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Bruno",
+        "desc": "A brown bear who takes a quiet stroll between naps."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "布鲁诺",
+        "desc": "憨厚的棕熊，睡醒了就出来散散步。"
+      }
+    }
+  ],
+  "3414384645": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Chuck",
+        "desc": "A quick little squirrel from the woods."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "查克",
+        "desc": "从林子里跑来的小松鼠，动作格外敏捷。"
+      }
+    }
+  ],
+  "3414391488": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Giggles",
+        "desc": "A smiling gingerbread cookie with a little holiday cheer."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "姜饼仔",
+        "desc": "笑眯眯的姜饼人，把节日的甜香带到桌面。"
+      }
+    }
+  ],
+  "3414394164": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Jack-o’-lantern",
+        "desc": "A carved pumpkin that lights up Halloween night."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "南瓜灯",
+        "desc": "顶着笑脸的小南瓜灯，点亮万圣节的夜晚。"
+      }
+    }
+  ],
+  "3414410202": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Snowman",
+        "desc": "A cheerful snowman ready for a winter walk."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小雪人",
+        "desc": "围好围巾的小雪人，正准备出门逛逛。"
+      }
+    }
+  ],
+  "3414413443": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Spooks",
+        "desc": "A little ghost who drifts quietly along the desktop."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小幽灵",
+        "desc": "轻飘飘的小幽灵，悄悄从桌面经过。"
+      }
+    }
+  ],
+  "3414414638": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Steve",
+        "desc": "A speedy reindeer who never misses a stride."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "史蒂夫",
+        "desc": "一头脚步飞快的驯鹿，跑起来像一阵风。"
+      }
+    }
+  ],
+  "3414415612": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Talepoux",
+        "desc": "A clever fox with a spring in every step."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "塔勒",
+        "desc": "机灵的狐狸，每一步都轻快又灵巧。"
+      }
+    }
+  ],
+  "3414419395": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Twinkletoes",
+        "desc": "A quick-footed helper from Santa’s workshop."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小精灵",
+        "desc": "圣诞老人的小帮手，脚步轻快，忙个不停。"
+      }
+    }
+  ],
+  "3415082229": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Spike",
+        "desc": "A tiny hedgehog exploring the forest floor."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "斯派克",
+        "desc": "小刺猬迈着短腿，仔细探索脚下的世界。"
+      }
+    }
+  ],
+  "3415389018": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Poe",
+        "desc": "A mysterious crow with a hint of Halloween magic."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "爱伦",
+        "desc": "神秘的黑鸦，带着一点万圣节的魔法。"
+      }
+    }
+  ],
+  "3415393294": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Xavier",
+        "desc": "A little bat out for a moonlit flight."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "泽维尔",
+        "desc": "一只爱在月色下飞行的小蝙蝠。"
+      }
+    }
+  ],
+  "3416551360": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Greg",
+        "desc": "A red panda with a long, striped tail."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "格雷格",
+        "desc": "拖着环纹大尾巴的小熊猫。"
+      }
+    }
+  ],
+  "3416584973": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Edgar",
+        "desc": "A small, quick raven who likes to keep up with Poe."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "埃德加",
+        "desc": "小巧敏捷的渡鸦，喜欢跟在爱伦身边。"
+      }
+    }
+  ],
+  "3416901650": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Carmine",
+        "desc": "An original character from a role-playing adventure."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "卡迈恩",
+        "desc": "来自原创角色扮演故事的冒险者。"
+      }
+    }
+  ],
+  "3417631164": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Isaac",
+        "desc": "A tiny pixel-art Isaac for your desktop."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "以撒",
+        "desc": "小小的像素以撒，陪你在桌面上散步。"
+      }
+    }
+  ],
+  "3417795058": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Bandit",
+        "desc": "The wandering outlaw from Risk of Rain."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "盗贼",
+        "desc": "来自《雨中冒险》的独行盗贼。"
+      }
+    }
+  ],
+  "3417806577": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Stone Golem",
+        "desc": "A lumbering stone golem from Risk of Rain."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "石巨人",
+        "desc": "来自《雨中冒险》的石巨人，步子缓慢而沉稳。"
+      }
+    }
+  ],
+  "3417812220": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Acrid",
+        "desc": "A four-legged survivor from Risk of Rain."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "阿克里德",
+        "desc": "来自《雨中冒险》的四足幸存者。"
+      }
+    }
+  ],
+  "3417826953": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Olivia",
+        "desc": "A pixel-art Olivia in the style of Pizza Tower."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "奥莉维娅",
+        "desc": "像素风的奥莉维娅，动作活泼又夸张。"
+      }
+    }
+  ],
+  "3418245742": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "HAN-D",
+        "desc": "A maintenance robot from Risk of Rain."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "HAN-D",
+        "desc": "来自《雨中冒险》的维修机器人。"
+      }
+    }
+  ],
+  "3418265098": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Baby Plum",
+        "desc": "A little fly with a cheerful flutter."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小梅子",
+        "desc": "扑扇着小翅膀的圆滚滚小飞虫。"
+      }
+    }
+  ],
+  "3419108933": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "DenoooSaurus",
+        "desc": "A pocket-sized dinosaur for your desktop."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小恐龙",
+        "desc": "一只可以放进口袋里的小恐龙。"
+      }
+    }
+  ],
+  "3420761560": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Hamberg",
+        "desc": "A little burger for your desktop."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "汉堡",
+        "desc": "一份会在桌面上移动的小汉堡。"
+      }
+    }
+  ],
+  "3420853565": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Yukari",
+        "desc": "A pocket-sized Yuzuki Yukari."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "结月缘",
+        "desc": "迷你版结月缘，陪你度过桌面时光。"
+      }
+    }
+  ],
+  "3421484216": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Kizuna Akari",
+        "desc": "A little pixel-art Kizuna Akari."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "绁星灯",
+        "desc": "像素风的绁星灯，迈着轻快的小步子。"
+      }
+    }
+  ],
+  "3421489391": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Asumi Ririse",
+        "desc": "A pixel-art version of Asumi Ririse."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "彩澄莉历",
+        "desc": "彩澄莉历的像素桌面形象。"
+      }
+    }
+  ],
+  "3421629953": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Miyamai Moca",
+        "desc": "A desktop companion inspired by Miyamai Moca."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "宫舞茉华",
+        "desc": "以宫舞茉华为原型的桌面小伙伴。"
+      }
+    }
+  ],
+  "3422045320": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Yukimi",
+        "desc": "A tiny desktop companion named Yukimi."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "雪见",
+        "desc": "名叫雪见的迷你桌面伙伴。"
+      }
+    }
+  ],
+  "3422107611": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Maki",
+        "desc": "A tiny Tsurumaki Maki for your desktop."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "弦卷真纪",
+        "desc": "弦卷真纪的迷你桌面形象。"
+      }
+    }
+  ],
+  "3422628288": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Invisible Cat",
+        "desc": "A cat who takes hiding very seriously."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "隐形猫",
+        "desc": "把捉迷藏玩到极致的小猫。"
+      }
+    }
+  ],
+  "3423096991": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Haruno Sora",
+        "desc": "A pixel-art version of Haruno Sora."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "樱乃空",
+        "desc": "樱乃空的像素桌面形象。"
+      }
+    }
+  ],
+  "3423420386": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Regice",
+        "desc": "A little ice golem with a crystal-like body."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "雷吉艾斯",
+        "desc": "身体像冰晶一样的小小冰山宝可梦。"
+      }
+    }
+  ],
+  "3425399262": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Adachi Rei",
+        "desc": "A miniature Adachi Rei inspired by UTAU."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "足立零",
+        "desc": "来自 UTAU 的迷你足立零。"
+      }
+    }
+  ],
+  "3425789631": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Kirby",
+        "desc": "A pink companion with idle and walking animations."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "卡比",
+        "desc": "粉色的小伙伴，提供待机和行走动画。"
+      }
+    }
+  ],
+  "3425956645": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Futaba Minato",
+        "desc": "A pixel-art version of Futaba Minato."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "双叶凑音",
+        "desc": "双叶凑音的像素桌面形象。"
+      }
+    }
+  ],
+  "3426689203": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Moret",
+        "desc": "A tiny pirate on a desktop voyage."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小海盗",
+        "desc": "在桌面上开启冒险的小海盗。"
+      }
+    }
+  ],
+  "3427727413": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "King Penguin",
+        "desc": "A king penguin with a gentle waddle."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "王企鹅",
+        "desc": "一摇一摆走来的王企鹅。"
+      }
+    }
+  ],
+  "3433918866": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Lucky",
+        "desc": "A pixel cat with a colorful rainbow trail."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "幸运星",
+        "desc": "拖着一道彩虹的像素小猫。"
+      }
+    }
+  ],
+  "3454173474": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Lime Slime",
+        "desc": "A translucent green slime with a springy step."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "青柠史莱姆",
+        "desc": "半透明的浅绿色史莱姆，走起路来一弹一弹的。"
+      }
+    }
+  ],
+  "3463941294": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Lil Fox",
+        "desc": "A tiny fox with a quick stride and a fluffy tail."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小狐狸",
+        "desc": "一只毛茸茸的小狐狸，甩着尾巴轻快地跑过桌面。"
+      }
+    }
+  ],
+  "3515333895": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "(´・ω・｀)",
+        "desc": "A tiny face that wanders across the screen."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "(´・ω・｀)",
+        "desc": "一个会在屏幕上散步的小表情。"
+      }
+    }
+  ],
+  "3576242569": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Blue Slime",
+        "desc": "A little blue slime that bounces along the desktop."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "蓝史莱姆",
+        "desc": "水滴般的蓝色史莱姆，在桌面上一蹦一跳。"
+      }
+    }
+  ],
+  "3576253330": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Green Slime",
+        "desc": "A round green slime with a soft, squishy shape."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "绿史莱姆",
+        "desc": "圆滚滚的绿色史莱姆，身体软乎乎的。"
+      }
+    }
+  ],
+  "3688191676": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Akane",
+        "desc": "A fan-made miniature of Kotonoha Akane."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "琴叶茜",
+        "desc": "以琴叶茜为原型的同人桌面角色。"
+      }
+    }
+  ],
+  "3778239230": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Highland Cow",
+        "desc": "A fawn-colored Highland cow from Elle’s Cuter Barn Animals."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "高地牛",
+        "desc": "来自 Elle’s Cuter Barn Animals 的浅棕色高地牛。"
+      }
+    }
+  ],
+  "3807673198": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "TEYTEY",
+        "desc": "A beloved cat remembered in a desktop companion."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "泰泰",
+        "desc": "把对爱猫泰泰的思念留在桌面上。"
+      }
+    }
+  ],
+  "3825297412": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "BT-7274",
+        "desc": "A tiny Titan companion from Titanfall 2."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "BT-7274",
+        "desc": "来自《泰坦陨落 2》的迷你泰坦伙伴。"
+      }
+    }
+  ],
+  "3843984268": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Sprig",
+        "desc": "A tiny greenhouse robot with a seedling on its head."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小芽",
+        "desc": "头顶一株嫩芽的温室小机器人，摸摸它就会亮起来。"
+      }
+    }
+  ]
+}

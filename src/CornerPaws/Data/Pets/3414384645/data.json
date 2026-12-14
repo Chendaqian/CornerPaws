@@ -1,0 +1,25 @@
+{
+  "name": "Chuck",
+  "description": "Forest squirrel",
+  "visibility": "public",
+  "speed": 2,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "squirrel"
+  ],
+  "iconLength": 24,
+  "iconSpeed": 0.6,
+  "idleLength": 24,
+  "idleSpeed": 0.5,
+  "walkLength": 8,
+  "walkSpeed": 0.35,
+  "runLength": 7,
+  "runSpeed": 0.4,
+  "petLength": 28,
+  "petSpeed": 0.4,
+  "dragLength": 4,
+  "dragSpeed": 0.3,
+  "fallLength": 4,
+  "fallSpeed": 0.4
+}

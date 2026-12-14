@@ -1,0 +1,25 @@
+{
+  "name": "Bongo",
+  "description": "Calico cat",
+  "visibility": "public",
+  "speed": 4,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "cat"
+  ],
+  "iconLength": 4,
+  "iconSpeed": 0.2,
+  "idleLength": 4,
+  "idleSpeed": 0.2,
+  "walkLength": 4,
+  "walkSpeed": 0.3,
+  "runLength": 4,
+  "runSpeed": 0.3,
+  "petLength": 5,
+  "petSpeed": 0.2,
+  "dragLength": 4,
+  "dragSpeed": 0.2,
+  "fallLength": 4,
+  "fallSpeed": 0.4
+}

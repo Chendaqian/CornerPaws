@@ -1,0 +1,25 @@
+{
+  "name": "Bruno",
+  "description": "Brown bear",
+  "visibility": "public",
+  "speed": 5,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "bear"
+  ],
+  "iconLength": 18,
+  "iconSpeed": 0.4,
+  "idleLength": 18,
+  "idleSpeed": 0.35,
+  "walkLength": 8,
+  "walkSpeed": 0.2,
+  "runLength": 6,
+  "runSpeed": 0.3,
+  "petLength": 18,
+  "petSpeed": 0.3,
+  "dragLength": 3,
+  "dragSpeed": 0.2,
+  "fallLength": 4,
+  "fallSpeed": 0.25
+}

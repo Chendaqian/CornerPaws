@@ -1,0 +1,22 @@
+{
+  "name": "(´・ω・｀)",
+  "description": "",
+  "tags": [],
+  "speed": 1,
+  "scale": 2.0,
+  "visibility": "public",
+  "iconLength": 4,
+  "iconSpeed": 0.2,
+  "idleLength": 4,
+  "idleSpeed": 0.1,
+  "walkLength": 5,
+  "walkSpeed": 0.15,
+  "runLength": 8,
+  "runSpeed": 0.4,
+  "petLength": 6,
+  "petSpeed": 0.2,
+  "dragLength": 4,
+  "dragSpeed": 0.2,
+  "fallLength": 4,
+  "fallSpeed": 0.2
+}

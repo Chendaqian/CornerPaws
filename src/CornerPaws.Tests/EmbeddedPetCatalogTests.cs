@@ -1,0 +1,217 @@
+using CornerPaws.Core.Animation;
+using CornerPaws.Core.Models;
+using CornerPaws.Core.Services;
+using CornerPaws.Properties;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Xunit;
+
+namespace CornerPaws.Tests
+{
+    /// <summary>
+    /// 验证宠物目录加载、素材解码和选择恢复
+    /// </summary>
+    public class PetLoaderTests
+    {
+        /// <summary>
+        /// 生成指定宽度的测试 PNG 精灵表
+        /// </summary>
+        /// <param name="path">输出文件路径</param>
+        /// <param name="width">像素宽度</param>
+        private static void SaveSheet(string path, int width)
+        {
+            using FileStream stream = File.Create(path);
+            PngBitmapEncoder encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, 16, 96, 96,
+                PixelFormats.Bgra32, null, new int[width * 16], width * 4)));
+            encoder.Save(stream);
+        }
+
+        /// <summary>
+        /// 内置目录包含默认宠物和全部精灵素材
+        /// </summary>
+        [Fact]
+        public void EmbeddedCatalogContainsDefaultPetAndSprites()
+        {
+            Dictionary<long, PetInfo> catalog = PetLoader.LoadPetCatalog();
+
+            Assert.True(catalog.TryGetValue(1, out PetInfo pet));
+            Assert.Equal(1L, pet.Id);
+            Assert.NotNull(pet.Icon);
+            Assert.NotNull(pet.IdleSpriteSheet);
+            Assert.NotNull(pet.WalkSpriteSheet);
+            Assert.NotNull(pet.RunSpriteSheet);
+            Assert.NotNull(pet.PetSpriteSheet);
+            Assert.NotNull(pet.MenuSpriteSheet);
+        }
+
+        /// <summary>
+        /// 随包 VS Code 宠物都有四种可播放动作且 ID 稳定
+        /// </summary>
+        [Fact]
+        public void BundledVSCodePetsHaveFourPlayableAnimationsAndStableIds()
+        {
+            Dictionary<long, PetInfo> catalog = new Dictionary<long, PetInfo>();
+            VSCodePetCatalog.AddTo(catalog, [VSCodePetCatalog.BundledFolder, VSCodePetCatalog.BundledFolder]);
+            Assert.Equal(95, catalog.Count);
+            foreach (PetInfo pet in catalog.Values)
+            {
+                Assert.Equal(2, pet.I18Ns.Length);
+                foreach (I18n translation in pet.I18Ns)
+                {
+                    Assert.False(string.IsNullOrWhiteSpace(translation.Info.Desc));
+                    Assert.DoesNotContain("VS Code Pets", translation.Info.Desc, StringComparison.OrdinalIgnoreCase);
+                }
+                Assert.True(pet.Icon.IsFrozen);
+                Assert.True(pet.IdleLength > 0 && pet.WalkLength > 0 && pet.RunLength > 0 && pet.PetLength > 0);
+                Pet instance = PetLoader.CreatePet(pet);
+                Assert.True(instance.GetCurrentImage().IsFrozen);
+            }
+        }
+
+        /// <summary>
+        /// 没有外部素材时默认选择六只随包宠物，并带上速度和大小
+        /// </summary>
+        [Fact]
+        public void ReleaseSelectsTheSixPreferredPetsWithNoExternalAssets()
+        {
+            Dictionary<long, PetInfo> catalog = PetLoader.LoadPetCatalog();
+            VSCodePetCatalog.AddTo(catalog, [VSCodePetCatalog.BundledFolder]);
+            Assert.Equal(125, catalog.Count);
+            Settings defaults = Settings.CreateDefaults(catalog);
+            long[] preferred = [1000000001800L, 10, 3415082229L, 1000000000300L, 3416551360L, 1000000002119L];
+            Assert.Equal(preferred, defaults.Pets[..6]);
+            Assert.Equal(12, defaults.Pets.Length);
+            Assert.All(defaults.Pets[6..], id => Assert.Equal(-1, id));
+            foreach (PetInfo pet in PetLoader.RestoreSelectedPets(defaults.Pets, catalog)[..6])
+            {
+                Assert.NotNull(pet);
+                Assert.NotNull(PetLoader.CreatePet(pet).GetCurrentImage());
+            }
+
+            foreach (long id in new long[] { preferred[0], preferred[2], preferred[4], preferred[5] })
+                catalog.Remove(id);
+            Settings fallback = Settings.CreateDefaults(catalog);
+            Assert.Equal(new long[] { 1000000000401L, 10, 1000000001400L, 1000000000300L, 1000000000801L, 1000000000302L }, fallback.Pets[..6]);
+
+            int[] speeds = [10, 3, 1, 4, 3, 6];
+            float[] sizes = [1.6f, 1.6f, 2.4f, 2.5f, 1f, 2.5f];
+            for (int index = 0; index < preferred.Length; index++)
+            {
+                Assert.Equal(speeds[index], defaults.PetSpeeds[preferred[index]]);
+                Assert.Equal(sizes[index], defaults.ScaleFor(preferred[index]));
+                Assert.Equal(speeds[index], fallback.PetSpeeds[fallback.Pets[index]]);
+                Assert.Equal(sizes[index], fallback.ScaleFor(fallback.Pets[index]));
+            }
+        }
+
+        /// <summary>
+        /// 十二个槽位能恢复内置、创意工坊和 VS Code 宠物
+        /// </summary>
+        [Fact]
+        public void TwelveSlotsRestoreBuiltInWorkshopAndVSCodePets()
+        {
+            long[] ids = [0, 1, 2, 3, 3463941294L, 1000000000000L, 4, 5, 6, 7, 8, 9];
+            Dictionary<long, PetInfo> catalog = new Dictionary<long, PetInfo>();
+            foreach (long id in ids)
+                catalog.Add(id, new PetInfo { Id = id });
+
+            PetInfo[] selection = PetLoader.RestoreSelectedPets(ids, catalog);
+            Assert.Equal(12, selection.Length);
+            for (int index = 0; index < selection.Length; index++)
+                Assert.Equal(ids[index], selection[index].Id);
+        }
+
+        /// <summary>
+        /// 创意工坊 ID 与内置 ID 共用一个槽位，但保留各自的宠物
+        /// </summary>
+        [Fact]
+        public void WorkshopAndBuiltInIdsShareOneSlotAndKeepDistinctPets()
+        {
+            Dictionary<long, PetInfo> catalog = new Dictionary<long, PetInfo>
+            {
+                { 0, new PetInfo { Id = 0 } },
+                { 4, new PetInfo { Id = 4 } },
+                { 3463941294L, new PetInfo { Id = 3463941294L } }
+            };
+            long[] ids = { 3414380233L, 0, 3414408488L, 3463941294L };
+
+            PetInfo[] selected = PetLoader.RestoreSelectedPets(ids, catalog);
+
+            Assert.Same(catalog[0], selected[0]);
+            Assert.Null(selected[1]);
+            Assert.Same(catalog[4], selected[2]);
+            Assert.Same(catalog[3463941294L], selected[3]);
+        }
+
+        /// <summary>
+        /// 随包目录保留全部创意工坊宠物，且不重复基础宠物
+        /// </summary>
+        [Fact]
+        public void BundledCatalogKeepsAllWorkshopPetsWithoutDuplicatingTheBasePets()
+        {
+            Dictionary<long, PetInfo> catalog = PetLoader.LoadPetCatalog();
+            Assert.Equal(30, catalog.Count);
+            Assert.Equal(30, catalog.Values.Count(pet => pet.IsSteamWorkshopPet));
+            Assert.False(catalog.ContainsKey(3414372584L));
+            PetInfo capy = catalog[2];
+            Assert.NotNull(capy.DragAnimation.Sheet);
+            Assert.NotNull(capy.FallAnimation.Sheet);
+            Assert.Contains(catalog[3463941294L].I18Ns, item => item.Name == "zh-CN");
+            foreach (PetInfo pet in catalog.Values)
+                Assert.NotNull(PetLoader.CreatePet(pet).GetCurrentImage());
+        }
+
+        /// <summary>
+        /// 本地素材只加载一次，单帧预览回退到待机动作
+        /// </summary>
+        [Fact]
+        public void LoadsLocalSheetsOnceAndUsesIdleForSingleFramePreviews()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "CornerPaws-" + Guid.NewGuid().ToString("N"));
+            Dictionary<long, PetInfo> catalog = new Dictionary<long, PetInfo>();
+            try
+            {
+                string folder = Directory.CreateDirectory(Path.Combine(root, "5000000000")).FullName;
+                string broken = Directory.CreateDirectory(Path.Combine(root, "4999999999")).FullName;
+                File.WriteAllText(Path.Combine(broken, "data.json"), "{", Encoding.UTF8);
+                File.WriteAllText(Path.Combine(folder, "data.json"),
+                    "{\"name\":\"Pup\",\"iconLength\":1,\"idleLength\":2,\"walkLength\":2,\"runLength\":2,\"petLength\":2,\"dragLength\":3,\"fallLength\":2}",
+                    Encoding.UTF8);
+                SaveSheet(Path.Combine(folder, "icon.png"), 16);
+                foreach (string action in new[] { "idle", "walk", "run", "pet" })
+                    SaveSheet(Path.Combine(folder, action + ".png"), 32);
+                SaveSheet(Path.Combine(folder, "drag.png"), 48);
+                SaveSheet(Path.Combine(folder, "fall.png"), 33);
+
+                PetLoader.AddPetFolder(catalog, root);
+                PetLoader.AddPetFolder(catalog, root);
+
+                Assert.Single(catalog);
+                PetInfo pet = catalog[5000000000L];
+                Assert.False(pet.IsSteamWorkshopPet);
+                Assert.Equal("Pup", pet.Name);
+                Assert.Equal(2, pet.MenuLenght);
+                Assert.Equal(16, pet.Icon.PixelWidth);
+                Assert.Equal(32, pet.MenuSpriteSheet.PixelWidth);
+                Assert.Equal(3, pet.DragAnimation.Length);
+                Assert.Null(pet.FallAnimation.Sheet);
+                Pet active = PetLoader.CreatePet(pet);
+                active.Petanimator.PlayFlightAnimation(true);
+                Assert.Same(active.Petanimator.DragSprite, active.Sprite);
+                active.Petanimator.PlayFlightAnimation(false);
+                Assert.Same(active.Petanimator.DragSprite, active.Sprite);
+            }
+            finally
+            {
+                if (Directory.Exists(root))
+                    Directory.Delete(root, true);
+            }
+        }
+    }
+}

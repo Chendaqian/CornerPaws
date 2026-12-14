@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Settings categories</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Pets" xml:space="preserve">
+    <value>Pets</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Startup" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="StartupHint" xml:space="preserve">
+    <value>Launch CornerPaws when you sign in.</value>
+  </data>
+  <data name="AlwaysOnTop" xml:space="preserve">
+    <value>Always on top</value>
+  </data>
+  <data name="AlwaysOnTopHint" xml:space="preserve">
+    <value>Keep pets in front of other windows and the taskbar.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Preview another language before saving.</value>
+  </data>
+  <data name="PetScale" xml:space="preserve">
+    <value>Default size</value>
+  </data>
+  <data name="PetScaleHint" xml:space="preserve">
+    <value>Size ranges from 1× to 10×. Speed, size, and interaction changes save automatically.</value>
+  </data>
+  <data name="UseDefaultSize" xml:space="preserve">
+    <value>Use default</value>
+  </data>
+  <data name="VerticalOffset" xml:space="preserve">
+    <value>Vertical offset</value>
+  </data>
+  <data name="VerticalOffsetHint" xml:space="preserve">
+    <value>At 0, topmost pets align with the bottom of the taskbar.</value>
+  </data>
+  <data name="WalkingBoundary" xml:space="preserve">
+    <value>Roaming area</value>
+  </data>
+  <data name="WalkingBoundaryHint" xml:space="preserve">
+    <value>Drag the handles. The range scales to each display’s width.</value>
+  </data>
+  <data name="BoundaryEdit" xml:space="preserve">
+    <value>Adjust</value>
+  </data>
+  <data name="BoundaryDone" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Avoidance" xml:space="preserve">
+    <value>Avoidance distance</value>
+  </data>
+  <data name="AvoidanceHint" xml:space="preserve">
+    <value>In shy mode, pets flee when the pointer comes within 50–250 pixels.</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset defaults</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Changes saved</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ResetPrompt" xml:space="preserve">
+    <value>Restore the default settings and pets? Select Apply or Save to keep the changes.</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Could not load or migrate settings. Using defaults for this session.</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Could not save settings</value>
+  </data>
+  <data name="Friendly" xml:space="preserve">
+    <value>Friendly mode</value>
+  </data>
+  <data name="Displays" xml:space="preserve">
+    <value>Displays</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="MainDisplay" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="DisplayMode" xml:space="preserve">
+    <value>Display mode</value>
+  </data>
+  <data name="DisplayModeHint" xml:space="preserve">
+    <value>Click a display to toggle it. Blue means enabled.</value>
+  </data>
+  <data name="Primary" xml:space="preserve">
+    <value>Primary only</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>Selected displays</value>
+  </data>
+  <data name="Roam" xml:space="preserve">
+    <value>Roam across displays</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="DisplayUnavailable" xml:space="preserve">
+    <value>Unavailable (automatic)</value>
+  </data>
+  <data name="KeepDisplay" xml:space="preserve">
+    <value>Keep one display enabled</value>
+  </data>
+  <data name="HideFullscreen" xml:space="preserve">
+    <value>Hide in full screen</value>
+  </data>
+  <data name="HideFullscreenHint" xml:space="preserve">
+    <value>Pets return when full screen ends on that display.</value>
+  </data>
+  <data name="Assignment" xml:space="preserve">
+    <value>Pet placement</value>
+  </data>
+  <data name="AssignmentHint" xml:space="preserve">
+    <value>Pinned pets stay on one display. Automatic pets can cross adjacent displays in roaming mode.</value>
+  </data>
+  <data name="Interaction" xml:space="preserve">
+    <value>Interaction</value>
+  </data>
+  <data name="InteractionHint" xml:space="preserve">
+    <value>Left-drag or throw, right-click to pet. Shy pets avoid the pointer. Watch only lets clicks pass through.</value>
+  </data>
+  <data name="Avoid" xml:space="preserve">
+    <value>Shy</value>
+  </data>
+  <data name="Observe" xml:space="preserve">
+    <value>Watch only</value>
+  </data>
+  <data name="Speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="PetScaleColumn" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="ForceBoundary" xml:space="preserve">
+    <value>Enforce boundaries</value>
+  </data>
+  <data name="ForceBoundaryHint" xml:space="preserve">
+    <value>When off, pets may leave the range while fleeing or being dragged, then walk back.</value>
+  </data>
+  <data name="ActivePets" xml:space="preserve">
+    <value>Selected pets</value>
+  </data>
+  <data name="SlotHint" xml:space="preserve">
+    <value>Drag to reorder. Click to remove, or drop a new pet here to replace one.</value>
+  </data>
+  <data name="EmptySlot" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="Behavior" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="Catalog" xml:space="preserve">
+    <value>Pet collection</value>
+  </data>
+  <data name="AllPets" xml:space="preserve">
+    <value>All pets</value>
+  </data>
+  <data name="CatalogHint" xml:space="preserve">
+    <value>Pick up to 12 pets. Double-click a selected pet to remove it.</value>
+  </data>
+  <data name="FullSlots" xml:space="preserve">
+    <value>Drag to replace a pet</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="UpdateHint" xml:space="preserve">
+    <value>Check GitHub Releases for a newer version of CornerPaws.</value>
+  </data>
+  <data name="Releases" xml:space="preserve">
+    <value>View releases on GitHub</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Check your connection and try again, or visit GitHub Releases.</value>
+  </data>
+  <data name="NoRelease" xml:space="preserve">
+    <value>No public releases are available.</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>CornerPaws is up to date.</value>
+  </data>
+  <data name="NewRelease" xml:space="preserve">
+    <value>New version available</value>
+  </data>
+  <data name="OpenRelease" xml:space="preserve">
+    <value>Open the download page?</value>
+  </data>
+  <data name="OpenFailed" xml:space="preserve">
+    <value>Could not open this link.</value>
+  </data>
+  <data name="ProjectInfo" xml:space="preserve">
+    <value>Project information</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>Developer  Chendaqian</value>
+  </data>
+  <data name="PetArtwork" xml:space="preserve">
+    <value>Pet artwork sources</value>
+  </data>
+  <data name="SteamWorkshop" xml:space="preserve">
+    <value>Steam Workshop</value>
+  </data>
+  <data name="Libraries" xml:space="preserve">
+    <value>Open-source libraries</value>
+  </data>
+  <data name="CreativeCommons" xml:space="preserve">
+    <value>Read the CC BY 4.0 terms</value>
+  </data>
+  <data name="JsonLicense" xml:space="preserve">
+    <value>MIT license for Newtonsoft.Json</value>
+  </data>
+  <data name="AiDisclosure" xml:space="preserve">
+    <value>About the AI-generated paw icon</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Theme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="ThemeHint" xml:space="preserve"><value>Choose a color theme for settings and the tray menu.</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>System default</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+</root>

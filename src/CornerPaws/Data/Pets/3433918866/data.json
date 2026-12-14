@@ -1,0 +1,29 @@
+{
+  "name": "Lucky!",
+  "description": "My sweet little baby man Lucky. I've never animated before so hopefully this works! (reupload because NyanLucky ran backwards and the drag and fall pics were HUGE)",
+  "visibility": "public",
+  "speed": 1,
+  "scale": 2.6,
+  "tags": [
+    "cat",
+    "kittyo",
+    "car",
+    "pixelart",
+    "BabyBoy",
+    "ilovehim"
+  ],
+  "iconLength": 4,
+  "iconSpeed": 0.2,
+  "idleLength": 10,
+  "idleSpeed": 0.2,
+  "walkLength": 4,
+  "walkSpeed": 0.1,
+  "runLength": 4,
+  "runSpeed": 0.2,
+  "petLength": 5,
+  "petSpeed": 0.15,
+  "dragLength": 2,
+  "dragSpeed": 0.1,
+  "fallLength": 2,
+  "fallSpeed": 0.1
+}

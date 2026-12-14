@@ -1,0 +1,22 @@
+{
+  "name": "レジアイス",
+  "description": "",
+  "visibility": "public",
+  "speed": 1,
+  "scale": 1.0,
+  "tags": [],
+  "iconLength": 14,
+  "iconSpeed": 0.7,
+  "idleLength": 14,
+  "idleSpeed": 0.7,
+  "walkLength": 14,
+  "walkSpeed": 0.7,
+  "runLength": 14,
+  "runSpeed": 1.0,
+  "petLength": 30,
+  "petSpeed": 0.7,
+  "dragLength": 14,
+  "dragSpeed": 0.7,
+  "fallLength": 14,
+  "fallSpeed": 0.7
+}

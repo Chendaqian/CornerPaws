@@ -1,0 +1,25 @@
+{
+  "name": "Spooks",
+  "description": "Caspers older cousin",
+  "visibility": "public",
+  "speed": 4,
+  "scale": 2.0,
+  "tags": [
+    "pixel art",
+    "halloween"
+  ],
+  "iconLength": 25,
+  "iconSpeed": 0.75,
+  "idleLength": 32,
+  "idleSpeed": 0.8,
+  "walkLength": 20,
+  "walkSpeed": 0.6,
+  "runLength": 12,
+  "runSpeed": 0.6,
+  "petLength": 24,
+  "petSpeed": 0.5,
+  "dragLength": 4,
+  "dragSpeed": 0.4,
+  "fallLength": 5,
+  "fallSpeed": 0.4
+}
