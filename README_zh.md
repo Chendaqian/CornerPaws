@@ -1,5 +1,8 @@
 # CornerPaws
 
+
+![宠物沿任务栏活动](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/pets-taskbar.png)
+
 [![.NET 8](https://img.shields.io/badge/.NET-8-blue)](https://dotnet.microsoft.com/)
 [![WPF](https://img.shields.io/badge/UI-WPF-purple)](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/)
 [![Windows](https://img.shields.io/badge/Platform-Windows-0078d4)](https://www.microsoft.com/windows)
@@ -23,6 +26,8 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 首次启动就有六只宠物。默认使用浅色主题、简体中文和躲避模式，宠物会避开鼠标。宠物置顶，并在对应屏幕全屏时自动隐藏。登录自启动默认关闭。
 
 ## 设置
+
+![宠物选择页，包含已选槽位和宠物列表](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-pets.png)
 
 - **常规**切换浅色、深色或跟随系统主题，选择简体中文或英文，设置登录自启动。
 - **宠物**支持按来源筛选、悬停预览和两排共 12 个槽位。拖动已选宠物可排序，双击列表中的已选宠物可移除。
@@ -61,3 +66,19 @@ dotnet run --project src/CornerPaws/CornerPaws.csproj
 | `src/CornerPaws/Core/`、`src/CornerPaws/Data/` | 宠物选择、行为、渲染辅助与素材 |
 | `src/CornerPaws.Tests/` | xUnit 自动化测试 |
 | `scripts/`、`wiki/` | 导入与发布脚本、项目文档 |
+
+## 成员
+
+<a href="https://github.com/Chendaqian/CornerPaws/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Chendaqian/CornerPaws" />
+</a>
+
+## 星标历史
+
+<a href="https://www.star-history.com/?repos=chendaqian%2Fcornerpaws&type=timeline&logscale=&releases=&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=chendaqian/cornerpaws&type=timeline&theme=dark&logscale&legend=bottom-right" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=chendaqian/cornerpaws&type=timeline&logscale&legend=bottom-right" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=chendaqian/cornerpaws&type=timeline&logscale&legend=bottom-right" />
+ </picture>
+</a>

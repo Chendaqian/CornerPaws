@@ -1,5 +1,7 @@
 # CornerPaws
 
+![宠物沿任务栏活动](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/pets-taskbar.png)
+
 [![.NET 8](https://img.shields.io/badge/.NET-8-blue)](https://dotnet.microsoft.com/)
 [![WPF](https://img.shields.io/badge/UI-WPF-purple)](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/)
 [![Windows](https://img.shields.io/badge/Platform-Windows-0078d4)](https://www.microsoft.com/windows)
@@ -23,6 +25,8 @@ CornerPaws is a Windows desktop companion. Up to 12 animated pets can roam along
 On first launch, six pets are ready to use. The initial profile uses Simplified Chinese, the light theme, and **Shy** mode, in which pets move away from the pointer. Pets stay on top and hide on any display running a full-screen app. Start with Windows is off by default.
 
 ## Settings
+
+![宠物选择页，包含已选槽位和宠物列表](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-pets.png)
 
 - **General (常规)** changes the display language, theme, and startup behavior. Choose **English** here to switch from Simplified Chinese.
 - **Pets (宠物)** lets you add, remove, and preview pets. Filter by source, drag selected pets between the two rows of six slots, or double-click a selected pet in the catalog to remove it.
@@ -61,3 +65,20 @@ Run `pwsh -File scripts/Publish-Artifacts.ps1` to build self-contained x86 and x
 | `src/CornerPaws/Core/`, `src/CornerPaws/Data/` | Pet selection, motion, rendering helpers, and assets |
 | `src/CornerPaws.Tests/` | xUnit tests |
 | `scripts/`, `wiki/` | Import and release scripts, and project documentation |
+
+
+## Contributors
+
+<a href="https://github.com/Chendaqian/CornerPaws/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Chendaqian/CornerPaws" />
+</a>
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=chendaqian%2Fcornerpaws&type=timeline&logscale=&releases=&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=chendaqian/cornerpaws&type=timeline&theme=dark&logscale&legend=bottom-right" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=chendaqian/cornerpaws&type=timeline&logscale&legend=bottom-right" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=chendaqian/cornerpaws&type=timeline&logscale&legend=bottom-right" />
+ </picture>
+</a>

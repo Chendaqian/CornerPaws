@@ -26,13 +26,13 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 初始阵容依次为白兔子、希兰、斯派克、秋田犬、格雷格和三花猫，六只都随发布包提供。已有配置会继续按宠物 ID 恢复选择、顺序、速度和大小。
 
-![宠物沿任务栏活动](Images/pets-taskbar.png)
+![宠物沿任务栏活动](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/pets-taskbar.png)
 
 ## 选择宠物
 
 上方的 **已选宠物** 分两排，每排 6 个槽位，最多同时显示 12 只宠物。下方可滚动浏览 **宠物列表**。鼠标停在槽位或列表里的宠物上即可预览动画和查看介绍。
 
-![宠物选择页，包含已选槽位和宠物列表](Images/settings-pets.png)
+![宠物选择页，包含已选槽位和宠物列表](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-pets.png)
 
 - 点击宠物加入首个空位，或将图标拖到指定槽位。点击 **应用** 后，宠物会出现在桌面。
 - 在 **已选宠物** 中拖动卡片可调整顺序。从下方列表拖入新宠物可替换原有宠物。
@@ -52,7 +52,7 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 打开 **设置 → 显示器**。布局图按 Windows 的屏幕位置排列，蓝色表示允许宠物活动。点击屏幕切换启用状态，至少保留一块。更改仅影响 CornerPaws。
 
-![显示器设置，包含屏幕布局和宠物分配](Images/settings-displays.png)
+![显示器设置，包含屏幕布局和宠物分配](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-displays.png)
 
 - **仅主显示器** 将所有宠物放到 Windows 的主显示器。
 - **指定显示器** 是首次启动的默认选项，将宠物分配到启用的屏幕。按住宠物拖动，松开后它会落到目标屏幕底边，移动中的松手会让它继续滑行一小段。需要长期固定位置时，在 **宠物所在屏幕** 中为它选择具体屏幕。
@@ -64,7 +64,7 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 右键单击托盘图标，选择 **设置**。左栏可切换 **常规**、**宠物**、**行为**、**显示器** 和 **关于**。点击 **应用** 保存并继续调整，点击 **保存** 保存并关闭窗口。速度、大小和交互模式即时生效并自动保存。其余选项在点击「应用」或「保存」后写入，直接关闭窗口会放弃这些选项的未应用更改。点击 **恢复默认** 后，在确认框中按 Esc 可取消。确认后，点击 **应用** 或 **保存** 使默认选项和宠物选择生效。
 
-![常规设置，包含启动、语言和外观主题](Images/settings-general.png)
+![常规设置，包含启动、语言和外观主题](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-general.png)
 
 | 设置 | 操作 |
 | --- | --- |
@@ -83,19 +83,19 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 速度、大小和交互模式在 **行为** 页集中调整，修改后立即预览并自动保存。
 
-![行为设置，包含交互模式、速度和单独大小](Images/settings-behavior.png)
+![行为设置，包含交互模式、速度和单独大小](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-behavior.png)
 
 ### 深色主题
 
 在 **常规 → 外观主题** 中选择深色或跟随系统。设置窗口、托盘菜单和宠物边界会一起切换。
 
-![深色主题下的宠物选择页](Images/settings-dark.png)
+![深色主题下的宠物选择页](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-dark.png)
 
 ## 检查更新
 
 在 **关于** 页点击 **检查更新**。发现新版本后，确认打开 GitHub 下载页，选择与系统架构匹配的 ZIP。退出当前程序后再替换文件。
 
-![关于页，包含版本信息和检查更新](Images/settings-about.png)
+![关于页，包含版本信息和检查更新](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-about.png)
 
 ## 设置保存与迁移
 
@@ -112,16 +112,16 @@ x86 和 x64 共用 `%LOCALAPPDATA%\CornerPaws\settings.json`。应用优先读�
 
 ## 文档与图片
 
-本手册和截图保存在当前仓库的 `wiki/Images/` 目录。
+本手册和截图保存在当前仓库的 `wiki/https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/` 目录。
 
 ```text
 wiki/
 ├── wiki.md
-└── Images/
+└── https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/
     ├── pets-taskbar.png
     ├── settings-general.png
     ├── settings-pets.png
     └── ...
 ```
 
-正文使用 `Images/文件名.png` 相对引用。将整个 `wiki` 文件夹一起上传到 GitHub，打开仓库内的 `wiki/wiki.md` 即可显示图片，本地 Markdown 预览同样可用。
+正文使用 `https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/文件名.png` 相对引用。将整个 `wiki` 文件夹一起上传到 GitHub，打开仓库内的 `wiki/wiki.md` 即可显示图片，本地 Markdown 预览同样可用。
