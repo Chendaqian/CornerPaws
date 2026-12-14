@@ -151,6 +151,50 @@ namespace CornerPaws.Tests
         }
 
         /// <summary>
+        /// 显式设置的互动模式优先于旧版抚摸开关，且不受字段顺序影响
+        /// </summary>
+        /// <param name="petting">旧版抚摸开关</param>
+        /// <param name="mode">已保存的互动模式</param>
+        [Theory]
+        [InlineData(true, "Avoid")]
+        [InlineData(false, "Friendly")]
+        [InlineData(true, "Observe")]
+        public void ExplicitInteractionOverridesLegacyPettingRegardlessOfPropertyOrder(bool petting, string mode)
+        {
+            string path = Path.Combine(Directory.CreateDirectory(_root).FullName, "settings.json");
+            File.WriteAllText(path, Newtonsoft.Json.JsonConvert.SerializeObject(new { Petting = petting, Interaction = mode }), Encoding.UTF8);
+            Assert.Equal(mode, Settings.Load(path, _root).Interaction);
+            File.WriteAllText(path, Newtonsoft.Json.JsonConvert.SerializeObject(new { Interaction = mode, Petting = petting }), Encoding.UTF8);
+
+            Assert.Equal(mode, Settings.Load(path, _root).Interaction);
+        }
+
+        /// <summary>
+        /// 旧版 XML 配置的抚摸开关也能迁移，并在保存后保留互动模式
+        /// </summary>
+        /// <param name="petting">旧版抚摸开关</param>
+        /// <param name="mode">预期互动模式</param>
+        [Theory]
+        [InlineData(true, "Friendly")]
+        [InlineData(false, "Avoid")]
+        public void MigratesLegacyXmlPettingAndKeepsInteractionAfterReload(bool petting, string mode)
+        {
+            string path = Path.Combine(_root, "settings.json");
+            string folder = Directory.CreateDirectory(Path.Combine(_root, "CornerPaws.exe_Url_old", "1.0")).FullName;
+            string content = "<configuration><userSettings><CornerPaws.Properties.Settings>" +
+                $"<setting name='Petting'><value>{petting}</value></setting>" +
+                "<setting name='TopMost'><value>False</value></setting>" +
+                "</CornerPaws.Properties.Settings></userSettings></configuration>";
+            File.WriteAllText(Path.Combine(folder, "user.config"), content, Encoding.UTF8);
+            Settings migrated = Settings.Load(path, _root);
+            Assert.Equal(mode, migrated.Interaction);
+            Assert.False(migrated.TopMost);
+            Assert.True(migrated.HideFullscreen);
+
+            Assert.Equal(mode, Settings.Load(path, _root).Interaction);
+        }
+
+        /// <summary>
         /// 全屏隐藏默认开启，并尊重显式关闭
         /// </summary>
         /// <param name="topMost">是否置顶</param>

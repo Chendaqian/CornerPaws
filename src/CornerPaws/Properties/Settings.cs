@@ -262,12 +262,27 @@ internal sealed class Settings
 
         try
         {
-            return JsonConvert.DeserializeObject<Settings>(File.ReadAllText(path, Encoding.UTF8));
+            JObject values = JsonConvert.DeserializeObject<JObject>(File.ReadAllText(path, Encoding.UTF8));
+
+            return values == null ? null : ReadValues(values);
         }
         catch (JsonException)
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// 转换设置字段，并在缺少互动模式时迁移旧版抚摸开关
+    /// </summary>
+    /// <param name="values">JSON 或旧版配置中的设置字段</param>
+    /// <returns>迁移后的设置</returns>
+    private static Settings ReadValues(JObject values)
+    {
+        if (values["Interaction"] == null && bool.TryParse(values["Petting"]?.ToString(), out bool petting))
+            values["Interaction"] = petting ? "Friendly" : "Avoid";
+
+        return values.ToObject<Settings>();
     }
 
     /// <summary>
@@ -306,7 +321,7 @@ internal sealed class Settings
                     }
                 }
                 if (values.Count > 0)
-                    return values.ToObject<Settings>();
+                    return ReadValues(values);
             }
             catch (Exception error) when (error is XmlException || error is JsonException || error is IOException)
             {
