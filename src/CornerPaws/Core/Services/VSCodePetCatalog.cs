@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Windows.Media.Imaging;
 
 namespace CornerPaws.Core.Services;
 
@@ -117,8 +118,7 @@ internal static class VSCodePetCatalog
                     catalog.Add(entry.Id, Load(entry, prefix));
                     break;
                 }
-                catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException
-                    or ArgumentException or NotSupportedException or FormatException or COMException or InvalidOperationException)
+                catch (Exception error) when (IsGifError(error))
                 {
                     Debug.WriteLine($"Skipping {prefix}: {error.Message}");
                 }
@@ -137,7 +137,7 @@ internal static class VSCodePetCatalog
         PetInfo pet = new PetInfo
         {
             Id = entry.Id,
-            IsVSCodePet = true,
+            GifPrefix = prefix,
             Speed = entry.Speed / 4f,
             Scale = 0.5f,
             I18Ns =
@@ -151,14 +151,35 @@ internal static class VSCodePetCatalog
             PetSpeed = AnimationSpeed,
             MenuSpeed = AnimationSpeed
         };
-        pet.IdleSpriteSheet = GifSpriteSheet.Load(prefix + "_idle_8fps.gif", out pet.IdleLength);
-        pet.WalkSpriteSheet = GifSpriteSheet.Load(prefix + "_walk_8fps.gif", out pet.WalkLength);
-        pet.RunSpriteSheet = GifSpriteSheet.Load(prefix + "_run_8fps.gif", out pet.RunLength);
-        pet.PetSpriteSheet = GifSpriteSheet.Load(prefix + "_swipe_8fps.gif", out pet.PetLength);
-        pet.MenuSpriteSheet = pet.WalkSpriteSheet;
+        pet.Icon = GifSpriteSheet.Load(prefix + "_idle_8fps.gif", out pet.IdleLength, iconOnly: true);
+        pet.WalkLength = GifSpriteSheet.ReadFrameCount(prefix + "_walk_8fps.gif");
+        pet.RunLength = GifSpriteSheet.ReadFrameCount(prefix + "_run_8fps.gif");
+        pet.PetLength = GifSpriteSheet.ReadFrameCount(prefix + "_swipe_8fps.gif");
         pet.MenuLenght = pet.WalkLength;
-        pet.Icon = Sprite.Crop(pet.IdleSpriteSheet, pet.IdleLength, 0);
 
         return pet;
     }
+
+    /// <summary>
+    /// 动画只由活动宠物或当前预览持有，素材失效时沿用目录图标
+    /// </summary>
+    internal static Sprite CreateSprite(PetInfo pet, string action)
+    {
+        string path = $"{pet.GifPrefix}_{action}_8fps.gif";
+        try
+        {
+            BitmapSource sheet = GifSpriteSheet.Load(path, out int count);
+
+            return new Sprite(sheet, count, AnimationSpeed);
+        }
+        catch (Exception error) when (IsGifError(error))
+        {
+            Debug.WriteLine($"Skipping {path}: {error.Message}");
+
+            return new Sprite(pet.Icon, 1, AnimationSpeed);
+        }
+    }
+
+    private static bool IsGifError(Exception error) => error is IOException or InvalidDataException or UnauthorizedAccessException
+        or ArgumentException or NotSupportedException or FormatException or COMException or InvalidOperationException;
 }

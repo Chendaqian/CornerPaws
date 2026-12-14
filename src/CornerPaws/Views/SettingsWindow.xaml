@@ -445,7 +445,17 @@
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Margin="6,0"><Hyperlink TextDecorations="{x:Null}" NavigateUri="https://creativecommons.org/licenses/by/4.0/" ToolTip="{DynamicResource CreativeCommons}"><InlineUIContainer><Image Source="/Resources/cc-by-4.0.png" Width="80" Height="58" /></InlineUIContainer></Hyperlink></TextBlock>
                                             <TextBlock Margin="6,0"><Hyperlink TextDecorations="{x:Null}" NavigateUri="https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md" ToolTip="{DynamicResource JsonLicense}"><InlineUIContainer><Image Source="/Resources/mit-black.png" Width="108" Height="58" /></InlineUIContainer></Hyperlink></TextBlock>
-                                            <TextBlock Margin="6,0"><Hyperlink TextDecorations="{x:Null}" NavigateUri="https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content" ToolTip="{DynamicResource AiDisclosure}"><InlineUIContainer><Image Source="/Resources/eu-ai-generated-black.png" Width="200" Height="58" /></InlineUIContainer></Hyperlink></TextBlock>
+                                            <TextBlock Margin="6,0">
+                                                <Hyperlink TextDecorations="{x:Null}" NavigateUri="https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content" ToolTip="{DynamicResource AiDisclosure}">
+                                                    <InlineUIContainer>
+                                                        <Image Width="200" Height="58">
+                                                            <Image.Source>
+                                                                <BitmapImage UriSource="/Resources/eu-ai-generated-black.png" DecodePixelWidth="600" />
+                                                            </Image.Source>
+                                                        </Image>
+                                                    </InlineUIContainer>
+                                                </Hyperlink>
+                                            </TextBlock>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>

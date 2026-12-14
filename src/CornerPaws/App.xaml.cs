@@ -15,30 +15,42 @@ using System.Windows.Media;
 namespace CornerPaws;
 
 /// <summary>
-/// 应用程序入口，负责单实例、设置加载、托盘菜单和宠物桌面层
+/// 在初始化 WPF 前检查单实例，所有版本共用同一个互斥体
+/// </summary>
+internal static class Program
+{
+    [STAThread]
+    internal static int Main()
+    {
+        using Mutex instance = new Mutex(false, Settings.AppName, out bool first);
+        if (!first)
+            return 0;
+
+        App app = new App();
+        app.InitializeComponent();
+
+        return app.Run();
+    }
+}
+
+/// <summary>
+/// 负责设置加载、托盘菜单和宠物桌面层
 /// </summary>
 public partial class App : Application
 {
     private static readonly ResourceManager _strings = new ResourceManager("CornerPaws.SettingsMenu", typeof(App).Assembly);
-    private Mutex _instance;
     private TaskbarIcon _tray;
     private SettingsWindow _settings;
     private PetDesktop _overlay;
     private string _theme;
 
     /// <summary>
-    /// 初始化单实例互斥体、宠物目录、设置、托盘图标和桌面宠物
+    /// 初始化宠物目录、设置、托盘图标和桌面宠物
     /// </summary>
     /// <param name="e">启动事件参数</param>
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        _instance = new Mutex(true, "CornerPaws", out bool first);
-        if (!first)
-        {
-            Shutdown();
-            return;
-        }
 
         PetManager.LoadCatalog();
         try
@@ -163,7 +175,7 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// 释放桌面宠物、托盘图标和单实例互斥体
+    /// 释放桌面宠物和托盘图标
     /// </summary>
     /// <param name="e">退出事件参数</param>
     protected override void OnExit(ExitEventArgs e)
@@ -171,7 +183,6 @@ public partial class App : Application
         SystemEvents.UserPreferenceChanged -= OnPreferencesChanged;
         _overlay?.Dispose();
         _tray?.Dispose();
-        _instance?.Dispose();
         base.OnExit(e);
     }
 }

@@ -67,10 +67,14 @@ internal static class PetLoader
     /// <returns>可直接显示的宠物实例</returns>
     public static Pet CreatePet(PetInfo info)
     {
-        Sprite idle = new Sprite(info.IdleSpriteSheet, info.IdleLength, info.IdleSpeed);
-        Sprite walk = new Sprite(info.WalkSpriteSheet, info.WalkLength, info.WalkSpeed);
-        Sprite run = new Sprite(info.RunSpriteSheet, info.RunLength, info.RunSpeed);
-        Sprite pet = new Sprite(info.PetSpriteSheet, info.PetLength, info.PetSpeed);
+        Sprite CreateSprite(string action, BitmapSource sheet, int length, float speed) => info.IsVSCodePet
+            ? VSCodePetCatalog.CreateSprite(info, action)
+            : new Sprite(sheet, length, speed);
+
+        Sprite idle = CreateSprite("idle", info.IdleSpriteSheet, info.IdleLength, info.IdleSpeed);
+        Sprite walk = CreateSprite("walk", info.WalkSpriteSheet, info.WalkLength, info.WalkSpeed);
+        Sprite run = CreateSprite("run", info.RunSpriteSheet, info.RunLength, info.RunSpeed);
+        Sprite pet = CreateSprite("swipe", info.PetSpriteSheet, info.PetLength, info.PetSpeed);
 
         Pet instance = new Pet(info.Id, info.Name, idle, walk, run, pet)
         {

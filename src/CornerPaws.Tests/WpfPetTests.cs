@@ -19,6 +19,19 @@ namespace CornerPaws.Tests;
 public sealed class WpfPetTests
 {
     /// <summary>
+    /// 已有版本持有互斥体时，重复启动在创建 WPF 应用之前退出
+    /// </summary>
+    [Fact]
+    public void SecondInstanceExitsBeforeInitializingWpf()
+    {
+        using System.Threading.Mutex instance = new System.Threading.Mutex(false, "CornerPaws");
+        Application current = Application.Current;
+
+        Assert.Equal(0, Program.Main());
+        Assert.Same(current, Application.Current);
+    }
+
+    /// <summary>
     /// 宠物区域对齐到任务栏底部
     /// </summary>
     /// <param name="workBottom">工作区底边</param>
@@ -275,7 +288,7 @@ public sealed class WpfPetTests
     public void SwitchingCatalogSourcesPreservesSelections()
     {
         PetInfo dog = new PetInfo { Id = 1 };
-        PetInfo cat = new PetInfo { Id = 1000000002100, IsVSCodePet = true };
+        PetInfo cat = new PetInfo { Id = 1000000002100, GifPrefix = "cat/black" };
         PetInfo fox = new PetInfo { Id = 3463941294L, IsSteamWorkshopPet = true };
         SettingsViewModel model = new SettingsViewModel([dog, cat, fox], [dog, null, null, null, null, null]);
         model.CatalogSource = 1;

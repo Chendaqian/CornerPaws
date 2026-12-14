@@ -407,7 +407,9 @@ public partial class SettingsWindow : Window
             return;
 
         _hover = tile;
-        _animation = new Sprite(tile.Pet.MenuSpriteSheet, tile.Pet.MenuLenght, tile.Pet.MenuSpeed);
+        _animation = tile.Pet.IsVSCodePet
+            ? VSCodePetCatalog.CreateSprite(tile.Pet, "walk")
+            : new Sprite(tile.Pet.MenuSpriteSheet, tile.Pet.MenuLenght, tile.Pet.MenuSpeed);
         _preview.Start();
     }
 

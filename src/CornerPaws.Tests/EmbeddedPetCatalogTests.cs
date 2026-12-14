@@ -68,10 +68,45 @@ namespace CornerPaws.Tests
                     Assert.DoesNotContain("VS Code Pets", translation.Info.Desc, StringComparison.OrdinalIgnoreCase);
                 }
                 Assert.True(pet.Icon.IsFrozen);
+                Assert.Equal(48, pet.Icon.PixelWidth);
                 Assert.True(pet.IdleLength > 0 && pet.WalkLength > 0 && pet.RunLength > 0 && pet.PetLength > 0);
                 Pet instance = PetLoader.CreatePet(pet);
-                Assert.True(instance.GetCurrentImage().IsFrozen);
+                AssertAnimation(instance.Sprite, pet.IdleLength);
+                instance.Petanimator.PlayWalkAnimation();
+                AssertAnimation(instance.Sprite, pet.WalkLength);
+                instance.Petanimator.PlayRunAnimation();
+                AssertAnimation(instance.Sprite, pet.RunLength);
+                AssertAnimation(instance.Petanimator.PettingSprite, pet.PetLength);
+
+                Assert.Null(pet.IdleSpriteSheet);
+                Assert.Null(pet.WalkSpriteSheet);
+                Assert.Null(pet.RunSpriteSheet);
+                Assert.Null(pet.PetSpriteSheet);
+                Assert.Null(pet.MenuSpriteSheet);
             }
+        }
+
+        private static void AssertAnimation(Sprite sprite, int length)
+        {
+            CroppedBitmap frame = Assert.IsType<CroppedBitmap>(sprite.AdvanceFrame());
+            Assert.True(frame.IsFrozen);
+            Assert.Equal(frame.PixelWidth * length, frame.Source.PixelWidth);
+        }
+
+        /// <summary>
+        /// 目录加载后若 GIF 已被移除，悬停预览仍能显示原图标
+        /// </summary>
+        [Fact]
+        public void MissingPreviewFallsBackToCatalogIcon()
+        {
+            PetInfo pet = new PetInfo
+            {
+                GifPrefix = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N")),
+                Icon = Core.Helpers.PictureTranslator.DecodeSpriteImage("1|1\n#123456")
+            };
+
+            Sprite preview = VSCodePetCatalog.CreateSprite(pet, "walk");
+            Assert.Same(pet.Icon, Assert.IsType<CroppedBitmap>(preview.AdvanceFrame()).Source);
         }
 
         /// <summary>
