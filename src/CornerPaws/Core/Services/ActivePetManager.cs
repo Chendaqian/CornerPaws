@@ -58,7 +58,9 @@ public static class PetManager
             if (pet == null)
             {
                 pet = PetLoader.CreatePet(info);
-                pet.Position.X = RandomG.GetNextInt(Min_X, Max_X);
+                pet.Position.X = Settings.Default.BoundaryEnabled
+                    ? RandomG.GetNextInt(Min_X, Max_X)
+                    : RandomG.GetNextInt(0, Desktop.Width);
                 pet.InitializeMotion();
             }
             ordered.Add(pet);

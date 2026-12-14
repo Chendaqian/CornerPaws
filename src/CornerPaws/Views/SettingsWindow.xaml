@@ -304,7 +304,7 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
-                                    <DockPanel Margin="0,0,0,12">
+                                    <DockPanel Margin="0,0,0,12" IsEnabled="{Binding BoundaryEnabled}">
                                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
                                             <ToggleButton Style="{StaticResource SwitchStyle}" IsChecked="{Binding Draft.ForceBoundary}" AutomationProperties.Name="{DynamicResource ForceBoundary}" />
                                         </StackPanel>
@@ -315,7 +315,8 @@
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,12">
                                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
-                                            <Button x:Name="Boundary" Content="{DynamicResource BoundaryEdit}" MinWidth="76" Click="OnBoundary" />
+                                            <Button x:Name="Boundary" Content="{DynamicResource BoundaryEdit}" MinWidth="76" Click="OnBoundary" IsEnabled="{Binding BoundaryEnabled}" />
+                                            <ToggleButton Style="{StaticResource SwitchStyle}" Margin="14,0,0,0" IsChecked="{Binding BoundaryEnabled}" AutomationProperties.Name="{DynamicResource WalkingBoundary}" />
                                         </StackPanel>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource WalkingBoundary}" />
@@ -375,7 +376,7 @@
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,12">
                                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
-                                            <Slider x:Name="SpacesSlider" Value="{Binding Draft.Spaces}" Minimum="0" Maximum="20" TickFrequency="1" SmallChange="1" LargeChange="1" AutomationProperties.Name="{DynamicResource VerticalOffset}" />
+                                            <Slider x:Name="SpacesSlider" Value="{Binding Draft.Spaces}" Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" LargeChange="1" AutomationProperties.Name="{DynamicResource VerticalOffset}" />
                                             <TextBlock Width="38" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding Draft.Spaces}" />
                                         </StackPanel>
                                         <StackPanel VerticalAlignment="Center">

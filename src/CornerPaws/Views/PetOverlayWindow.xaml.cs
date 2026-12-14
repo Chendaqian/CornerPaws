@@ -147,20 +147,37 @@ public partial class PetOverlayWindow : Window
     }
 
     /// <summary>
-    /// 开始菜单弹出时临时抬高地面，结束后恢复任务栏层级
+    /// 计算指定垂直间距和开始菜单状态下的地面坐标
+    /// </summary>
+    /// <param name="areaBottom">宠物区域底边</param>
+    /// <param name="workBottom">工作区底边</param>
+    /// <param name="spaces">用户设置的垂直间距</param>
+    /// <param name="menuOpen">开始菜单是否在当前显示器打开</param>
+    /// <returns>宠物脚下的屏幕纵坐标</returns>
+    internal static int CalculateFloor(int areaBottom, int workBottom, int spaces, bool menuOpen)
+    {
+        int floor = areaBottom - spaces;
+
+        return menuOpen
+            ? Math.Min(floor, workBottom)
+            : floor;
+    }
+
+    /// <summary>
+    /// 开始菜单弹出时按需避让任务栏，结束后恢复原位置和层级
     /// </summary>
     /// <param name="menu">开始菜单窗口句柄，没有时为 IntPtr.Zero</param>
     internal void AlignWithTaskbar(IntPtr menu)
     {
-        // 开始菜单会把任务栏提升到普通置顶窗口之上，临时让出它占用的高度
-        bool raised = menu != IntPtr.Zero && DisplayLayout.SameMonitor(menu, Display.Taskbar);
-        int floor = (raised ? Display.Work.Bottom : Area.Bottom) - Settings.Default.Spaces;
+        // 开始菜单打开时仅避让任务栏，不重复叠加用户设置的垂直间距
+        bool menuOpen = menu != IntPtr.Zero && DisplayLayout.SameMonitor(menu, Display.Taskbar);
+        int floor = CalculateFloor(Area.Bottom, Display.Work.Bottom, Settings.Default.Spaces, menuOpen);
         if (floor != Floor)
         {
             Floor = floor;
             Place();
         }
-        if (!raised)
+        if (!menuOpen)
             Desktop.KeepAboveTaskbar(_handle, Display.Taskbar);
     }
 
@@ -237,6 +254,7 @@ public partial class PetOverlayWindow : Window
     /// <returns>限制后的横坐标</returns>
     internal int ClampX(Pet pet, int x, bool enforce)
     {
+        enforce &= _desktop.Behavior.BoundaryEnabled;
         int margin = Math.Min(Area.Width / 2, pet.EdgeMargin);
         int left = enforce ? Math.Max(margin, LeftGrip) : margin;
         int right = enforce ? Math.Min(Area.Width - margin, RightGrip) : Area.Width - margin;

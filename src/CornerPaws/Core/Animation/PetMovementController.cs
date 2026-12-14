@@ -88,8 +88,8 @@ public class PetController
         if (!_started)
             return;
 
-        int left = Math.Max(minX, _pet.EdgeMargin);
-        int right = Math.Min(maxX, _pet.RightLimit);
+        int left = settings.BoundaryEnabled ? Math.Max(minX, _pet.EdgeMargin) : _pet.EdgeMargin;
+        int right = settings.BoundaryEnabled ? Math.Min(maxX, _pet.RightLimit) : _pet.RightLimit;
         if (left >= right)
         {
             left = _pet.EdgeMargin;

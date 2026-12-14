@@ -171,7 +171,7 @@
     <value>Roaming area</value>
   </data>
   <data name="WalkingBoundaryHint" xml:space="preserve">
-    <value>Drag the handles. The range scales to each display’s width.</value>
+    <value>Turn off to use the full display width. When on, drag the handles; the range scales to each display.</value>
   </data>
   <data name="BoundaryEdit" xml:space="preserve">
     <value>Adjust</value>

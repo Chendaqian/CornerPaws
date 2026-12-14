@@ -66,6 +66,7 @@ namespace CornerPaws.Tests
             Assert.Equal("Light", first.Theme);
             Assert.Equal("Avoid", first.Interaction);
             Assert.False(first.ForceBoundary);
+            Assert.True(first.BoundaryEnabled);
             Assert.Equal("Selected", first.DisplayMode);
             Assert.Empty(first.DisabledDisplays);
             Assert.Empty(first.PetDisplays);
@@ -81,6 +82,7 @@ namespace CornerPaws.Tests
             File.WriteAllText(path, "{\"Theme\":\"Dark\",\"Pets\":[1,-1,-1,-1]}", Encoding.UTF8);
             Settings saved = Settings.Load(path, _root);
             Assert.Equal("Dark", saved.Theme);
+            Assert.True(saved.BoundaryEnabled);
             Assert.Equal("en-US", saved.Language);
             Assert.Equal(1, saved.Pets[0]);
             Assert.All(saved.Pets[1..], id => Assert.Equal(-1, id));
@@ -114,8 +116,12 @@ namespace CornerPaws.Tests
         /// <param name="expected">预期生效的间距</param>
         [Theory]
         [InlineData(-20, 0)]
+        [InlineData(0, 0)]
         [InlineData(1, 1)]
-        [InlineData(30, 20)]
+        [InlineData(20, 20)]
+        [InlineData(30, 30)]
+        [InlineData(100, 100)]
+        [InlineData(101, 100)]
         public void KeepsVerticalGapWithinScreen(int saved, int expected)
         {
             string path = Path.Combine(_root, "settings.json");
@@ -189,6 +195,28 @@ namespace CornerPaws.Tests
             Assert.Equal("main", restored.PetDisplays[3414413443]);
             Assert.Equal(8, Assert.Single(restored.PetSpeeds).Value);
             Assert.Contains("left", restored.DisabledDisplays);
+        }
+
+        /// <summary>
+        /// 关闭活动范围后保存开关并保留原来的边界和强制设置
+        /// </summary>
+        [Fact]
+        public void DisabledBoundarySurvivesRestartAndKeepsCustomRange()
+        {
+            string path = Path.Combine(_root, "settings.json");
+            Settings settings = new Settings { BoundaryEnabled = false, ForceBoundary = true, MinX = 300, MaxX = 800 };
+            settings.Write(path);
+            Settings restored = Settings.Load(path, _root);
+            Settings draft = restored.Copy();
+            Assert.False(restored.BoundaryEnabled);
+            Assert.True(restored.ForceBoundary);
+            Assert.Equal(300, restored.MinX);
+            Assert.Equal(800, restored.MaxX);
+            draft.BoundaryEnabled = true;
+            Assert.False(restored.BoundaryEnabled);
+            draft.Write(path);
+
+            Assert.True(Settings.Load(path, _root).BoundaryEnabled);
         }
 
         /// <summary>

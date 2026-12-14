@@ -198,6 +198,11 @@ public partial class SettingsWindow : Window
     {
         _pendingBehavior ??= Settings.Default.Copy();
         change(_pendingBehavior);
+        if (!_pendingBehavior.BoundaryEnabled)
+        {
+            PetManager.BordersVisible = false;
+            Boundary.SetResourceReference(ContentProperty, "BoundaryEdit");
+        }
         _overlay.RefreshBehavior(_pendingBehavior);
         _saveBehavior.Stop();
         _saveBehavior.Start();

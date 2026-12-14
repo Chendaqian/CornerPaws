@@ -50,6 +50,30 @@ public sealed class WpfPetTests
     }
 
     /// <summary>
+    /// 开始菜单只在必要时避让任务栏，关闭后恢复用户设置的位置
+    /// </summary>
+    /// <param name="areaBottom">宠物区域底边</param>
+    /// <param name="workBottom">工作区底边</param>
+    /// <param name="spaces">垂直间距</param>
+    /// <param name="normalFloor">菜单关闭时的地面坐标</param>
+    /// <param name="menuFloor">菜单打开时的地面坐标</param>
+    [Theory]
+    [InlineData(1080, 1032, 0, 1080, 1032)]
+    [InlineData(1080, 1032, 3, 1077, 1032)]
+    [InlineData(1080, 1032, 20, 1060, 1032)]
+    [InlineData(1080, 1032, 48, 1032, 1032)]
+    [InlineData(1080, 1032, 100, 980, 980)]
+    [InlineData(1080, 1080, 100, 980, 980)]
+    [InlineData(-462, -510, 3, -465, -510)]
+    [InlineData(-462, -510, 100, -562, -562)]
+    public void StartMenuOnlyRaisesPetsWhenTheirFloorOverlapsTaskbar(int areaBottom, int workBottom, int spaces, int normalFloor, int menuFloor)
+    {
+        Assert.Equal(normalFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, false));
+        Assert.Equal(menuFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, true));
+        Assert.Equal(normalFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, false));
+    }
+
+    /// <summary>
     /// 冻结帧保留透明通道，循环播放且不复制图像
     /// </summary>
     [Fact]
@@ -143,9 +167,13 @@ public sealed class WpfPetTests
         model.Slots[0].Size = 4;
         model.Slots[0].Speed = 10;
         model.Interaction = "Friendly";
+        model.BoundaryEnabled = false;
         Assert.Equal(4, live.ScaleFor(pet.Id));
         Assert.Equal(10, live.PetSpeeds[pet.Id]);
         Assert.Equal("Friendly", live.Interaction);
+        Assert.False(live.BoundaryEnabled);
+        model.BoundaryEnabled = true;
+        Assert.True(live.BoundaryEnabled);
         Assert.Equal(originalOffset, live.Spaces);
         model.Slots[0].UseDefaultSize();
         Assert.Equal(7, live.ScaleFor(pet.Id));
@@ -375,6 +403,56 @@ public sealed class WpfPetTests
         for (int i = 0; i < 3; i++)
             ghost.Petcontroler.AdvanceMotion(null, 500, 800, settings);
         Assert.Equal(500, ghost.Position.X);
+    }
+
+    /// <summary>
+    /// 关闭活动范围时可走到范围外，重新开启后按原设置返回
+    /// </summary>
+    /// <param name="forced">是否强制边界</param>
+    /// <param name="target">原活动范围之外的目标</param>
+    [Theory]
+    [InlineData(true, 100)]
+    [InlineData(false, 100)]
+    [InlineData(true, 1100)]
+    [InlineData(false, 1100)]
+    public void DisabledBoundaryAllowsWalkingOutsideCustomRangeAndCanBeRestored(bool forced, int target)
+    {
+        Settings settings = new Settings { BoundaryEnabled = false, ForceBoundary = forced };
+        Pet ghost = CreateGhost(650);
+        ghost.FitToDisplay(1200, 100, 1);
+        ghost.Petcontroler.WalkTo(target);
+        for (int frame = 0; frame < 200 && ghost.Position.X != target; frame++)
+            ghost.Petcontroler.AdvanceMotion(null, 500, 800, settings);
+        Assert.Equal(target, ghost.Position.X);
+        ghost.Petcontroler.AdvanceMotion(null, 500, 800, settings);
+        Assert.Equal(target, ghost.Position.X);
+
+        settings.BoundaryEnabled = true;
+        ghost.Petcontroler.AdvanceMotion(null, 500, 800, settings);
+
+        Assert.Equal(forced ? Math.Clamp(target, 500, 800) : target + (target < 500 ? 4 : -4), ghost.Position.X);
+    }
+
+    /// <summary>
+    /// 关闭活动范围后仍限制在屏幕内
+    /// </summary>
+    /// <param name="forced">是否强制边界</param>
+    /// <param name="target">屏幕之外的目标</param>
+    [Theory]
+    [InlineData(true, -100)]
+    [InlineData(false, -100)]
+    [InlineData(true, 1300)]
+    [InlineData(false, 1300)]
+    public void DisabledBoundaryStillKeepsPetsOnScreen(bool forced, int target)
+    {
+        Pet ghost = CreateGhost(650);
+        ghost.FitToDisplay(1200, 100, 1);
+        Settings settings = new Settings { BoundaryEnabled = false, ForceBoundary = forced };
+        ghost.Position.X = target;
+        ghost.Petcontroler.WalkTo(target);
+        ghost.Petcontroler.AdvanceMotion(null, 500, 800, settings);
+
+        Assert.Equal(target < 0 ? ghost.EdgeMargin : ghost.RightLimit, ghost.Position.X);
     }
 
     /// <summary>

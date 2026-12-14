@@ -284,6 +284,22 @@ internal sealed class SettingsViewModel : ObservableObject
     }
 
     /// <summary>
+    /// 是否使用自定义活动范围
+    /// </summary>
+    public bool BoundaryEnabled
+    {
+        get => Draft.BoundaryEnabled;
+        set
+        {
+            if (value == Draft.BoundaryEnabled)
+                return;
+
+            ChangeBehavior(settings => settings.BoundaryEnabled = value);
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// 已选择的宠物槽位
     /// </summary>
     public ObservableCollection<PetTile> Slots { get; } = new ObservableCollection<PetTile>();
@@ -364,6 +380,7 @@ internal sealed class SettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(Draft));
         OnPropertyChanged(nameof(DefaultSize));
         OnPropertyChanged(nameof(Interaction));
+        OnPropertyChanged(nameof(BoundaryEnabled));
     }
 
     /// <summary>

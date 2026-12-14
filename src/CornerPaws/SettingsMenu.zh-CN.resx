@@ -169,7 +169,7 @@
     <value>活动范围</value>
   </data>
   <data name="WalkingBoundaryHint" xml:space="preserve">
-    <value>拖动手柄设置范围，其他屏幕按宽度等比例调整。</value>
+    <value>关闭后可沿整个屏幕底部活动。开启后拖动手柄设置范围，其他屏幕等比例调整。</value>
   </data>
   <data name="BoundaryEdit" xml:space="preserve">
     <value>调整</value>

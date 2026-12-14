@@ -79,6 +79,11 @@ internal sealed class Settings
     public bool ForceBoundary { get; set; } = true;
 
     /// <summary>
+    /// 是否使用自定义活动范围
+    /// </summary>
+    public bool BoundaryEnabled { get; set; } = true;
+
+    /// <summary>
     /// 显示器使用模式：Primary、Selected 或 Roam
     /// </summary>
     public string DisplayMode { get; set; } = "Primary";
@@ -216,7 +221,7 @@ internal sealed class Settings
         settings.Language = string.Equals(settings.Language, "zh-CN", StringComparison.OrdinalIgnoreCase) ? "zh-CN" : "en-US";
         if (settings.Theme is not ("Dark" or "Light"))
             settings.Theme = "System";
-        settings.Spaces = Math.Clamp(settings.Spaces, 0, 20);
+        settings.Spaces = Math.Clamp(settings.Spaces, 0, 100);
         settings.AvoidZone = Math.Clamp(settings.AvoidZone, 50, 250);
         if (settings.Interaction is not ("Friendly" or "Observe"))
             settings.Interaction = "Avoid";
