@@ -68,7 +68,21 @@ jobs:
           $artifacts = & ./scripts/Publish-Artifacts.ps1 -ExpectedVersion $env:RELEASE_VERSION -NoLaunch
           foreach ($artifact in $artifacts) {
               $archivePath = "$($artifact.Path).zip"
-              Compress-Archive -Path (Join-Path $artifact.Path '*') -DestinationPath $archivePath -Force
+              if (Test-Path -LiteralPath $archivePath) {
+                  Remove-Item -LiteralPath $archivePath -Force
+              }
+              $zipRoot = "CornerPaws-win-$($artifact.Architecture)"
+              $zip = [IO.Compression.ZipFile]::Open($archivePath, [IO.Compression.ZipArchiveMode]::Create)
+              try {
+                  foreach ($file in Get-ChildItem -LiteralPath $artifact.Path -Recurse -File) {
+                      $relativePath = [IO.Path]::GetRelativePath($artifact.Path, $file.FullName).Replace('\', '/')
+                      [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                          $zip, $file.FullName, "$zipRoot/$relativePath", [IO.Compression.CompressionLevel]::Optimal)
+                  }
+              }
+              finally {
+                  $zip.Dispose()
+              }
               "$($artifact.Architecture)=$archivePath" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding UTF8
           }
 
