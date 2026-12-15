@@ -115,7 +115,16 @@
             <Border Background="{DynamicResource HoverBrush}" CornerRadius="8,8,0,0" MouseLeftButtonDown="OnTitleDrag">
                 <DockPanel Margin="16,0,8,0">
                     <Image Source="/Resources/app.ico" Width="16" Height="16" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" />
-                    <Button DockPanel.Dock="Right" Style="{StaticResource IconButtonStyle}" ToolTip="{DynamicResource Close}" Click="OnClose">
+                    <Button DockPanel.Dock="Right" ToolTip="{DynamicResource Close}" Click="OnClose">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource IconButtonStyle}">
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource PressedBrush}" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
                         <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.4" />
                     </Button>
                     <TextBlock VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Text="{DynamicResource Settings}" />
@@ -375,6 +384,24 @@
                                         </StackPanel>
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,12">
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
+                                            <ToggleButton x:Name="TaskbarTopSwitch" Style="{StaticResource SwitchStyle}" IsChecked="{Binding Draft.AlignToTaskbarTop}" AutomationProperties.Name="{DynamicResource AlignToTaskbarTop}" />
+                                        </StackPanel>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource AlignToTaskbarTop}" />
+                                            <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource AlignToTaskbarTopHint}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <DockPanel Margin="0,0,0,12">
+                                        <DockPanel.Style>
+                                            <Style TargetType="DockPanel">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsChecked, ElementName=TaskbarTopSwitch}" Value="True">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DockPanel.Style>
                                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
                                             <Slider x:Name="SpacesSlider" Value="{Binding Draft.Spaces}" Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" LargeChange="1" AutomationProperties.Name="{DynamicResource VerticalOffset}" />
                                             <TextBlock Width="38" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding Draft.Spaces}" />

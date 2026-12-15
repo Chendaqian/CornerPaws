@@ -96,7 +96,7 @@ public partial class PetOverlayWindow : Window
         Display = display;
         Area = display.Area(Settings.Default.TopMost);
         Ratio = (double)Area.Width / Desktop.Width;
-        Floor = Area.Bottom - Settings.Default.Spaces;
+        Floor = CalculateFloor(Area.Bottom, Display.Work.Bottom, Settings.Default.Spaces, Settings.Default.AlignToTaskbarTop, false);
         _contentHeight = height;
         InitializeComponent();
         Topmost = Settings.Default.TopMost;
@@ -152,10 +152,14 @@ public partial class PetOverlayWindow : Window
     /// <param name="areaBottom">宠物区域底边</param>
     /// <param name="workBottom">工作区底边</param>
     /// <param name="spaces">用户设置的垂直间距</param>
+    /// <param name="alignToTaskbarTop">是否贴齐任务栏上沿</param>
     /// <param name="menuOpen">开始菜单是否在当前显示器打开</param>
     /// <returns>宠物脚下的屏幕纵坐标</returns>
-    internal static int CalculateFloor(int areaBottom, int workBottom, int spaces, bool menuOpen)
+    internal static int CalculateFloor(int areaBottom, int workBottom, int spaces, bool alignToTaskbarTop, bool menuOpen)
     {
+        if (alignToTaskbarTop)
+            return workBottom;
+
         int floor = areaBottom - spaces;
 
         return menuOpen
@@ -171,7 +175,7 @@ public partial class PetOverlayWindow : Window
     {
         // 开始菜单打开时仅避让任务栏，不重复叠加用户设置的垂直间距
         bool menuOpen = menu != IntPtr.Zero && DisplayLayout.SameMonitor(menu, Display.Taskbar);
-        int floor = CalculateFloor(Area.Bottom, Display.Work.Bottom, Settings.Default.Spaces, menuOpen);
+        int floor = CalculateFloor(Area.Bottom, Display.Work.Bottom, Settings.Default.Spaces, Settings.Default.AlignToTaskbarTop, menuOpen);
         if (floor != Floor)
         {
             Floor = floor;

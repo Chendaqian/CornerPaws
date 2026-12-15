@@ -104,7 +104,12 @@ internal sealed class Settings
     public Dictionary<long, int> PetSpeeds { get; set; } = new Dictionary<long, int>(PetLimit);
 
     /// <summary>
-    /// 宠物与任务栏之间的垂直间距
+    /// 是否让宠物贴齐各显示器的工作区底边
+    /// </summary>
+    public bool AlignToTaskbarTop { get; set; }
+
+    /// <summary>
+    /// 手动模式下从宠物区域底边向上移动的像素数
     /// </summary>
     public int Spaces { get; set; }
 

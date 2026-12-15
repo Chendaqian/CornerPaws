@@ -81,9 +81,23 @@ public sealed class WpfPetTests
     [InlineData(-462, -510, 100, -562, -562)]
     public void StartMenuOnlyRaisesPetsWhenTheirFloorOverlapsTaskbar(int areaBottom, int workBottom, int spaces, int normalFloor, int menuFloor)
     {
-        Assert.Equal(normalFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, false));
-        Assert.Equal(menuFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, true));
-        Assert.Equal(normalFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, false));
+        Assert.Equal(normalFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, false, false));
+        Assert.Equal(menuFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, false, true));
+        Assert.Equal(normalFloor, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, spaces, false, false));
+    }
+
+    /// <summary>
+    /// 自动对齐使用各屏工作区的底边，忽略保存的手动偏移
+    /// </summary>
+    [Theory]
+    [InlineData(1800, 1705)]
+    [InlineData(1440, 1392)]
+    [InlineData(-462, -522)]
+    [InlineData(1080, 1080)]
+    public void AutomaticAlignmentUsesEachDisplaysWorkArea(int areaBottom, int workBottom)
+    {
+        Assert.Equal(workBottom, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, 95, true, false));
+        Assert.Equal(workBottom, PetOverlayWindow.CalculateFloor(areaBottom, workBottom, 95, true, true));
     }
 
     /// <summary>

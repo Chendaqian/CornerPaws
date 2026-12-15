@@ -7,9 +7,12 @@ using System.Collections;
 using System.Globalization;
 using System.IO;
 using System.Resources;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
 using System.Windows.Media;
 
 namespace CornerPaws;
@@ -44,6 +47,10 @@ public partial class App : Application
     private PetDesktop _overlay;
     private string _theme;
 
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetForegroundWindow(IntPtr window);
+
     /// <summary>
     /// 初始化宠物目录、设置、托盘图标和桌面宠物
     /// </summary>
@@ -72,11 +79,20 @@ public partial class App : Application
 
         _tray = (TaskbarIcon)FindResource("TrayIcon");
         _tray.TrayLeftMouseDown += (sender, args) => ShowSettings(true);
-        ContextMenu menu = new ContextMenu();
+        ContextMenu menu = new ContextMenu { Placement = PlacementMode.MousePoint };
         menu.Items.Add(CreateItem("Settings", "SettingsIconGeometry", () => ShowSettings(false)));
         menu.Items.Add(new Separator());
         menu.Items.Add(CreateItem("TrayExit", "ExitIconGeometry", Shutdown));
         _tray.ContextMenu = menu;
+        _tray.PreviewTrayContextMenuOpen += (sender, args) =>
+        {
+            args.Handled = true;
+            menu.UpdateDefaultStyle();
+            menu.IsOpen = true;
+            if (PresentationSource.FromVisual(menu) is HwndSource source)
+                SetForegroundWindow(source.Handle);
+            menu.Focus();
+        };
         _overlay = new PetDesktop();
     }
 

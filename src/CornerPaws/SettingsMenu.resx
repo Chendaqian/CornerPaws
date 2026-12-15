@@ -161,6 +161,12 @@
   <data name="UseDefaultSize" xml:space="preserve">
     <value>Use default</value>
   </data>
+  <data name="AlignToTaskbarTop" xml:space="preserve">
+    <value>Align to the top of the taskbar</value>
+  </data>
+  <data name="AlignToTaskbarTopHint" xml:space="preserve">
+    <value>Use the bottom of each display’s work area.</value>
+  </data>
   <data name="VerticalOffset" xml:space="preserve">
     <value>Vertical offset</value>
   </data>

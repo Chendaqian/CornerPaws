@@ -159,6 +159,12 @@
   <data name="UseDefaultSize" xml:space="preserve">
     <value>跟随默认</value>
   </data>
+  <data name="AlignToTaskbarTop" xml:space="preserve">
+    <value>贴齐任务栏上沿</value>
+  </data>
+  <data name="AlignToTaskbarTopHint" xml:space="preserve">
+    <value>按各显示器的工作区底边自动定位。</value>
+  </data>
   <data name="VerticalOffset" xml:space="preserve">
     <value>垂直位置</value>
   </data>
