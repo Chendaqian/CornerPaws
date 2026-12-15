@@ -32,14 +32,12 @@ jobs:
         id: version
         run: |
           $ErrorActionPreference = 'Stop'
-          foreach ($architecture in 'x86', 'x64') {
-              dotnet build src/CornerPaws.sln -c Release "-p:Platform=$architecture" --nologo -v:minimal
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build src/CornerPaws.sln -c Release --nologo -v:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-              $version = & ./scripts/Get-ReleaseVersion.ps1 -AssemblyPath "./src/CornerPaws/bin/$architecture/Release/net8.0-windows/win-$architecture/CornerPaws.dll"
-              if ($env:GITHUB_REF_NAME -cnotin @($version, "v$version")) {
-                  throw "标签 $env:GITHUB_REF_NAME 与 $architecture 程序集版本 $version 不一致。"
-              }
+          $version = & ./scripts/Get-ReleaseVersion.ps1 -AssemblyPath "./src/CornerPaws/bin/Release/net8.0-windows/win-x64/CornerPaws.dll"
+          if ($env:GITHUB_REF_NAME -cnotin @($version, "v$version")) {
+              throw "标签 $env:GITHUB_REF_NAME 与程序集版本 $version 不一致。"
           }
           "version=$version" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding UTF8
 
@@ -54,12 +52,10 @@ jobs:
       - name: Run tests
         run: |
           $ErrorActionPreference = 'Stop'
-          foreach ($architecture in 'x86', 'x64') {
-              dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj --no-build -c Release --arch $architecture "-p:Platform=$architecture"
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
+          dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj --no-build -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Package Windows x86 and x64 ZIPs
+      - name: Package Windows x64 ZIPs
         id: package
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
@@ -71,7 +67,7 @@ jobs:
               if (Test-Path -LiteralPath $archivePath) {
                   Remove-Item -LiteralPath $archivePath -Force
               }
-              $zipRoot = "CornerPaws-win-$($artifact.Architecture)"
+              $zipRoot = "CornerPaws-win-x64-$($artifact.Variant)"
               $zip = [IO.Compression.ZipFile]::Open($archivePath, [IO.Compression.ZipArchiveMode]::Create)
               try {
                   foreach ($file in Get-ChildItem -LiteralPath $artifact.Path -Recurse -File) {
@@ -83,7 +79,12 @@ jobs:
               finally {
                   $zip.Dispose()
               }
-              "$($artifact.Architecture)=$archivePath" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding UTF8
+              $outputName = if ($artifact.Variant -eq 'self-contained') {
+                  'selfContained'
+              } else {
+                  $artifact.Variant
+              }
+              "$outputName=$archivePath" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding UTF8
           }
 
       - name: Publish GitHub Release
@@ -92,7 +93,7 @@ jobs:
           name: v${{ steps.version.outputs.version }}
           body_path: ${{ runner.temp }}/cornerpaws-release-notes.md
           files: |
-            ${{ steps.package.outputs.x86 }}
-            ${{ steps.package.outputs.x64 }}
+            ${{ steps.package.outputs.selfContained }}
+            ${{ steps.package.outputs.framework }}
           fail_on_unmatched_files: true
           overwrite_files: true

@@ -4,17 +4,17 @@
 
 - `src/CornerPaws.sln` 包含 WPF 应用和 xUnit 测试。应用入口为 `src/CornerPaws/App.xaml.cs`，目标框架为 `net8.0-windows`。
 - `src/CornerPaws/Views/` 存放设置、宠物窗口和主题，`ViewModels/` 管理设置和选择。宠物加载、动画、移动和显示器检测在 `Core/`，素材在 `Data/` 和 `Resources/`。
-- `src/CornerPaws/Properties/Settings.cs` 管理首次启动默认值、旧配置迁移与 JSON 保存。两个架构共用 `%LOCALAPPDATA%\CornerPaws\settings.json`。
+- `src/CornerPaws/Properties/Settings.cs` 管理首次启动默认值、旧配置迁移与 JSON 保存。不同发布包共用 `%LOCALAPPDATA%\CornerPaws\settings.json`。
 - `src/CornerPaws.Tests/` 存放测试，`scripts/` 管理导入和发布。
 
 ## 构建与验证
 
 在 Windows 上使用 PowerShell 7 和支持 .NET 8 的 SDK。脚本以 `$ErrorActionPreference = 'Stop'` 开始，读写文本指定 UTF-8，调用构建等外部程序后检查退出码。
 
-- `dotnet build src/CornerPaws.sln -c Debug -p:Platform=x64` 还原并构建解决方案。
-- `dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj -c Debug --arch x64 -p:Platform=x64 --no-build` 运行已构建的测试。验证 32 位版本时，将两条命令中的 `x64` 都改为 `x86`。
+- `dotnet build src/CornerPaws.sln -c Debug` 还原并构建解决方案。
+- `dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj -c Debug --no-build` 运行已构建的测试。
 - `dotnet run --project src/CornerPaws/CornerPaws.csproj` 启动应用。
-- `pwsh -File scripts/Publish-Artifacts.ps1 -NoLaunch` 生成本地 x86、x64 发布目录。脚本替换目录前会关闭应用。版本取自 `src/CornerPaws/CornerPaws.csproj` 的 `<Version>`。完整流程见 [发布指南](wiki/releasing.md)。
+- `pwsh -File scripts/Publish-Artifacts.ps1 -NoLaunch` 生成本地 x64 自包含和框架依赖发布目录。脚本替换目录前会关闭应用。版本取自 `src/CornerPaws/CornerPaws.csproj` 的 `<Version>`。完整流程见 [发布指南](wiki/releasing.md)。
 
 ## 代码和测试
 

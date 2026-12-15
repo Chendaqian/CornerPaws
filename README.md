@@ -18,8 +18,8 @@ CornerPaws is a Windows desktop companion. Up to 12 animated pets can roam along
 
 ## Download and run
 
-1. Download `CornerPaws-v<version>-win-x64.zip` for x64 Windows or `CornerPaws-v<version>-win-x86.zip` for 32-bit Windows. [GitHub Releases](https://github.com/Chendaqian/CornerPaws/releases)
-2. Extract the entire archive and run `CornerPaws.exe`. Both builds include the .NET 8 desktop runtime.
+1. Download `CornerPaws-v<version>-win-x64-self-contained.zip` (includes the .NET 8 desktop runtime) or `CornerPaws-v<version>-win-x64-framework.zip` (requires the .NET 8 Desktop Runtime x64). [GitHub Releases](https://github.com/Chendaqian/CornerPaws/releases)
+2. Extract the entire archive and run `CornerPaws.exe`.
 3. Left-click the notification area icon to open **Pets**, or right-click it for **Settings** and **Exit**. Check the hidden icons menu if needed.
 
 On first launch, six pets are ready to use. The initial profile uses Simplified Chinese, the light theme, and **Shy** mode, in which pets move away from the pointer. Pets stay on top and hide on any display running a full-screen app. Start with Windows is off by default.
@@ -44,18 +44,18 @@ Use Windows, PowerShell 7, and a .NET SDK with support for .NET 8 desktop apps. 
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-dotnet build src/CornerPaws.sln -c Debug -p:Platform=x64
+dotnet build src/CornerPaws.sln -c Debug
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj -c Debug --arch x64 -p:Platform=x64 --no-build
+dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj -c Debug --no-build
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 dotnet run --project src/CornerPaws/CornerPaws.csproj
 ```
 
-Use `x86` in the build and test commands to verify the 32-bit build. To debug in Visual Studio, select **CornerPaws** as the startup project and press **F5**.
+To debug in Visual Studio, select **CornerPaws** as the startup project and press **F5**.
 
 ## Packaging
 
-Run `pwsh -File scripts/Publish-Artifacts.ps1` to build self-contained x86 and x64 folders under `release/`. The script closes CornerPaws before replacing the output folders and offers to launch the matching build after three seconds. Use `-NoLaunch` to skip launch. A Git tag triggers the GitHub release workflow, which tests both architectures and publishes two ZIPs. [Release procedure](wiki/releasing.md)
+Run `pwsh -File scripts/Publish-Artifacts.ps1` to build self-contained and framework x64 folders under `release/`. The script closes CornerPaws before replacing the output folders and offers to launch the self-contained build after three seconds. Use `-NoLaunch` to skip launch. A Git tag triggers the GitHub release workflow, which tests the project and publishes both ZIPs. [Release procedure](wiki/releasing.md)
 
 ## Project layout
 

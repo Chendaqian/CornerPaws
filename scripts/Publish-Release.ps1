@@ -5,7 +5,7 @@
 .PARAMETER CommitMessage
     有待提交改动时使用的提交信息，默认是 chore: release v<版本>。
 .PARAMETER WaitForRelease
-    等待本次标签推送触发的 GitHub Actions，并检查 Release 中的 x86 和 x64 ZIP。
+    等待本次标签推送触发的 GitHub Actions，并检查 Release 中的 x64 自包含和框架依赖 ZIP。
 .EXAMPLE
     pwsh -File scripts/Publish-Release.ps1 -WhatIf
 .EXAMPLE
@@ -116,7 +116,7 @@ $version = & {
 }
 $tag = "v$version"
 $tagRef = "refs/tags/$tag"
-$archiveNames = "CornerPaws-$tag-win-x86.zip", "CornerPaws-$tag-win-x64.zip"
+$archiveNames = "CornerPaws-$tag-win-x64-self-contained.zip", "CornerPaws-$tag-win-x64-framework.zip"
 $notes = & (Join-Path $PSScriptRoot 'Get-ReleaseNotes.ps1') -Version $version
 [string]$localTagObject = Invoke-ReleaseGit -Arguments @('tag', '--list', $tag, '--format=%(objectname)')
 
@@ -196,7 +196,7 @@ Invoke-ReleaseGit -Arguments @('push', '--atomic', '--no-follow-tags', $tagLease
     '--', $Remote, $branchRefspec, $tagRefspec) | Out-Null
 Invoke-ReleaseGit -Arguments @('update-ref', $tagRef, $tagObject, $localTagObject) | Out-Null
 
-Write-Host "已推送 $tag。GitHub Actions 将重新构建并发布 x86 和 x64 版本。"
+Write-Host "已推送 $tag。GitHub Actions 将重新构建并发布 x64 的自包含和框架依赖版本。"
 if ($WaitForRelease) {
     Wait-ForGitHubRelease -PreviousRunIds $previousRunIds
 }

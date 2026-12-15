@@ -1,9 +1,7 @@
 #requires -Version 7
 <#
 .SYNOPSIS
-    构建 CornerPaws 并输出可运行的 Windows x86 和 x64 文件夹。
-.PARAMETER Architecture
-    指定要构建的架构，默认同时构建 x86 和 x64。
+    构建 CornerPaws 并输出 Windows x64 的自包含和框架依赖文件夹。
 .PARAMETER VersionOnly
     构建临时程序集并返回版本号。
 .PARAMETER NoLaunch
@@ -18,9 +16,6 @@ param(
     [string]$OutputRoot = (Join-Path $PSScriptRoot '../release'),
     [ValidatePattern('^\d+\.\d+\.\d+$')]
     [string]$ExpectedVersion,
-    [ValidateNotNullOrEmpty()]
-    [ValidateSet('x86', 'x64')]
-    [string[]]$Architecture = @('x86', 'x64'),
     [switch]$VersionOnly,
     [switch]$NoLaunch
 )
@@ -77,41 +72,51 @@ function Confirm-ArtifactLaunch {
     return $true
 }
 
-if ($VersionOnly -and -not $PSBoundParameters.ContainsKey('Architecture')) {
-    $Architecture = @('x86')
-}
-$architectures = @($Architecture | ForEach-Object { $_.ToLowerInvariant() } | Select-Object -Unique)
 $project = Join-Path $PSScriptRoot '../src/CornerPaws/CornerPaws.csproj'
 $outputDirectory = New-Item -ItemType Directory -Path $OutputRoot -Force
 $stage = New-Item -ItemType Directory -Path (Join-Path $outputDirectory.FullName ".pack-$([Guid]::NewGuid().ToString('N'))")
-
-$requiredFiles = 'CornerPaws.exe', 'CornerPaws.dll', 'CornerPaws.runtimeconfig.json', 'CornerPaws.deps.json', 'coreclr.dll', 'PresentationFramework.dll', 'Hardcodet.NotifyIcon.Wpf.dll', 'CommunityToolkit.Mvvm.dll', 'BouncyCastle.Cryptography.dll', 'Newtonsoft.Json.dll', 'zh-CN/CornerPaws.resources.dll'
+$variants = if ($VersionOnly) {
+    @('framework')
+} else {
+    @('self-contained', 'framework')
+}
+$requiredFiles = 'CornerPaws.exe', 'CornerPaws.dll', 'CornerPaws.runtimeconfig.json', 'CornerPaws.deps.json', 'Hardcodet.NotifyIcon.Wpf.dll', 'CommunityToolkit.Mvvm.dll', 'BouncyCastle.Cryptography.dll', 'Newtonsoft.Json.dll', 'zh-CN/CornerPaws.resources.dll'
 $artifacts = [System.Collections.Generic.List[object]]::new()
 $version = $ExpectedVersion
 $keepStage = $false
 try {
-    foreach ($target in $architectures) {
-        $buildDirectory = Join-Path $stage.FullName "build-$target"
-        & dotnet publish $project -c $Configuration -r "win-$target" --self-contained true "-p:Platform=$target" -o $buildDirectory -p:DebugType=None -p:DebugSymbols=false --nologo -v:minimal | Out-Host
-        if ($LASTEXITCODE -ne 0) {
-            throw "CornerPaws $target 构建失败，退出码 $LASTEXITCODE。"
+    foreach ($variant in $variants) {
+        $selfContained = $variant -eq 'self-contained'
+        $selfContainedValue = if ($selfContained) {
+            'true'
+        } else {
+            'false'
         }
-        foreach ($file in $requiredFiles) {
+        $buildDirectory = Join-Path $stage.FullName "build-$variant"
+        & dotnet publish $project -c $Configuration -r 'win-x64' --self-contained $selfContainedValue -o $buildDirectory -p:DebugType=None -p:DebugSymbols=false --nologo -v:minimal | Out-Host
+        if ($LASTEXITCODE -ne 0) {
+            throw "CornerPaws $variant 构建失败，退出码 $LASTEXITCODE。"
+        }
+        $variantRequiredFiles = @($requiredFiles)
+        if ($selfContained) {
+            $variantRequiredFiles += 'coreclr.dll', 'PresentationFramework.dll'
+        }
+        foreach ($file in $variantRequiredFiles) {
             if (-not (Test-Path -LiteralPath (Join-Path $buildDirectory $file) -PathType Leaf)) {
-                throw "$target 构建产物缺少 $file。"
+                throw "$variant 构建产物缺少 $file。"
             }
         }
 
         $builtVersion = & (Join-Path $PSScriptRoot 'Get-ReleaseVersion.ps1') -AssemblyPath (Join-Path $buildDirectory 'CornerPaws.dll')
         if ($version -and $version -ne $builtVersion) {
-            throw "$target 的程序集版本 $builtVersion 与预期版本 $version 不一致。"
+            throw "$variant 的程序集版本 $builtVersion 与预期版本 $version 不一致。"
         }
         $version = $builtVersion
         if ($VersionOnly) {
             continue
         }
 
-        $path = Join-Path $outputDirectory.FullName "CornerPaws-v$version-win-$target"
+        $path = Join-Path $outputDirectory.FullName "CornerPaws-v$version-win-x64-$variant"
         $existing = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
         if ($existing -and (-not $existing.PSIsContainer -or
             $existing.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint) -or
@@ -119,10 +124,11 @@ try {
             throw "发布目录无法替换 $path。"
         }
         $artifacts.Add([pscustomobject]@{
-            Architecture = $target
+            Architecture = 'x64'
+            Variant = $variant
             Path = $path
             Build = $buildDirectory
-            Backup = Join-Path $stage.FullName "previous-$target"
+            Backup = Join-Path $stage.FullName "previous-$variant"
             Existing = $null -ne $existing
         })
     }
@@ -171,14 +177,10 @@ finally {
 
 foreach ($artifact in $artifacts) {
     Write-Host "已生成 $($artifact.Path)"
-    [pscustomobject]@{ Version = $version; Architecture = $artifact.Architecture; Path = $artifact.Path }
+    [pscustomobject]@{ Version = $version; Architecture = $artifact.Architecture; Variant = $artifact.Variant; Path = $artifact.Path }
 }
 
-$nativeArchitecture = if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'X64') { 'x64' } else { 'x86' }
-$launchArtifact = $artifacts | Where-Object Architecture -EQ $nativeArchitecture | Select-Object -First 1
-if ($null -eq $launchArtifact -and [Environment]::Is64BitOperatingSystem) {
-    $launchArtifact = $artifacts[0]
-}
-if ($launchArtifact -and (Confirm-ArtifactLaunch -Target $launchArtifact.Architecture)) {
+$launchArtifact = $artifacts | Where-Object Variant -EQ 'self-contained' | Select-Object -First 1
+if ($launchArtifact -and (Confirm-ArtifactLaunch -Target 'x64')) {
     Start-Process -FilePath (Join-Path $launchArtifact.Path 'CornerPaws.exe') -WorkingDirectory $launchArtifact.Path
 }

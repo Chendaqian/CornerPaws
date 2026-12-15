@@ -9,9 +9,7 @@
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<Version>1.2.1</Version>
 		<NeutralLanguage>en</NeutralLanguage>
-		<Platforms>AnyCPU;x86;x64</Platforms>
-		<RuntimeIdentifier Condition="'$(Platform)' == 'x86'">win-x86</RuntimeIdentifier>
-		<RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
 		<PackageProjectUrl>https://github.com/Chendaqian/CornerPaws</PackageProjectUrl>
 	</PropertyGroup>
 	<ItemGroup>

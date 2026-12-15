@@ -6,11 +6,11 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 ## 下载与启动
 
-1. 从 [GitHub Releases](https://github.com/Chendaqian/CornerPaws/releases) 下载对应的 Windows ZIP。x64 Windows 选择 x64，32 位 Windows 选择 x86。下载后完整解压。
+1. 从 [GitHub Releases](https://github.com/Chendaqian/CornerPaws/releases) 下载 Windows x64 ZIP。`self-contained` 版包含 .NET 8 桌面运行时，`framework` 版需要先安装 x64 版 .NET 8 桌面运行时。下载后完整解压。
 2. 双击 `CornerPaws.exe`。首次启动时，应用自动加载六只宠物，并创建本机配置。
 3. 左键单击通知区域里的 CornerPaws 图标直达设置中的 **宠物**。找不到图标时，点击任务栏的隐藏图标箭头。右键菜单可打开 **设置** 或 **退出**。
 
-发布包已包含 .NET 8 桌面运行时。请完整解压后运行，保留同目录的 DLL 和语言文件。如果双击后没有出现新窗口，先查看通知区域，应用只运行一个实例。
+请完整解压后运行，保留同目录的 DLL 和语言文件。如果双击后没有出现新窗口，先查看通知区域，应用只运行一个实例。
 
 ## 首次启动的设置
 
@@ -93,13 +93,13 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 ## 检查更新
 
-在 **关于** 页点击 **检查更新**。发现新版本后，确认打开 GitHub 下载页，选择与系统架构匹配的 ZIP。退出当前程序后再替换文件。
+在 **关于** 页点击 **检查更新**。发现新版本后，确认打开 GitHub 下载页并选择对应的 x64 ZIP。退出当前程序后再替换文件。
 
 ![关于页，包含版本信息和检查更新](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-about.png)
 
 ## 设置保存与迁移
 
-x86 和 x64 共用 `%LOCALAPPDATA%\CornerPaws\settings.json`。应用优先读取已有设置。首次启动时，如果没有 JSON 设置或备份，会尝试从 `%LOCALAPPDATA%\lazarchee\CornerPaws.exe_Url_*\<版本>\user.config` 迁移最近保存的有效配置。再次保存时会将上一份 JSON 备份为 `settings.json.bak`。
+不同发布包共用 `%LOCALAPPDATA%\CornerPaws\settings.json`。应用优先读取已有设置。首次启动时，如果没有 JSON 设置或备份，会尝试从 `%LOCALAPPDATA%\lazarchee\CornerPaws.exe_Url_*\<版本>\user.config` 迁移最近保存的有效配置。再次保存时会将上一份 JSON 备份为 `settings.json.bak`。
 
 `Pets` 依次记录 12 个槽位的宠物 ID，`-1` 表示空位。`PetScale` 保存默认大小，`PetScales` 按宠物 ID 保存单独设置的大小。更换槽位或重新选择宠物后，仍保留它的大小。移动程序目录后，关闭再开启登录自启动，以更新启动路径。
 

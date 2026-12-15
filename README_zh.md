@@ -19,8 +19,8 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 ## 下载与运行
 
-1. 下载与 Windows 架构对应的 ZIP。x64 版选 `CornerPaws-v<版本>-win-x64.zip`，32 位版选 `CornerPaws-v<版本>-win-x86.zip`。[GitHub Releases](https://github.com/Chendaqian/CornerPaws/releases)
-2. 完整解压 ZIP，运行 `CornerPaws.exe`。两个发布包均包含 .NET 8 桌面运行时。
+1. 下载 `CornerPaws-v<版本>-win-x64-self-contained.zip`（包含 .NET 8 桌面运行时）或 `CornerPaws-v<版本>-win-x64-framework.zip`（需要安装 x64 版 .NET 8 桌面运行时）。[GitHub Releases](https://github.com/Chendaqian/CornerPaws/releases)
+2. 完整解压 ZIP，运行 `CornerPaws.exe`。
 3. 左键单击托盘图标进入「宠物」，右键可打开设置或退出。找不到图标时，展开任务栏的隐藏图标。
 
 首次启动就有六只宠物。默认使用浅色主题、简体中文和躲避模式，宠物会避开鼠标。宠物置顶，并在对应屏幕全屏时自动隐藏。登录自启动默认关闭。
@@ -35,7 +35,7 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 - **显示器**选择活动屏幕、为宠物固定屏幕、开启跨屏漫游或全屏隐藏。
 - **关于**查看素材来源和开源库，或检查 GitHub Releases 上的新版本。
 
-点击「应用」保存并继续调整，点击「保存」同时关闭窗口。x86、x64 共用 `%LOCALAPPDATA%\CornerPaws\settings.json`。升级时读取已有设置，也可在设置窗口选择「恢复默认」再应用。
+点击「应用」保存并继续调整，点击「保存」同时关闭窗口。不同发布包共用 `%LOCALAPPDATA%\CornerPaws\settings.json`。升级时读取已有设置，也可在设置窗口选择「恢复默认」再应用。
 
 发布包自带 125 款宠物，解压后即可使用。包含 11 只基础宠物、19 只额外的创意工坊宠物和 95 款 VS Code Pets。其余 11 份创意工坊素材与基础宠物共用卡片，并补充拖拽和下落动作。[宠物素材与本地目录](wiki/wiki.md#宠物素材)
 
@@ -45,18 +45,18 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-dotnet build src/CornerPaws.sln -c Debug -p:Platform=x64
+dotnet build src/CornerPaws.sln -c Debug
 if ($LASTEXITCODE -ne 0) { throw '构建失败。' }
-dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj -c Debug --arch x64 -p:Platform=x64 --no-build
+dotnet test src/CornerPaws.Tests/CornerPaws.Tests.csproj -c Debug --no-build
 if ($LASTEXITCODE -ne 0) { throw '测试失败。' }
 dotnet run --project src/CornerPaws/CornerPaws.csproj
 ```
 
-将构建和测试命令中的 `x64` 改为 `x86` 可验证 32 位版本。用 Visual Studio 调试时，将 **CornerPaws** 设为启动项目，按 **F5**。
+用 Visual Studio 调试时，将 **CornerPaws** 设为启动项目，按 **F5**。
 
 ## 打包与发布
 
-运行 `pwsh -File scripts/Publish-Artifacts.ps1`，在 `release/` 生成自包含的 x86 和 x64 文件夹。脚本替换文件夹前会关闭当前程序。交互终端倒计时 3 秒后可自动启动，传入 `-NoLaunch` 跳过启动。推送版本标签会触发 GitHub Actions，测试两个架构并发布两个 ZIP。[发布流程](wiki/releasing.md)
+运行 `pwsh -File scripts/Publish-Artifacts.ps1`，在 `release/` 生成自包含和框架依赖的 x64 文件夹。脚本替换文件夹前会关闭当前程序。交互终端倒计时 3 秒后可自动启动自包含版本，传入 `-NoLaunch` 跳过启动。推送版本标签会触发 GitHub Actions，测试项目并发布两个 ZIP。[发布流程](wiki/releasing.md)
 
 ## 项目结构
 
