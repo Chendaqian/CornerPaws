@@ -42,7 +42,12 @@ function Invoke-ReleaseGit {
 function Invoke-ReleaseGh {
     param([string[]]$Arguments)
 
-    $result = @(& gh @Arguments --repo $releaseRepository 2>&1)
+    $repoOption = if ($Arguments[0] -eq 'repo' -and $Arguments[1] -eq 'view') {
+        @()
+    } else {
+        @('--repo', $releaseRepository)
+    }
+    $result = @(& gh @Arguments @repoOption 2>&1)
     if ($LASTEXITCODE -ne 0) {
         throw "gh $($Arguments[0]) $($Arguments[1]) 失败。$([Environment]::NewLine)$($result -join [Environment]::NewLine)"
     }
@@ -146,7 +151,7 @@ if ($WaitForRelease) {
     }
     $releaseHost = $Matches.host -replace '^ssh\.github\.com$', 'github.com'
     $releaseRepository = "$releaseHost/$($Matches.path)"
-    Invoke-ReleaseGh -Arguments @('repo', 'view', '--json', 'nameWithOwner') | Out-Null
+    Invoke-ReleaseGh -Arguments @('repo', 'view', $releaseRepository, '--json', 'nameWithOwner') | Out-Null
 }
 
 $remoteTag = Invoke-ReleaseGit -Arguments @('ls-remote', '--refs', '--', $pushUrl, $tagRef)
