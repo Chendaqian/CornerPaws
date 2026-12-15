@@ -262,7 +262,7 @@
     <value>宠物所在屏幕</value>
   </data>
   <data name="AssignmentHint" xml:space="preserve">
-    <value>选择固定屏幕后，宠物会留在该屏幕。自动分配的宠物可在漫游模式下跨屏。</value>
+    <value>固定屏幕的宠物会留在指定屏幕。自动分配会轮流安排起始屏幕。选择「跨屏漫游」后，自动分配的宠物才会偶尔走到相邻且已启用的屏幕。</value>
   </data>
   <data name="Interaction" xml:space="preserve">
     <value>交互模式</value>

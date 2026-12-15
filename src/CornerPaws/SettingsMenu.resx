@@ -264,7 +264,7 @@
     <value>Pet placement</value>
   </data>
   <data name="AssignmentHint" xml:space="preserve">
-    <value>Pinned pets stay on one display. Automatic pets can cross adjacent displays in roaming mode.</value>
+    <value>Pinned pets stay on their assigned display. Automatic assignment cycles through enabled displays for starting positions. Select “Roam across displays” to let automatically assigned pets occasionally walk to an adjacent enabled display.</value>
   </data>
   <data name="Interaction" xml:space="preserve">
     <value>Interaction</value>
