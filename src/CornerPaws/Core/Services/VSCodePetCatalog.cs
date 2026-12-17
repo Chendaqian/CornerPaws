@@ -151,7 +151,7 @@ internal static class VSCodePetCatalog
             PetSpeed = AnimationSpeed,
             MenuSpeed = AnimationSpeed
         };
-        pet.Icon = GifSpriteSheet.Load(prefix + "_idle_8fps.gif", out pet.IdleLength, iconOnly: true);
+        pet.IdleLength = GifSpriteSheet.ReadFrameCount(prefix + "_idle_8fps.gif");
         pet.WalkLength = GifSpriteSheet.ReadFrameCount(prefix + "_walk_8fps.gif");
         pet.RunLength = GifSpriteSheet.ReadFrameCount(prefix + "_run_8fps.gif");
         pet.PetLength = GifSpriteSheet.ReadFrameCount(prefix + "_swipe_8fps.gif");
@@ -160,10 +160,24 @@ internal static class VSCodePetCatalog
         return pet;
     }
 
+    internal static BitmapSource LoadIcon(PetInfo pet)
+    {
+        try
+        {
+            return GifSpriteSheet.Load($"{pet.GifPrefix}_idle_8fps.gif", out _, iconOnly: true);
+        }
+        catch (Exception error) when (IsGifError(error))
+        {
+            Debug.WriteLine($"Skipping {pet.GifPrefix} icon: {error.Message}");
+
+            return null;
+        }
+    }
+
     /// <summary>
-    /// 动画只由活动宠物或当前预览持有，素材失效时沿用目录图标
+    /// 动画只由活动宠物或当前预览持有，素材失效时尝试显示待机图标
     /// </summary>
-    internal static Sprite CreateSprite(PetInfo pet, string action)
+    internal static Sprite CreateSprite(PetInfo pet, string action, BitmapSource icon = null)
     {
         string path = $"{pet.GifPrefix}_{action}_8fps.gif";
         try
@@ -176,7 +190,7 @@ internal static class VSCodePetCatalog
         {
             Debug.WriteLine($"Skipping {path}: {error.Message}");
 
-            return new Sprite(pet.Icon, 1, AnimationSpeed);
+            return PetLoader.CreateStillSprite(pet, icon, AnimationSpeed);
         }
     }
 

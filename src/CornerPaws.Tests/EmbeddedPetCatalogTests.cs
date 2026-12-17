@@ -67,8 +67,10 @@ namespace CornerPaws.Tests
                     Assert.False(string.IsNullOrWhiteSpace(translation.Info.Desc));
                     Assert.DoesNotContain("VS Code Pets", translation.Info.Desc, StringComparison.OrdinalIgnoreCase);
                 }
-                Assert.True(pet.Icon.IsFrozen);
-                Assert.Equal(48, pet.Icon.PixelWidth);
+                Assert.Null(pet.Icon);
+                BitmapSource icon = PetLoader.LoadIcon(pet);
+                Assert.True(icon.IsFrozen);
+                Assert.Equal(48, icon.PixelWidth);
                 Assert.True(pet.IdleLength > 0 && pet.WalkLength > 0 && pet.RunLength > 0 && pet.PetLength > 0);
                 Pet instance = PetLoader.CreatePet(pet);
                 AssertAnimation(instance.Sprite, pet.IdleLength);
@@ -101,12 +103,12 @@ namespace CornerPaws.Tests
         {
             PetInfo pet = new PetInfo
             {
-                GifPrefix = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N")),
-                Icon = Core.Helpers.PictureTranslator.DecodeSpriteImage("1|1\n#123456")
+                GifPrefix = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"))
             };
+            BitmapSource icon = Core.Helpers.PictureTranslator.DecodeSpriteImage("1|1\n#123456");
 
-            Sprite preview = VSCodePetCatalog.CreateSprite(pet, "walk");
-            Assert.Same(pet.Icon, Assert.IsType<CroppedBitmap>(preview.AdvanceFrame()).Source);
+            Sprite preview = PetLoader.CreatePreview(pet, icon);
+            Assert.Same(icon, Assert.IsType<CroppedBitmap>(preview.AdvanceFrame()).Source);
         }
 
         /// <summary>
@@ -195,18 +197,19 @@ namespace CornerPaws.Tests
             Assert.Equal(30, catalog.Values.Count(pet => pet.IsSteamWorkshopPet));
             Assert.False(catalog.ContainsKey(3414372584L));
             PetInfo capy = catalog[2];
-            Assert.NotNull(capy.DragAnimation.Sheet);
-            Assert.NotNull(capy.FallAnimation.Sheet);
+            Pet capyInstance = PetLoader.CreatePet(capy);
+            Assert.NotNull(capyInstance.Petanimator.DragSprite);
+            Assert.NotNull(capyInstance.Petanimator.FallSprite);
             Assert.Contains(catalog[3463941294L].I18Ns, item => item.Name == "zh-CN");
             foreach (PetInfo pet in catalog.Values)
                 Assert.NotNull(PetLoader.CreatePet(pet).GetCurrentImage());
         }
 
         /// <summary>
-        /// 本地素材只加载一次，单帧预览回退到待机动作
+        /// 本地素材按需加载，单帧预览回退到待机动作
         /// </summary>
         [Fact]
-        public void LoadsLocalSheetsOnceAndUsesIdleForSingleFramePreviews()
+        public void LoadsLocalSheetsOnDemandAndUsesIdleForSingleFramePreviews()
         {
             string root = Path.Combine(Path.GetTempPath(), "CornerPaws-" + Guid.NewGuid().ToString("N"));
             Dictionary<long, PetInfo> catalog = new Dictionary<long, PetInfo>();
@@ -232,15 +235,30 @@ namespace CornerPaws.Tests
                 Assert.False(pet.IsSteamWorkshopPet);
                 Assert.Equal("Pup", pet.Name);
                 Assert.Equal(2, pet.MenuLenght);
-                Assert.Equal(16, pet.Icon.PixelWidth);
-                Assert.Equal(32, pet.MenuSpriteSheet.PixelWidth);
+                Assert.Null(pet.Icon);
+                Assert.Null(pet.MenuSpriteSheet);
+                Assert.Null(pet.IdleSpriteSheet);
+                BitmapSource icon = PetLoader.LoadIcon(pet);
+                Assert.True(icon.IsFrozen);
+                Assert.Equal(16, icon.PixelWidth);
+                CroppedBitmap preview = Assert.IsType<CroppedBitmap>(PetLoader.CreatePreview(pet).AdvanceFrame());
+                Assert.Equal(32, preview.Source.PixelWidth);
+                Assert.IsNotType<WriteableBitmap>(preview.Source);
                 Assert.Equal(3, pet.DragAnimation.Length);
-                Assert.Null(pet.FallAnimation.Sheet);
+                Assert.Equal(0, pet.FallAnimation.Length);
                 Pet active = PetLoader.CreatePet(pet);
                 active.Petanimator.PlayFlightAnimation(true);
                 Assert.Same(active.Petanimator.DragSprite, active.Sprite);
                 active.Petanimator.PlayFlightAnimation(false);
                 Assert.Same(active.Petanimator.DragSprite, active.Sprite);
+                Assert.Null(pet.IdleSpriteSheet);
+
+                File.Delete(Path.Combine(folder, "idle.png"));
+                File.Delete(Path.Combine(folder, "icon.png"));
+                Sprite fallback = PetLoader.CreatePreview(pet, icon);
+                Assert.Same(icon, Assert.IsType<CroppedBitmap>(fallback.AdvanceFrame()).Source);
+                Assert.NotNull(PetLoader.CreatePet(pet).GetCurrentImage());
+                AssertAnimation(active.Sprite, 3);
             }
             finally
             {

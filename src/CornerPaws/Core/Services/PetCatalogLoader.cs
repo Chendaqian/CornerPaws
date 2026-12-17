@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Windows;
 using System.Windows.Media.Imaging;
 
 namespace CornerPaws.Core.Services;
@@ -67,22 +68,28 @@ internal static class PetLoader
     /// <returns>可直接显示的宠物实例</returns>
     public static Pet CreatePet(PetInfo info)
     {
-        Sprite CreateSprite(string action, BitmapSource sheet, int length, float speed) => info.IsVSCodePet
-            ? VSCodePetCatalog.CreateSprite(info, action)
-            : new Sprite(sheet, length, speed);
+        Sprite CreateSprite(string action, BitmapSource sheet, int length, float speed)
+        {
+            if (info.IsVSCodePet)
+                return VSCodePetCatalog.CreateSprite(info, action == "pet" ? "swipe" : action);
+            if (info.WorkshopFolder != null)
+                sheet = TryLoadSheet(info.WorkshopFolder, action, length);
+
+            return sheet == null ? CreateStillSprite(info) : new Sprite(sheet, length, speed);
+        }
 
         Sprite idle = CreateSprite("idle", info.IdleSpriteSheet, info.IdleLength, info.IdleSpeed);
         Sprite walk = CreateSprite("walk", info.WalkSpriteSheet, info.WalkLength, info.WalkSpeed);
         Sprite run = CreateSprite("run", info.RunSpriteSheet, info.RunLength, info.RunSpeed);
-        Sprite pet = CreateSprite("swipe", info.PetSpriteSheet, info.PetLength, info.PetSpeed);
+        Sprite pet = CreateSprite("pet", info.PetSpriteSheet, info.PetLength, info.PetSpeed);
 
         Pet instance = new Pet(info.Id, info.Name, idle, walk, run, pet)
         {
             Speed = DefaultSpeed(info),
             Scale = info.Scale
         };
-        Sprite drag = CreateOptionalSprite(info.DragAnimation);
-        Sprite fall = CreateOptionalSprite(info.FallAnimation);
+        Sprite drag = CreateOptionalSprite(info.WorkshopMotionFolder, "drag", info.DragAnimation);
+        Sprite fall = CreateOptionalSprite(info.WorkshopMotionFolder, "fall", info.FallAnimation);
         instance.Petanimator.DragSprite = drag;
         instance.Petanimator.FallSprite = fall;
         Sprite[] sprites = [idle, walk, run, pet, drag, fall];
@@ -94,13 +101,48 @@ internal static class PetLoader
     }
 
     /// <summary>
-    /// 创建可选动作的精灵，素材缺失时返回 null
+    /// 读取设置页使用的单帧图标
     /// </summary>
-    /// <param name="animation">动作的精灵表、帧数和速度</param>
-    /// <returns>精灵实例或 null</returns>
-    private static Sprite CreateOptionalSprite((BitmapSource Sheet, int Length, float Speed) animation)
+    internal static BitmapSource LoadIcon(PetInfo pet)
     {
-        return animation.Sheet == null ? null : new Sprite(animation.Sheet, animation.Length, animation.Speed);
+        if (pet.IsVSCodePet)
+            return VSCodePetCatalog.LoadIcon(pet);
+        if (pet.WorkshopFolder != null)
+            return TryLoadSheet(pet.WorkshopFolder, "icon", pet.WorkshopIconLength, firstFrameOnly: true);
+
+        return pet.Icon;
+    }
+
+    /// <summary>
+    /// 为当前悬停的宠物创建预览动画
+    /// </summary>
+    internal static Sprite CreatePreview(PetInfo pet, BitmapSource icon = null)
+    {
+        if (pet.IsVSCodePet)
+            return VSCodePetCatalog.CreateSprite(pet, "walk", icon);
+
+        BitmapSource sheet = pet.WorkshopFolder == null
+            ? pet.MenuSpriteSheet
+            : TryLoadSheet(pet.WorkshopFolder, pet.WorkshopPreviewAction, pet.MenuLenght);
+
+        return sheet == null ? CreateStillSprite(pet, icon) : new Sprite(sheet, pet.MenuLenght, pet.MenuSpeed);
+    }
+
+    internal static Sprite CreateStillSprite(PetInfo pet, BitmapSource icon = null, float speed = 0.2f)
+    {
+        icon ??= LoadIcon(pet) ?? PictureTranslator.DecodeSpriteImage("1|1\n#t");
+
+        return new Sprite(icon, 1, speed);
+    }
+
+    private static Sprite CreateOptionalSprite(string folder, string action, (int Length, float Speed) animation)
+    {
+        if (animation.Length == 0)
+            return null;
+
+        BitmapSource sheet = TryLoadSheet(folder, action, animation.Length);
+
+        return sheet == null ? null : new Sprite(sheet, animation.Length, animation.Speed);
     }
 
     /// <summary>
@@ -226,27 +268,26 @@ internal static class PetLoader
             if (rates.Any(rate => !(rate >= 0 && rate <= 1)))
                 return null;
 
-            pet.MenuSpriteSheet = LoadSheet(directory, "icon", pet.MenuLenght);
-            pet.Icon = Sprite.Crop(pet.MenuSpriteSheet, pet.MenuLenght, 0);
-            pet.IdleSpriteSheet = LoadSheet(directory, "idle", pet.IdleLength);
-            pet.WalkSpriteSheet = LoadSheet(directory, "walk", pet.WalkLength);
-            pet.RunSpriteSheet = LoadSheet(directory, "run", pet.RunLength);
-            pet.PetSpriteSheet = LoadSheet(directory, "pet", pet.PetLength);
-            pet.DragAnimation = LoadOptionalAnimation(metadata, directory, "drag");
-            pet.FallAnimation = LoadOptionalAnimation(metadata, directory, "fall");
+            ValidateSheet(directory, "icon", pet.MenuLenght);
+            ValidateSheet(directory, "idle", pet.IdleLength);
+            ValidateSheet(directory, "walk", pet.WalkLength);
+            ValidateSheet(directory, "run", pet.RunLength);
+            ValidateSheet(directory, "pet", pet.PetLength);
+            pet.WorkshopFolder = directory;
+            pet.WorkshopIconLength = pet.MenuLenght;
+            pet.WorkshopPreviewAction = "icon";
+            SetWorkshopMotion(pet, directory, metadata);
             if (pet.MenuLenght == 1 || pet.MenuSpeed == 0)
             {
                 bool useIdle = pet.IdleLength > 1 && pet.IdleSpeed > 0;
-                pet.MenuSpriteSheet = useIdle ? pet.IdleSpriteSheet : pet.WalkSpriteSheet;
+                pet.WorkshopPreviewAction = useIdle ? "idle" : "walk";
                 pet.MenuLenght = useIdle ? pet.IdleLength : pet.WalkLength;
                 pet.MenuSpeed = useIdle ? pet.IdleSpeed : pet.WalkSpeed;
             }
 
             return pet;
         }
-        catch (Exception error) when (error is JsonException || error is IOException || error is InvalidDataException ||
-            error is UnauthorizedAccessException || error is ArgumentException || error is FormatException ||
-            error is OverflowException || error is NotSupportedException || error is InvalidCastException || error is System.Runtime.InteropServices.ExternalException)
+        catch (Exception error) when (error is JsonException || IsWorkshopAssetError(error))
         {
             Debug.WriteLine($"Skipping {directory} ({error.Message})");
 
@@ -264,8 +305,7 @@ internal static class PetLoader
         try
         {
             JObject metadata = JObject.Parse(File.ReadAllText(Path.Combine(directory, "data.json"), Encoding.UTF8));
-            pet.DragAnimation = LoadOptionalAnimation(metadata, directory, "drag");
-            pet.FallAnimation = LoadOptionalAnimation(metadata, directory, "fall");
+            SetWorkshopMotion(pet, directory, metadata);
         }
         catch (Exception error) when (error is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -273,24 +313,27 @@ internal static class PetLoader
         }
     }
 
-    /// <summary>
-    /// 读取可选动作的配置和精灵表
-    /// </summary>
-    /// <param name="metadata">宠物元数据</param>
-    /// <param name="directory">素材目录</param>
-    /// <param name="name">动作名称，例如 drag 或 fall</param>
-    /// <returns>动作的精灵表、帧数和速度，缺失时返回默认值</returns>
-    private static (BitmapSource Sheet, int Length, float Speed) LoadOptionalAnimation(JObject metadata, string directory, string name)
+    private static void SetWorkshopMotion(PetInfo pet, string directory, JObject metadata)
+    {
+        pet.WorkshopMotionFolder = directory;
+        pet.DragAnimation = ReadOptionalAnimation(metadata, directory, "drag");
+        pet.FallAnimation = ReadOptionalAnimation(metadata, directory, "fall");
+    }
+
+    private static (int Length, float Speed) ReadOptionalAnimation(JObject metadata, string directory, string name)
     {
         try
         {
             int length = (int?)metadata[$"{name}Length"] ?? 0;
             float speed = (float?)metadata[$"{name}Speed"] ?? 0.2f;
             if (length > 0 && speed is >= 0 and <= 1)
-                return (LoadSheet(directory, name, length), length, speed);
+            {
+                ValidateSheet(directory, name, length);
+
+                return (length, speed);
+            }
         }
-        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or
-            ArgumentException or FormatException or OverflowException or NotSupportedException or InvalidCastException or System.Runtime.InteropServices.ExternalException)
+        catch (Exception error) when (IsWorkshopAssetError(error))
         {
             Debug.WriteLine($"Skipping {name} animation in {directory} ({error.Message})");
         }
@@ -298,16 +341,39 @@ internal static class PetLoader
         return default;
     }
 
-    /// <summary>
-    /// 加载 PNG 精灵表并校验尺寸
-    /// </summary>
-    /// <param name="directory">素材目录</param>
-    /// <param name="name">动作名称，对应同名 PNG 文件</param>
-    /// <param name="frames">帧数</param>
-    /// <returns>冻结后的精灵表</returns>
-    private static WriteableBitmap LoadSheet(string directory, string name, int frames)
+    private static void ValidateSheet(string directory, string name, int frames)
     {
         using FileStream file = File.OpenRead(Path.Combine(directory, name + ".png"));
+        ReadSheetHeader(file, frames);
+    }
+
+    private static BitmapSource TryLoadSheet(string directory, string name, int frames, bool firstFrameOnly = false)
+    {
+        try
+        {
+            using FileStream file = File.OpenRead(Path.Combine(directory, name + ".png"));
+            BitmapFrame source = ReadSheetHeader(file, frames);
+            int width = firstFrameOnly ? source.PixelWidth / frames : source.PixelWidth;
+            int height = source.PixelHeight;
+            int stride = (width * source.Format.BitsPerPixel + 7) / 8;
+            byte[] pixels = new byte[stride * height];
+            source.CopyPixels(new Int32Rect(0, 0, width, height), pixels, stride, 0);
+            BitmapSource bitmap = BitmapSource.Create(width, height, source.DpiX, source.DpiY,
+                source.Format, source.Palette, pixels, stride);
+            bitmap.Freeze();
+
+            return bitmap;
+        }
+        catch (Exception error) when (IsWorkshopAssetError(error))
+        {
+            Debug.WriteLine($"Skipping {name} in {directory} ({error.Message})");
+
+            return null;
+        }
+    }
+
+    private static BitmapFrame ReadSheetHeader(FileStream file, int frames)
+    {
         if (frames < 1 || frames > 256 || file.Length > 8388608)
             throw new InvalidDataException();
 
@@ -316,11 +382,12 @@ internal static class PetLoader
         if (source.PixelHeight > 256 || source.PixelWidth > 8192 || source.PixelWidth % frames != 0 || source.PixelWidth / frames > 256)
             throw new InvalidDataException();
 
-        WriteableBitmap bitmap = new WriteableBitmap(source);
-        bitmap.Freeze();
-
-        return bitmap;
+        return source;
     }
+
+    private static bool IsWorkshopAssetError(Exception error) => error is IOException or InvalidDataException
+        or UnauthorizedAccessException or ArgumentException or FormatException or OverflowException or NotSupportedException
+        or InvalidCastException or InvalidOperationException or System.Runtime.InteropServices.ExternalException;
 
     /// <summary>
     /// 把保存的宠物 ID 列表恢复为目录项，并保持槽位顺序

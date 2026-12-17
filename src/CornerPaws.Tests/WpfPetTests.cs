@@ -5,7 +5,10 @@ using CornerPaws.Properties;
 using CornerPaws.ViewModels;
 using CornerPaws.Views;
 using System;
+using System.Collections;
+using System.IO;
 using System.Linq;
+using System.Resources;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using Xunit;
@@ -18,6 +21,23 @@ namespace CornerPaws.Tests;
 /// </summary>
 public sealed class WpfPetTests
 {
+    /// <summary>
+    /// 限制关于页标识的原始尺寸，避免解码时分配大图缓冲
+    /// </summary>
+    [Fact]
+    public void AboutBadgeUsesDisplaySizedEmbeddedImage()
+    {
+        using Stream resources = typeof(App).Assembly.GetManifestResourceStream("CornerPaws.g.resources");
+        using ResourceReader reader = new ResourceReader(resources);
+        DictionaryEntry badge = reader.Cast<DictionaryEntry>()
+            .Single(entry => (string)entry.Key == "resources/eu-ai-generated-black.png");
+        using Stream image = Assert.IsAssignableFrom<Stream>(badge.Value);
+        PngBitmapDecoder decoder = new PngBitmapDecoder(image, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.None);
+
+        Assert.InRange(decoder.Frames[0].PixelWidth, 1, 600);
+        Assert.InRange(decoder.Frames[0].PixelHeight, 1, 200);
+    }
+
     /// <summary>
     /// 已有版本持有互斥体时，重复启动在创建 WPF 应用之前退出
     /// </summary>

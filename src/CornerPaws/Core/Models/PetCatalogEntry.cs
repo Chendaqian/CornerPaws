@@ -33,15 +33,12 @@ public class PetInfo
     /// </summary>
     internal bool IsSteamWorkshopPet { get; set; }
 
-    /// <summary>
-    /// 拖拽动作的精灵表、帧数和播放速度
-    /// </summary>
-    internal (BitmapSource Sheet, int Length, float Speed) DragAnimation { get; set; }
-
-    /// <summary>
-    /// 下落动作的精灵表、帧数和播放速度
-    /// </summary>
-    internal (BitmapSource Sheet, int Length, float Speed) FallAnimation { get; set; }
+    internal string WorkshopFolder { get; set; }
+    internal string WorkshopMotionFolder { get; set; }
+    internal int WorkshopIconLength { get; set; }
+    internal string WorkshopPreviewAction { get; set; }
+    internal (int Length, float Speed) DragAnimation { get; set; }
+    internal (int Length, float Speed) FallAnimation { get; set; }
 
     /// <summary>
     /// 宠物类型，沿用旧存档字段

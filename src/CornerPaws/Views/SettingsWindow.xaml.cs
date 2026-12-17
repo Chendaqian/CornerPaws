@@ -256,7 +256,7 @@ public partial class SettingsWindow : Window
         _model.BehaviorChanged -= OnBehaviorChanged;
         _closing.Cancel();
         _closing.Dispose();
-        _preview.Stop();
+        StopPreview(this, null);
         PetManager.Configure(Settings.Default);
         App app = (App)Application.Current;
         app.SetLanguage(Settings.Default.Language);
@@ -407,9 +407,7 @@ public partial class SettingsWindow : Window
             return;
 
         _hover = tile;
-        _animation = tile.Pet.IsVSCodePet
-            ? VSCodePetCatalog.CreateSprite(tile.Pet, "walk")
-            : new Sprite(tile.Pet.MenuSpriteSheet, tile.Pet.MenuLenght, tile.Pet.MenuSpeed);
+        _animation = PetLoader.CreatePreview(tile.Pet, tile.Icon);
         _preview.Start();
     }
 

@@ -47,11 +47,27 @@ internal sealed class PetTile : ObservableObject
     public string Hint => Pet == null ? Name : $"{Name}\n{Pet.Desc}";
 
     private BitmapSource _preview;
+    private BitmapSource _icon;
+    private bool _iconLoaded;
 
     /// <summary>
     /// 卡片图标，优先使用悬浮预览帧
     /// </summary>
-    public BitmapSource Icon => _preview ?? Pet?.Icon;
+    public BitmapSource Icon
+    {
+        get
+        {
+            if (_preview != null)
+                return _preview;
+            if (Pet != null && !_iconLoaded)
+            {
+                _icon = PetLoader.LoadIcon(Pet);
+                _iconLoaded = true;
+            }
+
+            return _icon;
+        }
+    }
 
     /// <summary>
     /// 更新悬浮预览帧

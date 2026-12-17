@@ -7,7 +7,7 @@
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<ApplicationIcon>Resources\app.ico</ApplicationIcon>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
-		<Version>1.2.1</Version>
+		<Version>1.2.2</Version>
 		<NeutralLanguage>en</NeutralLanguage>
 		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
 		<PackageProjectUrl>https://github.com/Chendaqian/CornerPaws</PackageProjectUrl>

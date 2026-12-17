@@ -29,6 +29,7 @@ internal static class Program
         if (!first)
             return 0;
 
+        RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
         App app = new App();
         app.InitializeComponent();
 

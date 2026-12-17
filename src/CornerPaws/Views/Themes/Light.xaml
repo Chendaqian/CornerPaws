@@ -25,4 +25,7 @@
     <SolidColorBrush x:Key="PressedBrush" Color="{StaticResource PressedColor}" />
     <SolidColorBrush x:Key="SelectedBrush" Color="{StaticResource SelectedColor}" />
     <SolidColorBrush x:Key="SwitchThumbBrush" Color="#FFFFFFFF" />
+    <BitmapImage x:Key="NoElectronBadge" UriSource="/CornerPaws;component/Resources/NoElectron_B.png" />
+    <SolidColorBrush x:Key="NoElectronBadgeBackgroundBrush" Color="Transparent" />
+    <Thickness x:Key="NoElectronBadgePadding">0</Thickness>
 </ResourceDictionary>
