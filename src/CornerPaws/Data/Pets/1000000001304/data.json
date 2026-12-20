@@ -1,0 +1,31 @@
+{
+  "name": "Pink skeleton",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Pink skeleton",
+        "desc": "Held a love letter close to the heart. It slipped between the ribs."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "粉骷髅",
+        "desc": "收到情书想藏在心口，信从肋骨缝里滑了下去。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 10,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 22,
+  "petSpeed": 0.26666668
+}

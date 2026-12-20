@@ -1,0 +1,31 @@
+{
+  "name": "White squirrel",
+  "speed": 5,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "White squirrel",
+        "desc": "Tucks in under that tail and turns into a breathing snowball."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "白松鼠",
+        "desc": "尾巴往身上一盖，雪地里就多了个会呼吸的雪球。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 11,
+  "idleSpeed": 0.26666668,
+  "walkLength": 5,
+  "walkSpeed": 0.26666668,
+  "runLength": 13,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

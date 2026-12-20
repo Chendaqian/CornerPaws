@@ -18,21 +18,6 @@ public class PetInfo
     [JsonProperty("id")]
     public long Id;
 
-    /// <summary>
-    /// 是否来自 VS Code Pets 素材
-    /// </summary>
-    internal bool IsVSCodePet => GifPrefix != null;
-
-    /// <summary>
-    /// VS Code 宠物的 GIF 路径前缀，供预览和创建实例时读取
-    /// </summary>
-    internal string GifPrefix { get; set; }
-
-    /// <summary>
-    /// 是否来自随包的创意工坊素材
-    /// </summary>
-    internal bool IsSteamWorkshopPet { get; set; }
-
     internal string WorkshopFolder { get; set; }
     internal string WorkshopMotionFolder { get; set; }
     internal int WorkshopIconLength { get; set; }

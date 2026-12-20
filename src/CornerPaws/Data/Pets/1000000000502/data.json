@@ -1,0 +1,31 @@
+{
+  "name": "Unicorn",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Unicorn",
+        "desc": "Picks up rainbows through that horn. Reception gets patchy on cloudy days."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "独角兽",
+        "desc": "头上的角偶尔能接到彩虹，阴天信号差一点。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 10,
+  "idleSpeed": 0.26666668,
+  "walkLength": 9,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 20,
+  "petSpeed": 0.26666668
+}

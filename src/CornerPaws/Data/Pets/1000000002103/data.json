@@ -1,0 +1,31 @@
+{
+  "name": "Light brown cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Light brown cat",
+        "desc": "Challenges your latte to a fluff contest every morning."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "浅棕猫",
+        "desc": "喜欢趴在拿铁旁边，比谁的奶泡更蓬松。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

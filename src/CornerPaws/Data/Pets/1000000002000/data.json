@@ -1,0 +1,31 @@
+{
+  "name": "Gray squirrel",
+  "speed": 5,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Gray squirrel",
+        "desc": "Stashes one acorn in every folder when autumn comes."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "灰松鼠",
+        "desc": "一到秋天就忙着存粮，桌面每个文件夹都分到一颗。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 11,
+  "idleSpeed": 0.26666668,
+  "walkLength": 5,
+  "walkSpeed": 0.26666668,
+  "runLength": 13,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

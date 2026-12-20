@@ -1,0 +1,31 @@
+{
+  "name": "Whiteface cockatiel",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Whiteface cockatiel",
+        "desc": "Such an innocent face. That last notification sounded oddly feathery."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "白脸玄凤鹦鹉",
+        "desc": "一脸无辜，刚才那声消息提示音多半就是它学的。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 6,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 4,
+  "petSpeed": 0.26666668
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Red dog",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Red dog",
+        "desc": "Chased the sunset and brought it home on a bright red coat."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "赤犬",
+        "desc": "追着晚霞跑了好远，回来时一身都是夕阳。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 3,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

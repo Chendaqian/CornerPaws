@@ -1,0 +1,31 @@
+{
+  "name": "Mod",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Mod",
+        "desc": "Charges for eight hours and spends the other sixteen finding the cable."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小机器人 Mod",
+        "desc": "每天充电八小时，剩下十六小时找充电线。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 12,
+  "petSpeed": 0.26666668
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Brown cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Brown cat",
+        "desc": "Every box needs a three-nap inspection before recycling."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "棕猫",
+        "desc": "每个纸箱都得先睡上三觉，才能决定扔不扔。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 9,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

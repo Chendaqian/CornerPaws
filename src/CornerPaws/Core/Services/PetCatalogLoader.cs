@@ -70,8 +70,6 @@ internal static class PetLoader
     {
         Sprite CreateSprite(string action, BitmapSource sheet, int length, float speed)
         {
-            if (info.IsVSCodePet)
-                return VSCodePetCatalog.CreateSprite(info, action == "pet" ? "swipe" : action);
             if (info.WorkshopFolder != null)
                 sheet = TryLoadSheet(info.WorkshopFolder, action, length);
 
@@ -105,8 +103,6 @@ internal static class PetLoader
     /// </summary>
     internal static BitmapSource LoadIcon(PetInfo pet)
     {
-        if (pet.IsVSCodePet)
-            return VSCodePetCatalog.LoadIcon(pet);
         if (pet.WorkshopFolder != null)
             return TryLoadSheet(pet.WorkshopFolder, "icon", pet.WorkshopIconLength, firstFrameOnly: true);
 
@@ -118,9 +114,6 @@ internal static class PetLoader
     /// </summary>
     internal static Sprite CreatePreview(PetInfo pet, BitmapSource icon = null)
     {
-        if (pet.IsVSCodePet)
-            return VSCodePetCatalog.CreateSprite(pet, "walk", icon);
-
         BitmapSource sheet = pet.WorkshopFolder == null
             ? pet.MenuSpriteSheet
             : TryLoadSheet(pet.WorkshopFolder, pet.WorkshopPreviewAction, pet.MenuLenght);
@@ -128,11 +121,11 @@ internal static class PetLoader
         return sheet == null ? CreateStillSprite(pet, icon) : new Sprite(sheet, pet.MenuLenght, pet.MenuSpeed);
     }
 
-    internal static Sprite CreateStillSprite(PetInfo pet, BitmapSource icon = null, float speed = 0.2f)
+    private static Sprite CreateStillSprite(PetInfo pet, BitmapSource icon = null)
     {
         icon ??= LoadIcon(pet) ?? PictureTranslator.DecodeSpriteImage("1|1\n#t");
 
-        return new Sprite(icon, 1, speed);
+        return new Sprite(icon, 1, 0.2f);
     }
 
     private static Sprite CreateOptionalSprite(string folder, string action, (int Length, float Speed) animation)
@@ -168,7 +161,7 @@ internal static class PetLoader
         }
 
         AddPetFolder(catalog, localFolder);
-        AddPetFolder(catalog, BundledFolder, bundledWorkshop: true);
+        AddPetFolder(catalog, BundledFolder, bundled: true);
 
         return catalog;
     }
@@ -178,8 +171,8 @@ internal static class PetLoader
     /// </summary>
     /// <param name="catalog">目标目录</param>
     /// <param name="folder">宠物素材根目录</param>
-    /// <param name="bundledWorkshop">是否来自随包创意工坊素材</param>
-    internal static void AddPetFolder(Dictionary<long, PetInfo> catalog, string folder, bool bundledWorkshop = false)
+    /// <param name="bundled">是否来自随包目录</param>
+    internal static void AddPetFolder(Dictionary<long, PetInfo> catalog, string folder, bool bundled = false)
     {
         if (!Directory.Exists(folder))
             return;
@@ -194,20 +187,16 @@ internal static class PetLoader
 
                 if (catalog.TryGetValue(ResolvePetId(id), out PetInfo existing))
                 {
-                    // 合并到原卡片，补充随包动作并保留素材来源
-                    if (bundledWorkshop && !existing.IsVSCodePet && !existing.IsSteamWorkshopPet && File.Exists(Path.Combine(directory, "data.json")))
-                    {
-                        existing.IsSteamWorkshopPet = true;
+                    // 同一 ID 只显示一张卡片，补充随包的拖拽和下落动作
+                    if (bundled && File.Exists(Path.Combine(directory, "data.json")))
                         LoadWorkshopMotion(existing, directory);
-                    }
                     continue;
                 }
 
                 translations.TryGetValue(id, out I18n[] localized);
-                PetInfo pet = LoadWorkshopPet(directory, id, localized);
+                PetInfo pet = LoadPetFolder(directory, id, localized);
                 if (pet == null)
                     continue;
-                pet.IsSteamWorkshopPet = bundledWorkshop;
                 catalog.Add(id, pet);
             }
         }
@@ -233,13 +222,13 @@ internal static class PetLoader
     }
 
     /// <summary>
-    /// 读取单个创意工坊宠物目录，非法素材返回 null
+    /// 读取单个宠物素材目录，非法素材返回 null
     /// </summary>
     /// <param name="directory">宠物素材目录</param>
     /// <param name="id">宠物 ID</param>
     /// <param name="localized">随包的翻译，没有时为 null</param>
     /// <returns>解析后的宠物目录项，失败时为 null</returns>
-    private static PetInfo LoadWorkshopPet(string directory, long id, I18n[] localized)
+    internal static PetInfo LoadPetFolder(string directory, long id, I18n[] localized)
     {
         try
         {
@@ -279,7 +268,7 @@ internal static class PetLoader
             SetWorkshopMotion(pet, directory, metadata);
             if (pet.MenuLenght == 1 || pet.MenuSpeed == 0)
             {
-                bool useIdle = pet.IdleLength > 1 && pet.IdleSpeed > 0;
+                bool useIdle = pet.IdleLength > 1 && pet.IdleSpeed > 0 && (string)metadata["previewAction"] != "walk";
                 pet.WorkshopPreviewAction = useIdle ? "idle" : "walk";
                 pet.MenuLenght = useIdle ? pet.IdleLength : pet.WalkLength;
                 pet.MenuSpeed = useIdle ? pet.IdleSpeed : pet.WalkSpeed;
@@ -305,7 +294,8 @@ internal static class PetLoader
         try
         {
             JObject metadata = JObject.Parse(File.ReadAllText(Path.Combine(directory, "data.json"), Encoding.UTF8));
-            SetWorkshopMotion(pet, directory, metadata);
+            if (metadata["dragLength"] != null || metadata["fallLength"] != null)
+                SetWorkshopMotion(pet, directory, metadata);
         }
         catch (Exception error) when (error is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -347,7 +337,7 @@ internal static class PetLoader
         ReadSheetHeader(file, frames);
     }
 
-    private static BitmapSource TryLoadSheet(string directory, string name, int frames, bool firstFrameOnly = false)
+    internal static BitmapSource TryLoadSheet(string directory, string name, int frames, bool firstFrameOnly = false)
     {
         try
         {

@@ -1,0 +1,31 @@
+{
+  "name": "Dilute tortie cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Dilute tortie cat",
+        "desc": "A swirl of milk tea with a paw poised to catch the straw."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "浅玳瑁猫",
+        "desc": "像一杯没搅匀的奶茶，吸管一动就伸爪。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

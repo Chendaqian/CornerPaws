@@ -1,0 +1,31 @@
+{
+  "name": "Purple skeleton",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Purple skeleton",
+        "desc": "A mysterious figure in purple, betrayed by a telltale rattle."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "紫骷髅",
+        "desc": "披着一身神秘的紫，走两步就被骨头响声出卖了。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 10,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 22,
+  "petSpeed": 0.26666668
+}

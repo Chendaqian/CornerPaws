@@ -1,0 +1,31 @@
+{
+  "name": "Brown chicken",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Brown chicken",
+        "desc": "Pecks crumbs out of the keyboard, right down to the space bar."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "棕色小鸡",
+        "desc": "把键盘缝里的面包屑啄得一干二净，连空格也没放过。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 8,
+  "runSpeed": 0.26666668,
+  "petLength": 5,
+  "petSpeed": 0.26666668
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Orange turtle",
+  "speed": 1,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Orange turtle",
+        "desc": "Caught a sunset in that shell to enjoy a few extra minutes of dusk."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "橙海龟",
+        "desc": "夕阳落进了龟壳里，每天都能多看一会儿晚霞。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 2,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 4,
+  "petSpeed": 0.26666668
+}

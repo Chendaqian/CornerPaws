@@ -1,0 +1,31 @@
+{
+  "name": "Brown squirrel",
+  "speed": 5,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Brown squirrel",
+        "desc": "A chestnut in each cheek and still asking what’s for lunch."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "棕松鼠",
+        "desc": "两边脸颊各藏一颗栗子，嘴上还说没吃饱。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 11,
+  "idleSpeed": 0.26666668,
+  "walkLength": 5,
+  "walkSpeed": 0.26666668,
+  "runLength": 13,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

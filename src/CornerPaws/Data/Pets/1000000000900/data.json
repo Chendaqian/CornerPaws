@@ -1,0 +1,31 @@
+{
+  "name": "Gray raccoon",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Gray raccoon",
+        "desc": "Insisted on washing a cookie. Now there’s a bowl of cookie soup."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "灰浣熊",
+        "desc": "吃饼干前坚持洗一洗，现在只剩一碗饼干汤。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 9,
+  "idleSpeed": 0.26666668,
+  "walkLength": 6,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 5,
+  "petSpeed": 0.26666668
+}

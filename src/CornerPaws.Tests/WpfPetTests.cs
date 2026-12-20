@@ -316,25 +316,22 @@ public sealed class WpfPetTests
     }
 
     /// <summary>
-    /// 切换目录来源后已选择的宠物仍保持选中
+    /// 统一目录中不同来源的宠物可以同时选中
     /// </summary>
     [Fact]
-    public void SwitchingCatalogSourcesPreservesSelections()
+    public void UnifiedCatalogSelectsPetsFromAllSources()
     {
         PetInfo dog = new PetInfo { Id = 1 };
-        PetInfo cat = new PetInfo { Id = 1000000002100, GifPrefix = "cat/black" };
-        PetInfo fox = new PetInfo { Id = 3463941294L, IsSteamWorkshopPet = true };
+        PetInfo cat = new PetInfo { Id = 1000000002100 };
+        PetInfo fox = new PetInfo { Id = 3463941294L };
         SettingsViewModel model = new SettingsViewModel([dog, cat, fox], [dog, null, null, null, null, null]);
-        model.CatalogSource = 1;
-        model.Select(Assert.Single(model.VisiblePets).Pet);
+        model.Select(model.Catalog[1].Pet);
         Assert.Same(dog, model.Slots[0].Pet);
         Assert.Same(cat, model.Slots[1].Pet);
-        model.CatalogSource = 2;
-        model.Select(Assert.Single(model.VisiblePets).Pet);
+        model.Select(model.Catalog[2].Pet);
         Assert.Same(fox, model.Slots[2].Pet);
-        model.CatalogSource = 0;
-        Assert.Equal(3, model.VisiblePets.Count());
-        Assert.All(model.VisiblePets, tile => Assert.True(tile.Selected));
+        Assert.Equal(3, model.Catalog.Length);
+        Assert.All(model.Catalog, tile => Assert.True(tile.Selected));
     }
 
     /// <summary>

@@ -7,7 +7,7 @@
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<ApplicationIcon>Resources\app.ico</ApplicationIcon>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
-		<Version>1.2.2</Version>
+		<Version>1.3.0</Version>
 		<NeutralLanguage>en</NeutralLanguage>
 		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
 		<PackageProjectUrl>https://github.com/Chendaqian/CornerPaws</PackageProjectUrl>
@@ -19,8 +19,8 @@
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 		<InternalsVisibleTo Include="CornerPaws.Tests" />
 		<Resource Include="Resources\*.png;Resources\app.ico" />
-		<EmbeddedResource Include="Data\Data.json;Data\WorkshopPets.json;Data\VSCodePets\index.json" />
-		<Content Include="Data\VSCodePets\**\*.gif;Data\VSCodePets\**\*.txt;Data\VSCodePets\finley\LICENSE;Data\VSCodePets\CREDITS.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<EmbeddedResource Include="Data\Data.json;Data\WorkshopPets.json" />
+		<Content Include="Data\VSCodePets\**\*.txt;Data\VSCodePets\finley\LICENSE;Data\VSCodePets\CREDITS.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 		<Content Include="Data\Pets\**\*.json;Data\Pets\**\*.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 	</ItemGroup>
 </Project>

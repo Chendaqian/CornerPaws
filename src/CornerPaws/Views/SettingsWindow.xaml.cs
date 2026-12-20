@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media.Animation;
 using System.Windows.Navigation;
 using System.Windows.Threading;
 
@@ -29,6 +30,8 @@ public partial class SettingsWindow : Window
     private PetTile _drag;
     private Point _origin;
     private PetTile _selectedOnPress;
+    private Action _acceptDialog;
+    private IInputElement _dialogFocus;
 
     /// <summary>
     /// 初始化视图模型、显示器卡片和各类计时器
@@ -58,7 +61,7 @@ public partial class SettingsWindow : Window
         SpacesSlider.ValueChanged += ClearMessage;
         AvoidZoneSlider.ValueChanged += ClearMessage;
         Navigation.SelectionChanged += StopPreview;
-        CatalogSource.SelectionChanged += (sender, args) => CatalogScroll.ScrollToTop();
+        Editor.Saved += OnPetSaved;
     }
 
     /// <summary>
@@ -152,6 +155,90 @@ public partial class SettingsWindow : Window
     /// </summary>
     internal void ShowPets() => Navigation.SelectedIndex = 1;
 
+    private void OnEditPet(object sender, RoutedEventArgs args) => OpenEditor(sender, false);
+
+    private void OnCopyPet(object sender, RoutedEventArgs args) => OpenEditor(sender, true);
+
+    private void OpenEditor(object sender, bool copy)
+    {
+        if (((MenuItem)sender).DataContext is PetTile tile)
+            Editor.OpenPet(tile.Pet, copy, () => EditorTab.IsSelected = true);
+    }
+
+    private void OnExportPet(object sender, RoutedEventArgs args)
+    {
+        if (((MenuItem)sender).DataContext is PetTile tile)
+            Editor.ExportPet(tile.Pet);
+    }
+
+    private void OnDeletePet(object sender, RoutedEventArgs args)
+    {
+        if (((MenuItem)sender).DataContext is not PetTile tile || !tile.Local)
+            return;
+
+        string message = App.Text("EditorDeletePrompt").Replace("{0}", tile.Name);
+        if (Editor.IsEditing(tile.Pet) && Editor.HasChanges)
+            message += Environment.NewLine + App.Text("EditorDeleteDraft");
+        ShowPrompt("EditorDelete", message, "EditorDeleteAction", () => DeletePet(tile.Pet));
+    }
+
+    private void DeletePet(PetInfo pet)
+    {
+        Settings saved = (_pendingBehavior ?? Settings.Default).Copy();
+        saved.RemovePet(pet.Id);
+        try
+        {
+            PetPackageService packages = new PetPackageService(PetLoader.LocalFolder, PetManager.PetInfo);
+            packages.Delete(pet, saved.Save);
+        }
+        catch (Exception error) when (error is System.IO.IOException or System.IO.InvalidDataException or UnauthorizedAccessException)
+        {
+            ShowPrompt("EditorDelete", App.Text("EditorDeleteFailed") + Environment.NewLine + error.Message, "EditorOK");
+            return;
+        }
+
+        _saveBehavior.Stop();
+        _pendingBehavior = null;
+        StopPreview(this, null);
+        if (Editor.IsEditing(pet))
+            Editor.ClearDraft();
+        _model.RemoveFromCatalog(pet);
+        PetInfo[] selection = PetManager.GetSelection();
+        int slot = Array.FindIndex(selection, item => item?.Id == pet.Id);
+        if (slot >= 0)
+        {
+            selection[slot] = null;
+            PetManager.ApplySelection(selection);
+            _overlay.Reposition();
+        }
+        _overlay.RefreshBehavior(null);
+    }
+
+    private void OnPetSaved(PetInfo pet)
+    {
+        StopPreview(this, null);
+        if (PetManager.UpdateCatalog(pet))
+        {
+            _overlay.Reposition();
+            _overlay.RefreshBehavior(_pendingBehavior);
+        }
+        PetTile tile = _model.UpdateCatalog(pet);
+        ShowPets();
+        _model.Message = App.Text("EditorSaved");
+        CatalogItems.UpdateLayout();
+        if (CatalogItems.ItemContainerGenerator.ContainerFromItem(tile) is FrameworkElement card)
+        {
+            card.BringIntoView();
+            DoubleAnimation highlight = new DoubleAnimation(0.35, 1, TimeSpan.FromMilliseconds(420))
+            {
+                AutoReverse = true,
+                RepeatBehavior = new RepeatBehavior(2),
+                FillBehavior = FillBehavior.Stop
+            };
+            card.BeginAnimation(OpacityProperty, highlight);
+        }
+    }
+
     /// <summary>
     /// 清除状态提示
     /// </summary>
@@ -184,8 +271,8 @@ public partial class SettingsWindow : Window
             return;
 
         args.Handled = true;
-        if (ResetDialog.IsVisible)
-            CloseResetDialog();
+        if (DialogOverlay.IsVisible)
+            CloseDialog();
         else
             Close();
     }
@@ -241,6 +328,19 @@ public partial class SettingsWindow : Window
     /// <param name="args">关闭事件参数</param>
     protected override void OnClosing(CancelEventArgs args)
     {
+        if (!Dispatcher.HasShutdownStarted && (DialogOverlay.IsVisible || Editor.HasChanges))
+        {
+            args.Cancel = true;
+            if (!DialogOverlay.IsVisible)
+            {
+                Editor.ConfirmDiscard(() =>
+                {
+                    Editor.ClearDraft();
+                    Close();
+                });
+            }
+            return;
+        }
         if (!SaveBehavior() && !Dispatcher.HasShutdownStarted)
             MessageBox.Show(this, App.Text("SaveFailed"), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
         base.OnClosing(args);
@@ -304,38 +404,42 @@ public partial class SettingsWindow : Window
     /// <param name="args">路由事件参数</param>
     private void OnReset(object sender, RoutedEventArgs args)
     {
+        ShowPrompt("Reset", App.Text("ResetPrompt"), "Reset", () =>
+        {
+            _model.Reset();
+            RefreshDisplays();
+        });
+    }
+
+    internal void ShowPrompt(string titleKey, string message, string actionKey, Action accept = null)
+    {
+        _acceptDialog = accept;
+        _dialogFocus = Keyboard.FocusedElement;
+        DialogTitle.Text = App.Text(titleKey);
+        DialogMessage.Text = message;
+        DialogAccept.Content = App.Text(actionKey);
+        DialogCancel.Visibility = accept == null ? Visibility.Collapsed : Visibility.Visible;
         SettingsContent.IsEnabled = false;
-        ResetDialog.Visibility = Visibility.Visible;
-        CancelReset.Focus();
+        DialogOverlay.Visibility = Visibility.Visible;
+        (accept == null ? DialogAccept : DialogCancel).Focus();
     }
 
-    /// <summary>
-    /// 关闭重置确认对话框并恢复设置内容
-    /// </summary>
-    private void CloseResetDialog()
+    private void CloseDialog()
     {
-        ResetDialog.Visibility = Visibility.Collapsed;
+        _acceptDialog = null;
+        DialogOverlay.Visibility = Visibility.Collapsed;
         SettingsContent.IsEnabled = true;
-        ResetButton.Focus();
+        _dialogFocus?.Focus();
+        _dialogFocus = null;
     }
 
-    /// <summary>
-    /// 取消重置
-    /// </summary>
-    /// <param name="sender">事件源</param>
-    /// <param name="args">路由事件参数</param>
-    private void OnCancelReset(object sender, RoutedEventArgs args) => CloseResetDialog();
+    private void OnCancelDialog(object sender, RoutedEventArgs args) => CloseDialog();
 
-    /// <summary>
-    /// 确认重置，恢复默认设置和宠物选择
-    /// </summary>
-    /// <param name="sender">事件源</param>
-    /// <param name="args">路由事件参数</param>
-    private void OnConfirmReset(object sender, RoutedEventArgs args)
+    private void OnAcceptDialog(object sender, RoutedEventArgs args)
     {
-        CloseResetDialog();
-        _model.Reset();
-        RefreshDisplays();
+        Action accept = _acceptDialog;
+        CloseDialog();
+        accept?.Invoke();
     }
 
     /// <summary>

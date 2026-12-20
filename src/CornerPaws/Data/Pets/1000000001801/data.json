@@ -1,0 +1,31 @@
+{
+  "name": "Purple bunny",
+  "speed": 5,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Purple bunny",
+        "desc": "Convinced the moon is a giant yam. One big hop should do it."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "紫兔子",
+        "desc": "坚信月亮是颗大芋头，正攒着劲往上跳。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 6,
+  "walkSpeed": 0.26666668,
+  "runLength": 8,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

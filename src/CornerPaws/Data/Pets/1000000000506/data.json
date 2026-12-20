@@ -1,0 +1,31 @@
+{
+  "name": "Socks beige horse",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Socks beige horse",
+        "desc": "Takes a deep breath before every puddle in those pale socks."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "米蹄小马",
+        "desc": "穿着浅色短袜，每过一个水坑都要深吸一口气。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 10,
+  "idleSpeed": 0.26666668,
+  "walkLength": 9,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 12,
+  "petSpeed": 0.26666668
+}

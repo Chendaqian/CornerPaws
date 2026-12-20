@@ -1,0 +1,31 @@
+{
+  "name": "Arctic fox",
+  "speed": 4,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Arctic fox",
+        "desc": "Hid every track in the snow and forgot the tip of that tail."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "白狐",
+        "desc": "把脚印藏进雪里，却忘了收起尾巴尖。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 5,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 11,
+  "petSpeed": 0.26666668
+}

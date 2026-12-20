@@ -1,0 +1,31 @@
+{
+  "name": "Brown cockatiel",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Brown cockatiel",
+        "desc": "Mastered the doorbell. The family keeps answering an empty porch."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "棕玄凤鹦鹉",
+        "desc": "学会了门铃声，从此全家轮流白跑一趟。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 6,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 4,
+  "petSpeed": 0.26666668
+}

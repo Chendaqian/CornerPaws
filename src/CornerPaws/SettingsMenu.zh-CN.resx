@@ -301,10 +301,7 @@
     <value>行为</value>
   </data>
   <data name="Catalog" xml:space="preserve">
-    <value>宠物列表</value>
-  </data>
-  <data name="AllPets" xml:space="preserve">
-    <value>全部宠物</value>
+    <value>宠物图鉴</value>
   </data>
   <data name="CatalogHint" xml:space="preserve">
     <value>单击添加，双击已选宠物可移除。最多 12 只。</value>
@@ -377,4 +374,61 @@
   <data name="ThemeSystem" xml:space="preserve"><value>跟随系统</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>浅色</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="EditorTitle" xml:space="preserve"><value>编辑器</value></data>
+  <data name="EditorNew" xml:space="preserve"><value>新建</value></data>
+  <data name="EditorOpen" xml:space="preserve"><value>打开宠物</value></data>
+  <data name="EditorEdit" xml:space="preserve"><value>编辑宠物</value></data>
+  <data name="EditorCopy" xml:space="preserve"><value>复制为新宠物</value></data>
+  <data name="EditorImport" xml:space="preserve"><value>导入 ZIP</value></data>
+  <data name="EditorExport" xml:space="preserve"><value>导出 ZIP</value></data>
+  <data name="EditorSave" xml:space="preserve"><value>保存宠物</value></data>
+  <data name="EditorSaveAs" xml:space="preserve"><value>另存为</value></data>
+  <data name="EditorFolder" xml:space="preserve"><value>打开目录</value></data>
+  <data name="EditorName" xml:space="preserve"><value>名称</value></data>
+  <data name="EditorDesc" xml:space="preserve"><value>描述</value></data>
+  <data name="EditorSpeed" xml:space="preserve"><value>移速</value></data>
+  <data name="EditorScale" xml:space="preserve"><value>缩放</value></data>
+  <data name="EditorIcon" xml:space="preserve"><value>图标</value></data>
+  <data name="EditorIdle" xml:space="preserve"><value>待机 *</value></data>
+  <data name="EditorWalk" xml:space="preserve"><value>行走</value></data>
+  <data name="EditorRun" xml:space="preserve"><value>奔跑</value></data>
+  <data name="EditorPet" xml:space="preserve"><value>抚摸</value></data>
+  <data name="EditorDrag" xml:space="preserve"><value>拖拽</value></data>
+  <data name="EditorFall" xml:space="preserve"><value>下落</value></data>
+  <data name="EditorAction" xml:space="preserve"><value>动画素材</value></data>
+  <data name="EditorCount" xml:space="preserve"><value>帧数</value></data>
+  <data name="EditorClear" xml:space="preserve"><value>清除</value></data>
+  <data name="EditorChoose" xml:space="preserve"><value>导入</value></data>
+  <data name="EditorAuto" xml:space="preserve"><value>自动</value></data>
+  <data name="EditorPlaceholder" xml:space="preserve"><value>导入待机图开始预览</value></data>
+  <data name="EditorHelp" xml:space="preserve"><value>拖入 PNG 或 GIF，也可多选单帧 PNG。横向精灵图请填写帧数。</value></data>
+  <data name="EditorPrev" xml:space="preserve"><value>上一帧</value></data>
+  <data name="EditorNext" xml:space="preserve"><value>下一帧</value></data>
+  <data name="EditorPlay" xml:space="preserve"><value>播放或暂停</value></data>
+  <data name="EditorLeft" xml:space="preserve"><value>将当前帧前移</value></data>
+  <data name="EditorRight" xml:space="preserve"><value>将当前帧后移</value></data>
+  <data name="EditorReadFailed" xml:space="preserve"><value>无法读取宠物，请检查图片、动作参数和数据文件。</value></data>
+  <data name="EditorRequired" xml:space="preserve"><value>请填写名称并导入待机图片。</value></data>
+  <data name="EditorInvalid" xml:space="preserve"><value>请检查帧数和帧率。图片宽度须能整除帧数，帧率范围为 0 到 30。</value></data>
+  <data name="EditorLimits" xml:space="preserve"><value>每张图限 8 MB，单帧最大 256 × 256，最多 256 帧，总宽度不超过 8192 像素。</value></data>
+  <data name="EditorDimensions" xml:space="preserve"><value>同一动作的单帧图片尺寸必须相同。</value></data>
+  <data name="EditorZipError" xml:space="preserve"><value>宠物包无效。请使用编辑器导出的 ZIP 文件。</value></data>
+  <data name="EditorDiscard" xml:space="preserve"><value>放弃当前宠物尚未保存的修改？</value></data>
+  <data name="EditorExported" xml:space="preserve"><value>已导出宠物包</value></data>
+  <data name="EditorSaved" xml:space="preserve"><value>已保存到图鉴</value></data>
+  <data name="EditorUnsupported" xml:space="preserve"><value>请选择一张 GIF、PNG 或一组 PNG。</value></data>
+  <data name="EditorFile" xml:space="preserve"><value>宠物图片</value></data>
+  <data name="EditorHint" xml:space="preserve"><value>填写名称并导入待机图即可创建，其他动作可选。</value></data>
+  <data name="EditorOnlyCopy" xml:space="preserve"><value>随包宠物将另存为本地副本。</value></data>
+  <data name="EditorProblem" xml:space="preserve"><value>操作失败，原始素材未被替换。</value></data>
+  <data name="EditorDelete" xml:space="preserve"><value>删除宠物</value></data>
+  <data name="EditorDeletePrompt" xml:space="preserve"><value>确定要删除「{0}」吗？这会永久删除本地宠物素材，并从图鉴和已选槽位中移除它。</value></data>
+  <data name="EditorDeleteDraft" xml:space="preserve"><value>这个宠物尚未保存的修改也会丢失。</value></data>
+  <data name="EditorDeleteAction" xml:space="preserve"><value>删除</value></data>
+  <data name="EditorDeleted" xml:space="preserve"><value>已删除本地宠物</value></data>
+  <data name="EditorDeleteFailed" xml:space="preserve"><value>无法删除宠物。</value></data>
+  <data name="EditorDiscardAction" xml:space="preserve"><value>放弃修改</value></data>
+  <data name="EditorOK" xml:space="preserve"><value>知道了</value></data>
+  <data name="EditorTextLanguage" xml:space="preserve"><value>文案语言</value></data>
+  <data name="EditorTranslationNameRequired" xml:space="preserve"><value>请为填写了描述的语言补上名称，或清空该描述。</value></data>
 </root>

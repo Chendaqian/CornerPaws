@@ -1,0 +1,31 @@
+{
+  "name": "Warrior",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Warrior",
+        "desc": "Calls roll twice before every march, right down to the last pinky bone."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "骷髅战士",
+        "desc": "出发前总要点两遍名，生怕落下一根指骨。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 10,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 22,
+  "petSpeed": 0.26666668
+}

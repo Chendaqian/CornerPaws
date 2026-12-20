@@ -1,0 +1,31 @@
+{
+  "name": "Brown Clippy",
+  "speed": 2,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Brown Clippy",
+        "desc": "Of all the papers to hold, takeout menus are the clear favorite."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "棕色回形针",
+        "desc": "夹了半辈子文件，最喜欢的还是外卖菜单。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 7,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 6,
+  "petSpeed": 0.26666668
+}

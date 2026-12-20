@@ -1,0 +1,31 @@
+{
+  "name": "White rat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "White rat",
+        "desc": "Solved the maze in three seconds by remembering where the kitchen was."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "白色小鼠",
+        "desc": "穿过迷宫只用了三秒，因为它记住了厨房的方向。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 5,
+  "walkSpeed": 0.26666668,
+  "runLength": 5,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

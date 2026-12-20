@@ -27,10 +27,11 @@ CornerPaws 是一款 Windows 桌面宠物工具。最多 12 只宠物可以沿�
 
 ## 设置
 
-![宠物选择页，包含已选槽位和宠物列表](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-pets.png)
+![宠物选择页，包含已选槽位和宠物图鉴](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-pets.png)
 
 - **常规**切换浅色、深色或跟随系统主题，选择简体中文或英文，设置登录自启动。
-- **宠物**支持按来源筛选、悬停预览和两排共 12 个槽位。拖动已选宠物可排序，双击列表中的已选宠物可移除。
+- **宠物**支持在图鉴中悬停预览动画。已选宠物分两排显示，共 12 个槽位。拖动已选宠物可排序，双击列表中的已选宠物可移除。
+- **[编辑器](wiki/wiki.md#编辑器)** 输入名称并导入一张待机 PNG 或 GIF 即可创建宠物。支持复制随包宠物、编辑本地宠物和导入导出 ZIP。右键点击图鉴中的本地宠物可删除它。
 - **行为**调整每只宠物的速度和大小（1～10 倍）、交互模式、活动边界及躲避距离。速度、大小和交互模式即时生效并自动保存。友好或躲避模式下，左键可拖动或甩出宠物，右键可抚摸。宠物会自动适应所在屏幕的系统缩放。
 - **显示器**选择活动屏幕、为宠物固定屏幕、开启跨屏漫游或全屏隐藏。
 - **关于**查看素材来源和开源库，或检查 GitHub Releases 上的新版本。

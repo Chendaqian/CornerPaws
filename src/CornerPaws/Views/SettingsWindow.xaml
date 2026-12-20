@@ -1,11 +1,13 @@
 <Window x:Class="CornerPaws.Views.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:CornerPaws.Views"
         Width="760" Height="670" WindowStyle="None" AllowsTransparency="True"
         ResizeMode="NoResize" Background="Transparent" WindowStartupLocation="CenterScreen"
         Topmost="False" Icon="/Resources/app.ico" UseLayoutRounding="True"
         Foreground="{DynamicResource TextPrimaryBrush}" PreviewKeyDown="OnKey">
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="EditorVisibility" />
         <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}" />
         <Style TargetType="ComboBox" BasedOn="{StaticResource RoundedComboBoxStyle}">
             <Setter Property="Width" Value="154" />
@@ -138,8 +140,16 @@
                 <Border Background="{DynamicResource HoverBrush}" BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="0,0,1,0" Padding="8,12">
                     <ListBox x:Name="Navigation" AutomationProperties.Name="{DynamicResource Categories}" SelectedIndex="0"
                              Background="Transparent" BorderThickness="0" SelectionMode="Single" ItemContainerStyle="{StaticResource NavigationItem}">
+                        <ListBox.Template>
+                            <ControlTemplate TargetType="ListBox">
+                                <ScrollViewer Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </ControlTemplate>
+                        </ListBox.Template>
                         <ListBoxItem Content="{DynamicResource General}" />
                         <ListBoxItem Content="{DynamicResource Pets}" />
+                        <ListBoxItem x:Name="EditorTab" Content="{DynamicResource EditorTitle}" />
                         <ListBoxItem Content="{DynamicResource Behavior}" />
                         <ListBoxItem Content="{DynamicResource Displays}" />
                         <ListBoxItem Content="{DynamicResource About}" />
@@ -220,24 +230,27 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                             </StackPanel>
-                            <DockPanel DockPanel.Dock="Top" Margin="0,0,16,0">
-                                <ComboBox x:Name="CatalogSource" DockPanel.Dock="Right" SelectedIndex="{Binding CatalogSource}"
-                                          AutomationProperties.Name="{DynamicResource Catalog}" VerticalAlignment="Center">
-                                    <ComboBoxItem Content="{DynamicResource AllPets}" />
-                                    <ComboBoxItem Content="VS Code Pets" />
-                                    <ComboBoxItem Content="{DynamicResource SteamWorkshop}" />
-                                </ComboBox>
-                                <StackPanel>
-                                    <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource Catalog}" />
-                                    <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource CatalogHint}" />
-                                </StackPanel>
-                            </DockPanel>
-                            <ScrollViewer x:Name="CatalogScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource Catalog}" />
+                                <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource CatalogHint}" />
+                            </StackPanel>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <StackPanel Margin="0,0,16,12">
-                                    <ItemsControl ItemsSource="{Binding VisiblePets}" ItemsPanel="{StaticResource PetGrid}" Margin="0,8,-7,12">
+                                    <ItemsControl x:Name="CatalogItems" ItemsSource="{Binding Catalog}" ItemsPanel="{StaticResource PetGrid}" Margin="0,8,-7,12">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Button Style="{StaticResource PetTile}" Click="OnPick" />
+                                                <Button Style="{StaticResource PetTile}" Click="OnPick">
+                                                    <Button.ContextMenu>
+                                                        <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                                            <MenuItem Header="{DynamicResource EditorEdit}" Click="OnEditPet"
+                                                                      Visibility="{Binding Local, Converter={StaticResource EditorVisibility}}" />
+                                                            <MenuItem Header="{DynamicResource EditorCopy}" Click="OnCopyPet" />
+                                                            <MenuItem Header="{DynamicResource EditorExport}" Click="OnExportPet" />
+                                                            <MenuItem Header="{DynamicResource EditorDelete}" Click="OnDeletePet"
+                                                                      Visibility="{Binding Local, Converter={StaticResource EditorVisibility}}" />
+                                                        </ContextMenu>
+                                                    </Button.ContextMenu>
+                                                </Button>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
@@ -249,7 +262,7 @@
                                 <Style TargetType="DockPanel">
                                     <Setter Property="Visibility" Value="Collapsed" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=Navigation}" Value="2">
+                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=Navigation}" Value="3">
                                             <Setter Property="Visibility" Value="Visible" />
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -350,7 +363,7 @@
                                 <Style TargetType="DockPanel">
                                     <Setter Property="Visibility" Value="Collapsed" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=Navigation}" Value="3">
+                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=Navigation}" Value="4">
                                             <Setter Property="Visibility" Value="Visible" />
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -437,7 +450,7 @@
                                 <Style TargetType="DockPanel">
                                     <Setter Property="Visibility" Value="Collapsed" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=Navigation}" Value="4">
+                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=Navigation}" Value="5">
                                             <Setter Property="Visibility" Value="Visible" />
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -488,7 +501,18 @@
                     </Grid>
                 </DockPanel>
             </Grid>
+            <views:PetEditorView x:Name="Editor" Grid.Row="1" Grid.RowSpan="2" Margin="148,0,0,0"
+                                 Visibility="{Binding IsSelected, ElementName=EditorTab, Converter={StaticResource EditorVisibility}}" />
             <Border Grid.Row="2" BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="0,1,0,0" Padding="18,0">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsSelected, ElementName=EditorTab}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
                 <DockPanel VerticalAlignment="Center">
                     <TextBlock VerticalAlignment="Center">
                         <Hyperlink NavigateUri="https://chendaqian.github.io/"><Run x:Name="VersionLink" />  by  chendaqian.github.io</Hyperlink>
@@ -503,20 +527,22 @@
                 </DockPanel>
             </Border>
         </Grid>
-        <Border x:Name="ResetDialog" Visibility="Collapsed" Background="#52000000" CornerRadius="8"
-                KeyboardNavigation.TabNavigation="Cycle" AutomationProperties.Name="{DynamicResource Reset}">
+        <Border x:Name="DialogOverlay" Visibility="Collapsed" Background="#52000000" CornerRadius="8"
+                KeyboardNavigation.TabNavigation="Cycle" AutomationProperties.Name="{Binding Text, ElementName=DialogTitle}">
             <Border VerticalAlignment="Center" HorizontalAlignment="Center" Width="360" CornerRadius="8"
                     Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                 <StackPanel>
                     <StackPanel Margin="22,20,22,22">
-                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="{DynamicResource Reset}" />
-                        <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" LineHeight="21" Text="{DynamicResource ResetPrompt}" />
+                        <TextBlock x:Name="DialogTitle" FontSize="18" FontWeight="SemiBold" />
+                        <ScrollViewer Margin="0,10,0,0" MaxHeight="220" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="DialogMessage" TextWrapping="Wrap" LineHeight="21" />
+                        </ScrollViewer>
                     </StackPanel>
                     <Border Background="{DynamicResource HoverBrush}" BorderBrush="{DynamicResource SeparatorBrush}"
                             BorderThickness="0,1,0,0" CornerRadius="0,0,7,7" Padding="20,14">
                         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                            <Button x:Name="CancelReset" Content="{DynamicResource Cancel}" MinWidth="80" Click="OnCancelReset" />
-                            <Button Content="{DynamicResource Reset}" Margin="8,0,0,0" MinWidth="80" Click="OnConfirmReset"
+                            <Button x:Name="DialogCancel" Content="{DynamicResource Cancel}" MinWidth="80" Click="OnCancelDialog" />
+                            <Button x:Name="DialogAccept" Margin="8,0,0,0" MinWidth="80" Click="OnAcceptDialog"
                                     Background="{DynamicResource TodayAccentBrush}" Foreground="{DynamicResource TextOnAccentBrush}" BorderThickness="0" />
                         </StackPanel>
                     </Border>

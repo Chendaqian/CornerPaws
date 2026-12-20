@@ -1,0 +1,31 @@
+{
+  "name": "Pink bunny",
+  "speed": 5,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Pink bunny",
+        "desc": "A secret strawberry snack. The ears gave it away."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "粉兔子",
+        "desc": "多吃了两口草莓，连耳朵都没瞒住。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 6,
+  "walkSpeed": 0.26666668,
+  "runLength": 8,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

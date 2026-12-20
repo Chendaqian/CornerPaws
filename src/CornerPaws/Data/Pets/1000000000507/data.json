@@ -1,0 +1,31 @@
+{
+  "name": "Socks black horse",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Socks black horse",
+        "desc": "Four polished black boots and a strut to match."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "黑蹄小马",
+        "desc": "四只黑靴子擦得锃亮，走起路来格外有派头。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 10,
+  "idleSpeed": 0.26666668,
+  "walkLength": 9,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 12,
+  "petSpeed": 0.26666668
+}

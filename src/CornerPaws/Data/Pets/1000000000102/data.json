@@ -1,0 +1,31 @@
+{
+  "name": "Pied pearl cockatiel",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Pied pearl cockatiel",
+        "desc": "Counts the pearls after every flap, just to be sure."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "珍珠玄凤鹦鹉",
+        "desc": "每抖一次翅膀，都要低头数数珍珠还在不在。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 6,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 4,
+  "petSpeed": 0.26666668
+}

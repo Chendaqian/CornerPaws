@@ -1,0 +1,31 @@
+{
+  "name": "War horse",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "War horse",
+        "desc": "Ignores the bugle but gallops over at the sound of a sliced apple."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "战马",
+        "desc": "听见冲锋号纹丝不动，听见切苹果倒是跑得飞快。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 10,
+  "idleSpeed": 0.26666668,
+  "walkLength": 9,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 20,
+  "petSpeed": 0.26666668
+}

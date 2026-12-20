@@ -1,0 +1,31 @@
+{
+  "name": "Gray bunny",
+  "speed": 5,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Gray bunny",
+        "desc": "Those ears can hear a carrot being peeled one monitor over."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "灰兔子",
+        "desc": "耳朵一竖，隔壁屏幕削胡萝卜的声音都听得见。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 6,
+  "walkSpeed": 0.26666668,
+  "runLength": 8,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

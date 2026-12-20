@@ -1,0 +1,31 @@
+{
+  "name": "White dog",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "White dog",
+        "desc": "Fresh from the bath and already flirting with a puddle."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "白小狗",
+        "desc": "刚洗得雪白，就和门口的泥坑对上了眼。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 3,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

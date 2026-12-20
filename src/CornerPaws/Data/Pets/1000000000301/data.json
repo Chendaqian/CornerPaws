@@ -1,0 +1,31 @@
+{
+  "name": "Black dog",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Black dog",
+        "desc": "On night watch, one crinkle of a treat bag brings instant backup."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "黑小狗",
+        "desc": "夜里巡逻全靠耳朵，零食袋一响立刻到岗。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 3,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

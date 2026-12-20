@@ -1,0 +1,31 @@
+{
+  "name": "Red frog",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Red frog",
+        "desc": "Always a beat early. The conductor lifts a hand and out comes a croak."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "红青蛙",
+        "desc": "合唱团里最爱抢拍的那只，指挥一抬手它就呱。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 6,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

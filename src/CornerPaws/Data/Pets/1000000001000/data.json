@@ -1,0 +1,31 @@
+{
+  "name": "Brown rat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Brown rat",
+        "desc": "Hides cheese by the Recycle Bin and frets every time you empty it."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "棕色小鼠",
+        "desc": "把奶酪藏在回收站旁，每次清空都紧张得搓手。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 5,
+  "walkSpeed": 0.26666668,
+  "runLength": 5,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

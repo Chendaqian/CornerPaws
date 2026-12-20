@@ -1,0 +1,31 @@
+{
+  "name": "Seal-point cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Seal-point cat",
+        "desc": "Peeked in the oven and came back with toasted paws and whiskers."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "海豹重点色猫",
+        "desc": "半夜偷看烤箱，脸和爪子都烤深了一号。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Monkey",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Monkey",
+        "desc": "Misses the good old days when every mouse came with a vine."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "猴子",
+        "desc": "把鼠标线当藤蔓，自从换了无线鼠标就很惆怅。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 3,
+  "walkSpeed": 0.26666668,
+  "runLength": 3,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

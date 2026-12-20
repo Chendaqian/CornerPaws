@@ -1,0 +1,31 @@
+{
+  "name": "Calico cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Calico cat",
+        "desc": "Couldn’t pick a coat this morning, so wore all three."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "三花猫",
+        "desc": "出门前挑了半天花色，最后三件都穿上了。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

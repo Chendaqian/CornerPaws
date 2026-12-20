@@ -92,6 +92,9 @@ internal sealed class PetTile : ObservableObject
     /// </summary>
     public bool HasPet => Pet != null;
 
+    public bool Local => Pet?.WorkshopFolder != null &&
+        string.Equals(Pet.WorkshopFolder, System.IO.Path.Combine(PetLoader.LocalFolder, Pet.Id.ToString()), StringComparison.OrdinalIgnoreCase);
+
     /// <summary>
     /// 是否设置了自定义缩放
     /// </summary>
@@ -323,32 +326,35 @@ internal sealed class SettingsViewModel : ObservableObject
     /// <summary>
     /// 全部宠物卡片
     /// </summary>
-    public PetTile[] Catalog { get; }
+    public PetTile[] Catalog { get; private set; }
 
-    private int _catalogSource;
-
-    /// <summary>
-    /// 目录筛选来源：0 为全部，1 为 VS Code 宠物，2 为创意工坊宠物
-    /// </summary>
-    public int CatalogSource
+    internal void RemoveFromCatalog(PetInfo pet)
     {
-        get => _catalogSource;
-        set
-        {
-            if (SetProperty(ref _catalogSource, value))
-                OnPropertyChanged(nameof(VisiblePets));
-        }
+        Remove(pet);
+        Draft.RemovePet(pet.Id);
+        Catalog = Catalog.Where(tile => tile.Pet.Id != pet.Id).ToArray();
+        OnPropertyChanged(nameof(Catalog));
+        Message = App.Text("EditorDeleted");
     }
 
-    /// <summary>
-    /// 按当前筛选来源显示的宠物
-    /// </summary>
-    public IEnumerable<PetTile> VisiblePets => CatalogSource switch
+    internal PetTile UpdateCatalog(PetInfo pet)
     {
-        1 => Catalog.Where(tile => tile.Pet.IsVSCodePet),
-        2 => Catalog.Where(tile => tile.Pet.IsSteamWorkshopPet),
-        _ => Catalog
-    };
+        int index = Array.FindIndex(Catalog, item => item.Pet.Id == pet.Id);
+        PetTile tile = new PetTile(pet, this);
+        PetTile[] updated = new PetTile[Catalog.Length + (index < 0 ? 1 : 0)];
+        Catalog.CopyTo(updated, 0);
+        updated[index < 0 ? Catalog.Length : index] = tile;
+        Catalog = updated;
+        for (int slot = 0; slot < Slots.Count; slot++)
+        {
+            if (Slots[slot].Pet?.Id == pet.Id)
+                Slots[slot] = new PetTile(pet, this);
+        }
+        RefreshSelection();
+        OnPropertyChanged(nameof(Catalog));
+
+        return tile;
+    }
 
     /// <summary>
     /// 状态提示文字

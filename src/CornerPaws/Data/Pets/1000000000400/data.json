@@ -1,0 +1,31 @@
+{
+  "name": "Red fox",
+  "speed": 4,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Red fox",
+        "desc": "That fluffy tail sweeps the floor and leaves a fresh layer of fur."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "赤狐",
+        "desc": "尾巴蓬松得能当扫帚，扫完地却多了一地毛。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 5,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 11,
+  "petSpeed": 0.26666668
+}

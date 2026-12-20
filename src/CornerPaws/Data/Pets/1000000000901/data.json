@@ -1,0 +1,31 @@
+{
+  "name": "Jimothy",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Jimothy",
+        "desc": "Jimothy was just passing through. Where did that shiny spoon come from?"
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "浣熊吉米",
+        "desc": "吉米说自己只是路过，爪子里却多了把亮闪闪的勺子。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 8,
+  "petSpeed": 0.26666668
+}

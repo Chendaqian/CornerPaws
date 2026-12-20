@@ -1,0 +1,31 @@
+{
+  "name": "Crab",
+  "speed": 2,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Crab",
+        "desc": "Sideways is the fastest way home on a straight taskbar."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小螃蟹",
+        "desc": "横着走也能准时到家，毕竟任务栏是直的。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 5,
+  "idleSpeed": 0.26666668,
+  "walkLength": 6,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 8,
+  "petSpeed": 0.26666668
+}

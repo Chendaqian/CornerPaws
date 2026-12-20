@@ -1,0 +1,31 @@
+{
+  "name": "Yellow skeleton",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Yellow skeleton",
+        "desc": "Went out for a dose of sunshine and came back golden."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "黄骷髅",
+        "desc": "晒太阳补钙，一不留神晒成了金黄色。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 10,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 22,
+  "petSpeed": 0.26666668
+}

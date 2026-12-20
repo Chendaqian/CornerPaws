@@ -51,16 +51,22 @@ namespace CornerPaws.Tests
         }
 
         /// <summary>
-        /// 随包 VS Code 宠物都有四种可播放动作且 ID 稳定
+        /// 转换后的宠物从统一目录加载，保留原有动画、预览和双语介绍
         /// </summary>
         [Fact]
-        public void BundledVSCodePetsHaveFourPlayableAnimationsAndStableIds()
+        public void ConvertedPetsKeepAnimationsAndWalkPreviewInUnifiedCatalog()
         {
-            Dictionary<long, PetInfo> catalog = new Dictionary<long, PetInfo>();
-            VSCodePetCatalog.AddTo(catalog, [VSCodePetCatalog.BundledFolder, VSCodePetCatalog.BundledFolder]);
-            Assert.Equal(95, catalog.Count);
-            foreach (PetInfo pet in catalog.Values)
+            Dictionary<long, PetInfo> catalog = PetLoader.LoadPetCatalog();
+            PetInfo[] converted = catalog.Values.Where(pet => pet.Id >= 1000000000000L).ToArray();
+            Assert.Equal(95, converted.Length);
+            foreach (PetInfo pet in converted)
             {
+                Assert.Equal(0.5f, pet.Scale);
+                Assert.Equal(8f / Settings.FramesPerSecond, pet.IdleSpeed);
+                Assert.Equal(pet.IdleSpeed, pet.WalkSpeed);
+                Assert.Equal(pet.IdleSpeed, pet.RunSpeed);
+                Assert.Equal(pet.IdleSpeed, pet.PetSpeed);
+                AssertAnimation(PetLoader.CreatePreview(pet), pet.WalkLength);
                 Assert.Equal(2, pet.I18Ns.Length);
                 foreach (I18n translation in pet.I18Ns)
                 {
@@ -96,29 +102,12 @@ namespace CornerPaws.Tests
         }
 
         /// <summary>
-        /// 目录加载后若 GIF 已被移除，悬停预览仍能显示原图标
-        /// </summary>
-        [Fact]
-        public void MissingPreviewFallsBackToCatalogIcon()
-        {
-            PetInfo pet = new PetInfo
-            {
-                GifPrefix = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"))
-            };
-            BitmapSource icon = Core.Helpers.PictureTranslator.DecodeSpriteImage("1|1\n#123456");
-
-            Sprite preview = PetLoader.CreatePreview(pet, icon);
-            Assert.Same(icon, Assert.IsType<CroppedBitmap>(preview.AdvanceFrame()).Source);
-        }
-
-        /// <summary>
         /// 没有外部素材时默认选择六只随包宠物，并带上速度和大小
         /// </summary>
         [Fact]
         public void ReleaseSelectsTheSixPreferredPetsWithNoExternalAssets()
         {
             Dictionary<long, PetInfo> catalog = PetLoader.LoadPetCatalog();
-            VSCodePetCatalog.AddTo(catalog, [VSCodePetCatalog.BundledFolder]);
             Assert.Equal(125, catalog.Count);
             Settings defaults = Settings.CreateDefaults(catalog);
             long[] preferred = [1000000001800L, 10, 3415082229L, 1000000000300L, 3416551360L, 1000000002119L];
@@ -193,8 +182,7 @@ namespace CornerPaws.Tests
         public void BundledCatalogKeepsAllWorkshopPetsWithoutDuplicatingTheBasePets()
         {
             Dictionary<long, PetInfo> catalog = PetLoader.LoadPetCatalog();
-            Assert.Equal(30, catalog.Count);
-            Assert.Equal(30, catalog.Values.Count(pet => pet.IsSteamWorkshopPet));
+            Assert.Equal(125, catalog.Count);
             Assert.False(catalog.ContainsKey(3414372584L));
             PetInfo capy = catalog[2];
             Pet capyInstance = PetLoader.CreatePet(capy);
@@ -203,6 +191,22 @@ namespace CornerPaws.Tests
             Assert.Contains(catalog[3463941294L].I18Ns, item => item.Name == "zh-CN");
             foreach (PetInfo pet in catalog.Values)
                 Assert.NotNull(PetLoader.CreatePet(pet).GetCurrentImage());
+        }
+
+        /// <summary>
+        /// 同 ID 的随包素材没有额外动作时保留本地动作
+        /// </summary>
+        [Fact]
+        public void BundledPetWithoutExtraAnimationsKeepsLocalMotion()
+        {
+            PetInfo local = new PetInfo { Id = 1000000001802L, WorkshopMotionFolder = "local", DragAnimation = (3, 0.2f) };
+            Dictionary<long, PetInfo> catalog = new Dictionary<long, PetInfo> { { local.Id, local } };
+
+            PetLoader.AddPetFolder(catalog, PetLoader.BundledFolder, bundled: true);
+
+            Assert.Same(local, catalog[local.Id]);
+            Assert.Equal("local", local.WorkshopMotionFolder);
+            Assert.Equal(3, local.DragAnimation.Length);
         }
 
         /// <summary>
@@ -232,7 +236,6 @@ namespace CornerPaws.Tests
 
                 Assert.Single(catalog);
                 PetInfo pet = catalog[5000000000L];
-                Assert.False(pet.IsSteamWorkshopPet);
                 Assert.Equal("Pup", pet.Name);
                 Assert.Equal(2, pet.MenuLenght);
                 Assert.Null(pet.Icon);

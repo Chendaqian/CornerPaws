@@ -1,0 +1,31 @@
+{
+  "name": "Gray white cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Gray white cat",
+        "desc": "Four white socks and a remarkable nose for the muddiest path."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "灰白猫",
+        "desc": "四只白袜子，偏要挑最脏的那条路走。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

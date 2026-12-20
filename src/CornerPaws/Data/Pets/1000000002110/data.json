@@ -1,0 +1,31 @@
+{
+  "name": "Brown tabby cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Brown tabby cat",
+        "desc": "Two patrols a day, with a detour through every paper bag."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "棕狸花猫",
+        "desc": "每天巡逻两趟，顺便把路过的纸袋都钻一遍。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

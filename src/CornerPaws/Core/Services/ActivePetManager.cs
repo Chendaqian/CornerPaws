@@ -70,6 +70,20 @@ public static class PetManager
         Outside = ordered;
     }
 
+    internal static bool UpdateCatalog(PetInfo info)
+    {
+        PetInfo[info.Id] = info;
+        int index = Array.FindIndex(Selected, pet => pet?.Id == info.Id);
+        if (index < 0)
+            return false;
+
+        Selected[index] = info;
+        Outside.RemoveAll(pet => pet.id == info.Id);
+        ApplySelection(Selected);
+
+        return true;
+    }
+
     /// <summary>
     /// 返回当前活动的宠物实例列表
     /// </summary>
@@ -92,12 +106,11 @@ public static class PetManager
     }
 
     /// <summary>
-    /// 加载内置和 VS Code 宠物目录
+    /// 加载随包和本地宠物目录
     /// </summary>
     internal static void LoadCatalog()
     {
         PetInfo = PetLoader.LoadPetCatalog(PetLoader.LocalFolder);
-        VSCodePetCatalog.AddTo(PetInfo);
     }
 
     /// <summary>

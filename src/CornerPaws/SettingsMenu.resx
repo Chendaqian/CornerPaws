@@ -305,9 +305,6 @@
   <data name="Catalog" xml:space="preserve">
     <value>Pet collection</value>
   </data>
-  <data name="AllPets" xml:space="preserve">
-    <value>All pets</value>
-  </data>
   <data name="CatalogHint" xml:space="preserve">
     <value>Pick up to 12 pets. Double-click a selected pet to remove it.</value>
   </data>
@@ -379,4 +376,61 @@
   <data name="ThemeSystem" xml:space="preserve"><value>System default</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="EditorTitle" xml:space="preserve"><value>Editor</value></data>
+  <data name="EditorNew" xml:space="preserve"><value>New</value></data>
+  <data name="EditorOpen" xml:space="preserve"><value>Open pet</value></data>
+  <data name="EditorEdit" xml:space="preserve"><value>Edit pet</value></data>
+  <data name="EditorCopy" xml:space="preserve"><value>Make a copy</value></data>
+  <data name="EditorImport" xml:space="preserve"><value>Import ZIP</value></data>
+  <data name="EditorExport" xml:space="preserve"><value>Export ZIP</value></data>
+  <data name="EditorSave" xml:space="preserve"><value>Save pet</value></data>
+  <data name="EditorSaveAs" xml:space="preserve"><value>Save as</value></data>
+  <data name="EditorFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="EditorName" xml:space="preserve"><value>Name</value></data>
+  <data name="EditorDesc" xml:space="preserve"><value>Description</value></data>
+  <data name="EditorSpeed" xml:space="preserve"><value>Speed</value></data>
+  <data name="EditorScale" xml:space="preserve"><value>Scale</value></data>
+  <data name="EditorIcon" xml:space="preserve"><value>Icon</value></data>
+  <data name="EditorIdle" xml:space="preserve"><value>Idle *</value></data>
+  <data name="EditorWalk" xml:space="preserve"><value>Walk</value></data>
+  <data name="EditorRun" xml:space="preserve"><value>Run</value></data>
+  <data name="EditorPet" xml:space="preserve"><value>Pet</value></data>
+  <data name="EditorDrag" xml:space="preserve"><value>Drag</value></data>
+  <data name="EditorFall" xml:space="preserve"><value>Fall</value></data>
+  <data name="EditorAction" xml:space="preserve"><value>Animations</value></data>
+  <data name="EditorCount" xml:space="preserve"><value>Frames</value></data>
+  <data name="EditorClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="EditorChoose" xml:space="preserve"><value>Load</value></data>
+  <data name="EditorAuto" xml:space="preserve"><value>Auto</value></data>
+  <data name="EditorPlaceholder" xml:space="preserve"><value>Load an idle image to preview</value></data>
+  <data name="EditorHelp" xml:space="preserve"><value>Drop PNG or GIF files, or select multiple PNG frames. Set frame count for strips.</value></data>
+  <data name="EditorPrev" xml:space="preserve"><value>Previous frame</value></data>
+  <data name="EditorNext" xml:space="preserve"><value>Next frame</value></data>
+  <data name="EditorPlay" xml:space="preserve"><value>Play or pause</value></data>
+  <data name="EditorLeft" xml:space="preserve"><value>Move frame left</value></data>
+  <data name="EditorRight" xml:space="preserve"><value>Move frame right</value></data>
+  <data name="EditorReadFailed" xml:space="preserve"><value>Could not load the pet. Check the images, animation settings and metadata.</value></data>
+  <data name="EditorRequired" xml:space="preserve"><value>Enter a name and load an idle image.</value></data>
+  <data name="EditorInvalid" xml:space="preserve"><value>Check frame counts and rates. Width must divide evenly into frames. Use 0 to 30 FPS.</value></data>
+  <data name="EditorLimits" xml:space="preserve"><value>Use up to 8 MB per image, 256 × 256 pixels per frame, 256 frames and 8192 pixels total width.</value></data>
+  <data name="EditorDimensions" xml:space="preserve"><value>All frames of an animation must have the same dimensions.</value></data>
+  <data name="EditorZipError" xml:space="preserve"><value>Invalid pet package. Choose a ZIP exported by the editor.</value></data>
+  <data name="EditorDiscard" xml:space="preserve"><value>Discard unsaved changes to this pet?</value></data>
+  <data name="EditorExported" xml:space="preserve"><value>Pet package exported</value></data>
+  <data name="EditorSaved" xml:space="preserve"><value>Saved to collection</value></data>
+  <data name="EditorUnsupported" xml:space="preserve"><value>Choose one GIF, one PNG or a sequence of PNGs.</value></data>
+  <data name="EditorFile" xml:space="preserve"><value>Pet images</value></data>
+  <data name="EditorHint" xml:space="preserve"><value>Only a name and an idle image are required.</value></data>
+  <data name="EditorOnlyCopy" xml:space="preserve"><value>Bundled pets are saved as local copies.</value></data>
+  <data name="EditorProblem" xml:space="preserve"><value>Could not complete this operation.</value></data>
+  <data name="EditorDelete" xml:space="preserve"><value>Delete pet</value></data>
+  <data name="EditorDeletePrompt" xml:space="preserve"><value>Permanently delete “{0}” and its local files? This will also remove it from the collection and any active slot.</value></data>
+  <data name="EditorDeleteDraft" xml:space="preserve"><value>Unsaved changes to this pet will also be lost.</value></data>
+  <data name="EditorDeleteAction" xml:space="preserve"><value>Delete</value></data>
+  <data name="EditorDeleted" xml:space="preserve"><value>Local pet deleted</value></data>
+  <data name="EditorDeleteFailed" xml:space="preserve"><value>Could not delete the pet.</value></data>
+  <data name="EditorDiscardAction" xml:space="preserve"><value>Discard</value></data>
+  <data name="EditorOK" xml:space="preserve"><value>OK</value></data>
+  <data name="EditorTextLanguage" xml:space="preserve"><value>Language</value></data>
+  <data name="EditorTranslationNameRequired" xml:space="preserve"><value>Add a name in each language with a description, or clear that description.</value></data>
 </root>

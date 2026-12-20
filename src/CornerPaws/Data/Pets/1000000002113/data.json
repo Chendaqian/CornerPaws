@@ -1,0 +1,31 @@
+{
+  "name": "Cream tabby cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Cream tabby cat",
+        "desc": "Curls up like a cinnamon roll. Listen closely and it purrs."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "奶油虎斑猫",
+        "desc": "蜷起来像个奶油卷，仔细听还能听见呼噜声。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

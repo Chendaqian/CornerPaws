@@ -1,0 +1,31 @@
+{
+  "name": "Rubber duck",
+  "speed": 4,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Rubber duck",
+        "desc": "Explain the bug to this duck. Halfway through, you’ll hear the fix."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "橡皮鸭",
+        "desc": "把问题讲给它听，讲到一半你就知道怎么改了。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 4,
+  "petSpeed": 0.26666668
+}

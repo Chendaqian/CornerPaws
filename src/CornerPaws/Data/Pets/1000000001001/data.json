@@ -1,0 +1,31 @@
+{
+  "name": "Gray rat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Gray rat",
+        "desc": "Spent all afternoon looking for the ears on your mouse."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "灰色小鼠",
+        "desc": "研究鼠标整整一下午，还是没找到它的耳朵。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 5,
+  "walkSpeed": 0.26666668,
+  "runLength": 5,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Snake",
+  "speed": 1,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Snake",
+        "desc": "Coils up like a mosquito repellent. The mosquitoes remain unconvinced."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小蛇",
+        "desc": "睡前把自己盘成蚊香，蚊子看了照样来。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 13,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 2,
+  "runSpeed": 0.26666668,
+  "petLength": 6,
+  "petSpeed": 0.26666668
+}

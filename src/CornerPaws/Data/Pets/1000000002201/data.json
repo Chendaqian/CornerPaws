@@ -1,0 +1,31 @@
+{
+  "name": "Black Clippy",
+  "speed": 2,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Black Clippy",
+        "desc": "Has a firm grip on your to-do list and a few words about its length."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "黑色回形针",
+        "desc": "夹住了你的待办清单，劝它别再长了。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 7,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 6,
+  "petSpeed": 0.26666668
+}

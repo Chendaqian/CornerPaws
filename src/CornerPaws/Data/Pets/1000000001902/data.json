@@ -1,0 +1,31 @@
+{
+  "name": "Blue frog",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Blue frog",
+        "desc": "Mistook a blue icon for a pond. A very shallow pond."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "蓝青蛙",
+        "desc": "把蓝色图标当成小池塘，跳进去才发现水太浅。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 6,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

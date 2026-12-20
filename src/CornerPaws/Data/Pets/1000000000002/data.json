@@ -1,0 +1,31 @@
+{
+  "name": "White chicken",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "White chicken",
+        "desc": "Picked a hat straight out of the eggshell collection."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "白色小鸡",
+        "desc": "刚出壳就给自己挑了顶蛋壳帽。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 8,
+  "runSpeed": 0.26666668,
+  "petLength": 5,
+  "petSpeed": 0.26666668
+}

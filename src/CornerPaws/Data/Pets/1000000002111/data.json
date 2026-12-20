@@ -1,0 +1,31 @@
+{
+  "name": "Silver tabby cat",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Silver tabby cat",
+        "desc": "Try counting those silver tail rings before the next flick."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "银虎斑猫",
+        "desc": "尾巴上有几圈银纹？每次数到一半就甩走了。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 8,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 10,
+  "runSpeed": 0.26666668,
+  "petLength": 7,
+  "petSpeed": 0.26666668
+}

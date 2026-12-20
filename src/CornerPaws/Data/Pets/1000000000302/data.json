@@ -1,0 +1,31 @@
+{
+  "name": "Brown dog",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Brown dog",
+        "desc": "Fetched a stick. Half the tree came along for the ride."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "棕小狗",
+        "desc": "叼回来一根树枝，顺便把半棵树也带上了。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 3,
+  "walkSpeed": 0.26666668,
+  "runLength": 6,
+  "runSpeed": 0.26666668,
+  "petLength": 3,
+  "petSpeed": 0.26666668
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Gray cockatiel",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Gray cockatiel",
+        "desc": "That little crest gets up before the alarm does."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "灰玄凤鹦鹉",
+        "desc": "头顶那撮毛，早上比闹钟起得还早。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 6,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 4,
+  "petSpeed": 0.26666668
+}

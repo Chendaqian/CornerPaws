@@ -1,0 +1,31 @@
+{
+  "name": "Giant panda",
+  "speed": 2,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Giant panda",
+        "desc": "Born with dark circles. Takes naps very seriously."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "大熊猫",
+        "desc": "黑眼圈是天生的，午觉是认真的。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 10,
+  "idleSpeed": 0.26666668,
+  "walkLength": 32,
+  "walkSpeed": 0.26666668,
+  "runLength": 16,
+  "runSpeed": 0.26666668,
+  "petLength": 4,
+  "petSpeed": 0.26666668
+}

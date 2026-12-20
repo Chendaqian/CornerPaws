@@ -1,0 +1,31 @@
+{
+  "name": "Gray chicken",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Gray chicken",
+        "desc": "Practicing a mighty crow. So far it comes out as a peep."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "灰色小鸡",
+        "desc": "刚学会打鸣，音量还停在「啾」这一级。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 4,
+  "walkSpeed": 0.26666668,
+  "runLength": 8,
+  "runSpeed": 0.26666668,
+  "petLength": 5,
+  "petSpeed": 0.26666668
+}

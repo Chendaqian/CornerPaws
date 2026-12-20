@@ -1,0 +1,31 @@
+{
+  "name": "Morph",
+  "speed": 3,
+  "scale": 1,
+  "i18n": [
+    {
+      "name": "en-US",
+      "info": {
+        "name": "Morph",
+        "desc": "Slips through any gap, then tries to remember how round to be."
+      }
+    },
+    {
+      "name": "zh-CN",
+      "info": {
+        "name": "小软泥",
+        "desc": "挤过窄缝毫不费劲，出来后得想想自己原来多圆。"
+      }
+    }
+  ],
+  "iconLength": 1,
+  "previewAction": "walk",
+  "idleLength": 4,
+  "idleSpeed": 0.26666668,
+  "walkLength": 8,
+  "walkSpeed": 0.26666668,
+  "runLength": 4,
+  "runSpeed": 0.26666668,
+  "petLength": 4,
+  "petSpeed": 0.26666668
+}

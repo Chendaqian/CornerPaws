@@ -368,6 +368,18 @@ internal sealed class Settings
         return PetScales.TryGetValue(id, out float scale) ? scale : PetScale;
     }
 
+    internal void RemovePet(long id)
+    {
+        for (int index = 0; index < Pets.Length; index++)
+        {
+            if (Pets[index] == id)
+                Pets[index] = -1;
+        }
+        PetSpeeds.Remove(id);
+        PetScales.Remove(id);
+        PetDisplays.Remove(id);
+    }
+
     /// <summary>
     /// 创建设置副本，并复制其中的集合，避免草稿修改影响当前设置
     /// </summary>

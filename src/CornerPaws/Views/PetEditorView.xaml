@@ -1,0 +1,206 @@
+<UserControl x:Class="CornerPaws.Views.PetEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}">
+    <UserControl.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+            <Setter Property="Padding" Value="10,4" />
+        </Style>
+        <Style x:Key="SmallButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="Padding" Value="7,1" />
+            <Setter Property="Margin" Value="2,0" />
+        </Style>
+        <Style TargetType="Slider" BasedOn="{StaticResource RoundedSliderStyle}">
+            <Setter Property="IsSnapToTickEnabled" Value="True" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="Padding" Value="6,3" />
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Number" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="Width" Value="62" />
+            <Setter Property="IsEnabled" Value="{Binding HasImage}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HasImage}" Value="False">
+                    <Setter Property="Opacity" Value="0.35" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Valid}" Value="False">
+                    <Setter Property="BorderBrush" Value="#E56946" />
+                    <Setter Property="ToolTip" Value="{DynamicResource EditorInvalid}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <DrawingBrush x:Key="Checker" TileMode="Tile" Viewport="0,0,16,16" ViewportUnits="Absolute">
+            <DrawingBrush.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="{DynamicResource CardBackgroundBrush}" Geometry="M0,0 H16 V16 H0 Z" />
+                    <GeometryDrawing Brush="{DynamicResource PressedBrush}" Geometry="M0,0 H8 V8 H0 Z M8,8 H16 V16 H8 Z" />
+                </DrawingGroup>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+    </UserControl.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SeparatorBrush}" Height="56" Padding="20,0">
+            <DockPanel VerticalAlignment="Center">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="{DynamicResource EditorSaveAs}" Click="OnSaveAs" Margin="0,0,8,0" />
+                    <Button Content="{DynamicResource EditorSave}" Click="OnSavePet" Background="{DynamicResource TodayAccentBrush}"
+                            Foreground="{DynamicResource TextOnAccentBrush}" BorderThickness="0" MinWidth="86" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="Folder" Content="{DynamicResource EditorFolder}" Click="OnFolder" Margin="0,0,8,0" IsEnabled="False" />
+                    <Button Content="{DynamicResource EditorExport}" Click="OnExport" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="22,16,20,8">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                        <Button Content="{DynamicResource EditorNew}" Click="OnNew" />
+                        <Grid Margin="8,0" Width="152">
+                            <ComboBox x:Name="Picker" Style="{StaticResource RoundedComboBoxStyle}" SelectionChanged="OnChoosePet"
+                                      DisplayMemberPath="Name" MaxDropDownHeight="320" ToolTip="{DynamicResource EditorOnlyCopy}"
+                                      AutomationProperties.Name="{DynamicResource EditorOpen}" />
+                            <TextBlock Text="{DynamicResource EditorOpen}" Margin="10,0,30,0" IsHitTestVisible="False" VerticalAlignment="Center" />
+                        </Grid>
+                        <Button Content="{DynamicResource EditorImport}" Click="OnImport" />
+                    </StackPanel>
+                    <TextBlock Text="{DynamicResource EditorTitle}" VerticalAlignment="Center" FontSize="18" FontWeight="SemiBold" />
+                </DockPanel>
+                <TextBlock x:Name="Status" Margin="0,8,0,10" Text="{DynamicResource EditorHint}" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                <Grid Height="186">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="222" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Margin="0,0,18,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="76" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="40" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="34" />
+                            <RowDefinition Height="34" />
+                            <RowDefinition Height="52" />
+                            <RowDefinition Height="33" />
+                            <RowDefinition Height="33" />
+                        </Grid.RowDefinitions>
+                        <TextBlock VerticalAlignment="Center" Text="{DynamicResource EditorTextLanguage}" />
+                        <ComboBox Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,5"
+                                  Style="{StaticResource RoundedComboBoxStyle}" ItemsSource="{Binding Languages}"
+                                  DisplayMemberPath="Label" SelectedValuePath="Code" SelectedValue="{Binding Language, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource EditorTextLanguage}" />
+                        <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="{DynamicResource EditorName}" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{DynamicResource EditorName}" Margin="0,0,0,5" />
+                        <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="{DynamicResource EditorDesc}" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{DynamicResource EditorDesc}" TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Margin="0,0,0,4" />
+                        <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="{DynamicResource EditorSpeed}" />
+                        <Slider Grid.Row="3" Grid.Column="1" Minimum="1" Maximum="10" TickFrequency="1" Value="{Binding Speed}" />
+                        <TextBlock Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Text="{Binding Speed}" />
+                        <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="{DynamicResource EditorScale}" />
+                        <Slider Grid.Row="4" Grid.Column="1" Minimum="0.1" Maximum="3" TickFrequency="0.05" Value="{Binding Scale}" />
+                        <TextBlock Grid.Row="4" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Text="{Binding Scale, StringFormat={}{0:0.##}×}" />
+                    </Grid>
+                    <Border Grid.Column="1" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,4">
+                                <Button x:Name="LeftFrame" Style="{StaticResource SmallButton}" Content="⇤" Width="34" ToolTip="{DynamicResource EditorLeft}" Click="OnFrame" />
+                                <Button x:Name="PrevFrame" Style="{StaticResource SmallButton}" Content="◀" Width="34" ToolTip="{DynamicResource EditorPrev}" Click="OnFrame" />
+                                <Button x:Name="PlayFrame" Style="{StaticResource SmallButton}" Content="Ⅱ" Width="34" ToolTip="{DynamicResource EditorPlay}" Click="OnFrame" />
+                                <Button x:Name="NextFrame" Style="{StaticResource SmallButton}" Content="▶" Width="34" ToolTip="{DynamicResource EditorNext}" Click="OnFrame" />
+                                <Button x:Name="RightFrame" Style="{StaticResource SmallButton}" Content="⇥" Width="34" ToolTip="{DynamicResource EditorRight}" Click="OnFrame" />
+                            </StackPanel>
+                            <TextBlock DockPanel.Dock="Bottom" Name="FrameInfo" FontSize="11" HorizontalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <Grid Margin="2" Background="{StaticResource Checker}" ClipToBounds="True" AllowDrop="True" Drop="OnDropImage" DragOver="OnImageDrag">
+                                <TextBlock Name="Placeholder" TextWrapping="Wrap" TextAlignment="Center" Margin="8,0" Text="{DynamicResource EditorPlaceholder}" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Image x:Name="Preview" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+                <Grid Margin="0,11,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="76" />
+                        <ColumnDefinition Width="76" />
+                        <ColumnDefinition Width="146" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{DynamicResource EditorAction}" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="1" Text="{DynamicResource EditorCount}" HorizontalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="FPS" HorizontalAlignment="Center" />
+                </Grid>
+                <ItemsControl x:Name="Actions" ItemsSource="{Binding Animations}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="5" Height="37" AllowDrop="True" DragOver="OnImageDrag"
+                                    Drop="OnDropImage" PreviewMouseLeftButtonDown="OnSelectAction" GotKeyboardFocus="OnSelectAction">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+                                            </Trigger>
+                                            <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="76" />
+                                        <ColumnDefinition Width="76" />
+                                        <ColumnDefinition Width="146" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal" Cursor="Hand" VerticalAlignment="Center">
+                                        <Border Background="{StaticResource Checker}" Margin="8,0" Width="30" Height="30">
+                                            <Image Source="{Binding Thumbnail}" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                        <TextBlock Margin="12,0" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="{DynamicResource EditorAuto}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsIdle}" Value="True">
+                                                            <Setter Property="Text" Value="—" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding HasImage}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <TextBox Grid.Column="1" AutomationProperties.Name="{DynamicResource EditorCount}" Style="{StaticResource Number}" Text="{Binding Count, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox Grid.Column="2" AutomationProperties.Name="FPS" Style="{StaticResource Number}" Text="{Binding Fps, UpdateSourceTrigger=PropertyChanged}" />
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0">
+                                        <Button Style="{StaticResource SmallButton}" Content="{DynamicResource EditorChoose}" Click="OnLoadImage" MinWidth="58" />
+                                        <Button Style="{StaticResource SmallButton}" Content="{DynamicResource EditorClear}" Click="OnClearImage" IsEnabled="{Binding HasImage}" MinWidth="54" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource TextSecondaryBrush}" Text="{DynamicResource EditorHelp}" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
