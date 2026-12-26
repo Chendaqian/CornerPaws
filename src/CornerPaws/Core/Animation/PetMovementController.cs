@@ -61,6 +61,7 @@ public class PetController
     /// </summary>
     public void OnPetClicked()
     {
+        _animator.PettingSprite.StartPetting();
         state = PetStates.pet;
         _escapeDirection = 0;
     }

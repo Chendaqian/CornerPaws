@@ -23,4 +23,4 @@ $ErrorActionPreference = 'Stop'
 4. 运行 `pwsh -File scripts/Publish-Release.ps1` 并确认。脚本打包 x64 的自包含和框架依赖版本，提交待提交改动，将当前分支和 `v<版本>` 标签一起推送。同名标签会更新到当前提交。
 5. GitHub Actions 校验标签和程序集版本，运行测试，再分别打包为 ZIP 并上传到对应 Release。需要在终端等待流程并核对两个文件时，先用 GitHub CLI 登录，再为发布脚本加 `-WaitForRelease`。
 
-发布前可用干净的 Windows 用户配置解压试运行，确认六只默认宠物直接可用、托盘可打开设置、全屏时按屏幕隐藏。
+发布前可用干净的 Windows 用户配置解压试运行，确认四只默认宠物直接可用、托盘可打开设置、全屏时按屏幕隐藏。

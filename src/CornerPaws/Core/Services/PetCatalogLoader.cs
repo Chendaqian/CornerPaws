@@ -103,10 +103,9 @@ internal static class PetLoader
     /// </summary>
     internal static BitmapSource LoadIcon(PetInfo pet)
     {
-        if (pet.WorkshopFolder != null)
-            return TryLoadSheet(pet.WorkshopFolder, "icon", pet.WorkshopIconLength, firstFrameOnly: true);
-
-        return pet.Icon;
+        return pet.CachedIcon ??= pet.WorkshopFolder == null
+            ? pet.Embedded("icon")
+            : TryLoadSheet(pet.WorkshopFolder, "icon", pet.WorkshopIconLength, firstFrameOnly: true);
     }
 
     /// <summary>
@@ -123,7 +122,7 @@ internal static class PetLoader
 
     private static Sprite CreateStillSprite(PetInfo pet, BitmapSource icon = null)
     {
-        icon ??= LoadIcon(pet) ?? PictureTranslator.DecodeSpriteImage("1|1\n#t");
+        icon ??= LoadIcon(pet) ?? BitmapSource.Create(1, 1, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, new int[1], 4);
 
         return new Sprite(icon, 1, 0.2f);
     }
@@ -147,18 +146,7 @@ internal static class PetLoader
     {
         Dictionary<long, PetInfo> catalog = ReadCatalog<PetInfo>("Data.json");
         foreach (KeyValuePair<long, PetInfo> entry in catalog)
-        {
-            PetInfo pet = entry.Value;
-            pet.Id = entry.Key;
-            pet.Icon = PictureTranslator.DecodeSpriteImage(pet.IconSpriteText);
-            pet.IdleSpriteSheet = PictureTranslator.DecodeSpriteImage(pet.IdleSpriteText);
-            pet.WalkSpriteSheet = PictureTranslator.DecodeSpriteImage(pet.WalkSpriteText);
-            pet.RunSpriteSheet = PictureTranslator.DecodeSpriteImage(pet.RunSpriteText);
-            pet.PetSpriteSheet = PictureTranslator.DecodeSpriteImage(pet.PetSpriteText);
-            pet.MenuSpriteSheet = PictureTranslator.DecodeSpriteImage(pet.MenuSpriteText);
-            pet.IconSpriteText = pet.IdleSpriteText = pet.WalkSpriteText = string.Empty;
-            pet.RunSpriteText = pet.PetSpriteText = pet.MenuSpriteText = string.Empty;
-        }
+            entry.Value.Id = entry.Key;
 
         AddPetFolder(catalog, localFolder);
         AddPetFolder(catalog, BundledFolder, bundled: true);
@@ -194,7 +182,7 @@ internal static class PetLoader
                 }
 
                 translations.TryGetValue(id, out I18n[] localized);
-                PetInfo pet = LoadPetFolder(directory, id, localized);
+                PetInfo pet = LoadPetFolder(directory, id, localized, bundled);
                 if (pet == null)
                     continue;
                 catalog.Add(id, pet);
@@ -202,7 +190,7 @@ internal static class PetLoader
         }
         catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
         {
-            Debug.WriteLine(error.Message);
+            AppLog.Write(error);
         }
     }
 
@@ -227,8 +215,9 @@ internal static class PetLoader
     /// <param name="directory">宠物素材目录</param>
     /// <param name="id">宠物 ID</param>
     /// <param name="localized">随包的翻译，没有时为 null</param>
+    /// <param name="bundled">随包精灵表由测试统一校验，运行时按需解码</param>
     /// <returns>解析后的宠物目录项，失败时为 null</returns>
-    internal static PetInfo LoadPetFolder(string directory, long id, I18n[] localized)
+    internal static PetInfo LoadPetFolder(string directory, long id, I18n[] localized, bool bundled = false)
     {
         try
         {
@@ -257,11 +246,17 @@ internal static class PetLoader
             if (rates.Any(rate => !(rate >= 0 && rate <= 1)))
                 return null;
 
-            ValidateSheet(directory, "icon", pet.MenuLenght);
-            ValidateSheet(directory, "idle", pet.IdleLength);
-            ValidateSheet(directory, "walk", pet.WalkLength);
-            ValidateSheet(directory, "run", pet.RunLength);
-            ValidateSheet(directory, "pet", pet.PetLength);
+            if (!bundled)
+            {
+                ValidateSheet(directory, "icon", pet.MenuLenght);
+                ValidateSheet(directory, "idle", pet.IdleLength);
+                ValidateSheet(directory, "walk", pet.WalkLength);
+                ValidateSheet(directory, "run", pet.RunLength);
+                ValidateSheet(directory, "pet", pet.PetLength);
+            }
+            else if (!File.Exists(Path.Combine(directory, "idle.png")))
+                return null;
+
             pet.WorkshopFolder = directory;
             pet.WorkshopIconLength = pet.MenuLenght;
             pet.WorkshopPreviewAction = "icon";

@@ -20,6 +20,9 @@ internal sealed class PetDesktop : IDisposable
     private readonly Func<Pet, int?> _chooseExit;
     private Pet _held;
     private bool _disposed;
+    private long _nextTaskbarCheck;
+    private PetDisplay[] _enabled = [];
+    private HashSet<PetDisplay> _fullscreen;
     private Settings _liveBehavior;
 
     /// <summary>
@@ -70,8 +73,7 @@ internal sealed class PetDesktop : IDisposable
                 return;
 
             Displays = displays;
-            PetManager.Min_X = Math.Clamp(PetManager.Min_X, 5, Desktop.Width - 105);
-            PetManager.Max_X = Math.Clamp(PetManager.Max_X, PetManager.Min_X + 100, Desktop.Width - 5);
+            PetManager.SetBounds(PetManager.MinX, PetManager.MaxX);
             Reposition();
             DisplaysChanged?.Invoke();
         });
@@ -87,11 +89,12 @@ internal sealed class PetDesktop : IDisposable
 
         CloseWindows();
         Settings settings = Settings.Default;
-        PetDisplay[] enabled = DisplayLayout.Enabled(Displays, settings);
+        _enabled = DisplayLayout.Enabled(Displays, settings);
+        _nextTaskbarCheck = 0;
         int index = 0;
         foreach (Pet pet in PetManager.GetActivePets())
         {
-            PetDisplay display = DisplayLayout.Assign(enabled, settings, pet.id, index++);
+            PetDisplay display = DisplayLayout.Assign(_enabled, settings, pet.id, index++);
             if (pet.DisplayId != display.Id)
             {
                 pet.Position.X = pet.DisplayId == null
@@ -103,7 +106,7 @@ internal sealed class PetDesktop : IDisposable
         }
 
         int height = ContentHeight();
-        foreach (PetDisplay display in enabled)
+        foreach (PetDisplay display in _enabled)
         {
             PetOverlayWindow window = new PetOverlayWindow(this, display, height);
             _windows.Add(window);
@@ -137,7 +140,7 @@ internal sealed class PetDesktop : IDisposable
         int height = ContentHeight();
         foreach (PetOverlayWindow window in _windows)
             window.SetContentHeight(height);
-        RefreshVisibility();
+        UpdateVisibility();
     }
 
     /// <summary>
@@ -148,27 +151,40 @@ internal sealed class PetDesktop : IDisposable
         if (_disposed)
             return;
 
-        HashSet<PetDisplay> fullscreen = Settings.Default.HideFullscreen
-            ? Desktop.FullscreenDisplays(_windows.Select(window => window.Display).ToArray())
+        _fullscreen = Settings.Default.HideFullscreen
+            ? Desktop.FullscreenDisplays(_enabled)
             : null;
-        bool anyVisible = false;
+        UpdateVisibility();
+    }
+
+    private void UpdateVisibility()
+    {
+        bool render = false;
+        IReadOnlyList<Pet> pets = PetManager.GetActivePets();
         foreach (PetOverlayWindow window in _windows)
         {
-            bool visible = fullscreen?.Contains(window.Display) != true;
+            bool visible = _fullscreen?.Contains(window.Display) != true;
             window.SetVisible(visible);
-            if (!visible)
+            render |= visible && PetManager.BordersVisible;
+            for (int index = 0; index < pets.Count; index++)
             {
-                foreach (Pet pet in PetManager.GetActivePets())
-                {
-                    if (pet.DisplayId == window.Display.Id && pet.Flight != null)
-                        pet.InitializeMotion();
-                }
+                Pet pet = pets[index];
+                if (pet.DisplayId != window.Display.Id)
+                    continue;
+                if (!visible && pet.Flight != null)
+                    pet.InitializeMotion();
+                render |= visible;
             }
-            anyVisible |= visible;
         }
-        _render.IsEnabled = anyVisible && (PetManager.BordersVisible || PetManager.GetActivePets().Count > 0);
-        if (!_render.IsEnabled)
-            Render();
+        if (!render && _render.IsEnabled)
+        {
+            foreach (PetOverlayWindow window in _windows)
+            {
+                if (window.IsVisible)
+                    window.Render(_held);
+            }
+        }
+        _render.IsEnabled = render;
     }
 
     /// <summary>
@@ -257,16 +273,24 @@ internal sealed class PetDesktop : IDisposable
     /// </summary>
     private void Render()
     {
-        IntPtr menu = Desktop.StartMenuWindow();
-        foreach (PetOverlayWindow window in _windows)
+        long now = Environment.TickCount64;
+        if (now >= _nextTaskbarCheck && (Settings.Default.TopMost || PetManager.BordersVisible))
         {
-            if (window.IsVisible && window.Topmost)
-                window.AlignWithTaskbar(menu);
+            _nextTaskbarCheck = now + 200;
+            IntPtr menu = Desktop.StartMenuWindow();
+            foreach (PetOverlayWindow window in _windows)
+            {
+                if (window.IsVisible && window.Topmost)
+                    window.AlignWithTaskbar(menu);
+            }
         }
 
-        Point pointer = Desktop.GetPointer();
-        foreach (Pet pet in PetManager.GetActivePets())
+        bool avoid = Behavior.Interaction == "Avoid";
+        Point pointer = avoid ? Desktop.GetPointer() : default;
+        IReadOnlyList<Pet> pets = PetManager.GetActivePets();
+        for (int index = 0; index < pets.Count; index++)
         {
+            Pet pet = pets[index];
             PetOverlayWindow window = WindowFor(pet);
             if (pet == _held || !window.IsVisible)
                 continue;
@@ -278,7 +302,7 @@ internal sealed class PetDesktop : IDisposable
                 continue;
             }
 
-            Point? local = window.Display.Bounds.Contains(pointer)
+            Point? local = avoid && window.Display.Bounds.Contains(pointer)
                 ? new Point(pointer.X - window.Area.Left, pointer.Y - window.Floor)
                 : null;
             pet.Petcontroler.AdvanceMotion(local, window.LeftGrip, window.RightGrip, Behavior, _chooseExit);

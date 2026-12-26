@@ -14,6 +14,8 @@ public class Pet
     /// </summary>
     public Point Position;
 
+    private (int Width, int Height, float Requested, float Scale, Size Size) _lastFit;
+
     /// <summary>
     /// 宠物显示名称
     /// </summary>
@@ -96,6 +98,10 @@ public class Pet
     /// <param name="requestedScale">用户设置的缩放</param>
     internal void FitToDisplay(int width, int height, float requestedScale)
     {
+        if (_lastFit == (width, height, requestedScale, Scale, FrameSize))
+            return;
+
+        _lastFit = (width, height, requestedScale, Scale, FrameSize);
         DisplayScale = FittedScale(width, height, requestedScale);
         EdgeMargin = Math.Min(width / 2, (int)Math.Ceiling(FrameSize.Width * DisplayScale * Scale / 2));
         RightLimit = width - EdgeMargin;

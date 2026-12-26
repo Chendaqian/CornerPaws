@@ -1,6 +1,7 @@
 using CornerPaws.Properties;
 using CornerPaws.Views.Controls;
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -56,12 +57,12 @@ public partial class PetOverlayWindow : Window
     /// <summary>
     /// 左边界把手的横坐标
     /// </summary>
-    internal int LeftGrip => (int)Math.Round(PetManager.Min_X * Ratio);
+    internal int LeftGrip => (int)Math.Round(PetManager.MinX * Ratio);
 
     /// <summary>
     /// 右边界把手的横坐标
     /// </summary>
-    internal int RightGrip => (int)Math.Round(PetManager.Max_X * Ratio);
+    internal int RightGrip => (int)Math.Round(PetManager.MaxX * Ratio);
 
     [LibraryImport("user32.dll", EntryPoint = "GetWindowLongW")]
     private static partial int GetWindowLong(IntPtr window, int index);
@@ -303,7 +304,17 @@ public partial class PetOverlayWindow : Window
     /// <param name="held">正在被拖拽的宠物</param>
     internal void Render(Pet held)
     {
-        bool airborne = PetManager.GetActivePets().Exists(pet => pet.DisplayId == Display.Id && pet.Flight?.Airborne == true);
+        bool airborne = false;
+        IReadOnlyList<Pet> pets = PetManager.GetActivePets();
+        for (int index = 0; index < pets.Count; index++)
+        {
+            Pet pet = pets[index];
+            if (pet.DisplayId == Display.Id && pet.Flight?.Airborne == true)
+            {
+                airborne = true;
+                break;
+            }
+        }
         if (_airborne != airborne)
         {
             _airborne = airborne;
@@ -390,9 +401,9 @@ public partial class PetOverlayWindow : Window
         Cursor = _drag != 0 || _hover != 0 ? Cursors.SizeWE : Cursors.Arrow;
         int x = (int)Math.Round(point.X / Ratio);
         if (_drag == 1)
-            PetManager.Min_X = Math.Clamp(x, 5, PetManager.Max_X - 100);
+            PetManager.SetBounds(Math.Min(x, PetManager.MaxX - 100), PetManager.MaxX);
         else if (_drag == -1)
-            PetManager.Max_X = Math.Clamp(x, PetManager.Min_X + 100, Desktop.Width - 5);
+            PetManager.SetBounds(PetManager.MinX, x);
         else if (_pressed != null)
             MovePreview(Desktop.GetPointer());
     }

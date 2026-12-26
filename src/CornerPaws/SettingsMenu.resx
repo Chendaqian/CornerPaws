@@ -269,14 +269,20 @@
   <data name="Interaction" xml:space="preserve">
     <value>Interaction</value>
   </data>
-  <data name="InteractionHint" xml:space="preserve">
-    <value>Left-drag or throw, right-click to pet. Shy pets avoid the pointer. Watch only lets clicks pass through.</value>
+  <data name="FriendlyHint" xml:space="preserve">
+    <value>Stay calm; left-drag or throw, right-click to pet</value>
   </data>
   <data name="Avoid" xml:space="preserve">
     <value>Shy</value>
   </data>
+  <data name="AvoidHint" xml:space="preserve">
+    <value>Avoids pointer; left-drag or throw, right-click to pet</value>
+  </data>
   <data name="Observe" xml:space="preserve">
     <value>Watch only</value>
+  </data>
+  <data name="ObserveHint" xml:space="preserve">
+    <value>Clicks pass through</value>
   </data>
   <data name="Speed" xml:space="preserve">
     <value>Speed</value>
@@ -306,7 +312,7 @@
     <value>Pet collection</value>
   </data>
   <data name="CatalogHint" xml:space="preserve">
-    <value>Pick up to 12 pets. Double-click a selected pet to remove it.</value>
+    <value>Click to add, double-click to remove, right-click to favorite.</value>
   </data>
   <data name="FullSlots" xml:space="preserve">
     <value>Drag to replace a pet</value>
@@ -433,4 +439,10 @@
   <data name="EditorOK" xml:space="preserve"><value>OK</value></data>
   <data name="EditorTextLanguage" xml:space="preserve"><value>Language</value></data>
   <data name="EditorTranslationNameRequired" xml:space="preserve"><value>Add a name in each language with a description, or clear that description.</value></data>
+  <data name="FavoritesOnly" xml:space="preserve"><value>Favorites</value></data>
+  <data name="SelectedOnly" xml:space="preserve"><value>Selected</value></data>
+  <data name="AddFavorite" xml:space="preserve"><value>☆ Add to favorites</value></data>
+  <data name="RemoveFavorite" xml:space="preserve"><value>★ Remove from favorites</value></data>
+  <data name="NoPetsFound" xml:space="preserve"><value>No matching pets. Try changing your filters.</value></data>
+  <data name="SearchPets" xml:space="preserve"><value>Search by name</value></data>
 </root>

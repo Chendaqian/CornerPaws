@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -10,6 +11,11 @@ namespace CornerPaws.Views.Controls;
 /// </summary>
 public sealed class PetCanvas : FrameworkElement
 {
+    private readonly record struct DrawingFrame(BitmapSource Image, System.Drawing.Rectangle Area, bool Mirror);
+
+    private readonly DrawingFrame[] _frames = new DrawingFrame[Properties.Settings.PetLimit];
+    private int _count;
+    private bool _redraw;
     private readonly DrawingVisual _scene = new DrawingVisual();
     private readonly EffectManager _effects = new EffectManager();
     private static readonly ScaleTransform _mirror = new ScaleTransform(-1, 1);
@@ -45,6 +51,7 @@ public sealed class PetCanvas : FrameworkElement
     /// <param name="dpi">当前窗口的 DPI</param>
     internal void SetDpi(DpiScale dpi)
     {
+        _redraw = true;
         _pixels = new ScaleTransform(1 / dpi.DpiScaleX, 1 / dpi.DpiScaleY);
     }
 
@@ -57,17 +64,39 @@ public sealed class PetCanvas : FrameworkElement
     /// <param name="activeGrip">当前高亮的把手方向</param>
     internal void RenderFrame(PetOverlayWindow window, Pet held, int baseline, int activeGrip)
     {
-        using DrawingContext context = _scene.RenderOpen();
-        context.PushTransform(_pixels);
-        foreach (Pet pet in PetManager.GetActivePets())
+        int count = 0;
+        bool dynamicContent = PetManager.BordersVisible || _effects.Active.Count > 0;
+        bool changed = _redraw || dynamicContent;
+        _redraw = dynamicContent; // 把手或最后一个特效消失时清空旧画面
+        IReadOnlyList<Pet> pets = PetManager.GetActivePets();
+        for (int index = 0; index < pets.Count; index++)
         {
+            Pet pet = pets[index];
             if (pet == held || pet.DisplayId != window.Display.Id)
                 continue;
 
             BitmapSource image = pet.GetCurrentImage();
             pet.RefreshHitArea(image, baseline, pet.DisplayScale);
-            System.Drawing.Rectangle area = pet.Collider;
-            bool mirror = pet.Direction < 0;
+            DrawingFrame frame = new DrawingFrame(image, pet.Collider, pet.Direction < 0);
+            if (_frames[count] != frame)
+            {
+                changed = true;
+                _frames[count] = frame;
+            }
+            count++;
+        }
+
+        if (!changed && count == _count)
+            return;
+        if (count < _count)
+            Array.Clear(_frames, count, _count - count);
+        _count = count;
+
+        using DrawingContext context = _scene.RenderOpen();
+        context.PushTransform(_pixels);
+        for (int index = 0; index < count; index++)
+        {
+            (BitmapSource image, System.Drawing.Rectangle area, bool mirror) = _frames[index];
             if (mirror)
                 context.PushTransform(_mirror);
             context.DrawImage(image, new Rect(mirror ? -area.Right : area.Left, area.Top, area.Width, area.Height));

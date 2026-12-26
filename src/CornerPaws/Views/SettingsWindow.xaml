@@ -84,7 +84,12 @@
                 <Setter.Value>
                     <DataTemplate>
                         <StackPanel>
-                            <Image Source="{Binding Icon}" Width="46" Height="46" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                            <Grid>
+                                <Image Source="{Binding Icon}" Width="46" Height="46" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                <TextBlock Text="★" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                           Foreground="{DynamicResource TodayAccentBrush}" FontSize="13"
+                                           Visibility="{Binding Favorite, Converter={StaticResource EditorVisibility}}" />
+                            </Grid>
                             <TextBlock Text="{Binding Name}" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
                         </StackPanel>
                     </DataTemplate>
@@ -231,17 +236,47 @@
                                 </ItemsControl>
                             </StackPanel>
                             <StackPanel DockPanel.Dock="Top" Margin="0,0,16,0">
-                                <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource Catalog}" />
+                                <DockPanel Margin="0,0,0,4">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <CheckBox Content="{DynamicResource FavoritesOnly}" IsChecked="{Binding FavoritesOnly}"
+                                                  Foreground="{DynamicResource TextPrimaryBrush}" Margin="12,0,0,0" />
+                                        <CheckBox Content="{DynamicResource SelectedOnly}" IsChecked="{Binding SelectedOnly}"
+                                                  Foreground="{DynamicResource TextPrimaryBrush}" Margin="12,0,0,0" />
+                                    </StackPanel>
+                                    <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource Catalog}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                                    <Border CornerRadius="5" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                                            Background="{DynamicResource CardBackgroundBrush}" Padding="8,4">
+                                        <Grid>
+                                            <TextBox x:Name="CatalogSearch" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                                                     BorderThickness="0" Background="Transparent" Padding="0" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                     CaretBrush="{DynamicResource TextPrimaryBrush}" AutomationProperties.Name="{DynamicResource SearchPets}" />
+                                            <TextBlock Text="{DynamicResource SearchPets}" Foreground="{DynamicResource TextSecondaryBrush}" IsHitTestVisible="False">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Text, ElementName=CatalogSearch}" Value="">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+                                </DockPanel>
                                 <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource CatalogHint}" />
                             </StackPanel>
                             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <StackPanel Margin="0,0,16,12">
-                                    <ItemsControl x:Name="CatalogItems" ItemsSource="{Binding Catalog}" ItemsPanel="{StaticResource PetGrid}" Margin="0,8,-7,12">
+                                    <ItemsControl x:Name="CatalogItems" ItemsSource="{Binding VisibleCatalog}" ItemsPanel="{StaticResource PetGrid}" Margin="0,8,-7,12">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Button Style="{StaticResource PetTile}" Click="OnPick">
                                                     <Button.ContextMenu>
                                                         <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                                            <MenuItem Header="{Binding FavoriteAction}" Click="OnFavorite" />
+                                                            <Separator />
                                                             <MenuItem Header="{DynamicResource EditorEdit}" Click="OnEditPet"
                                                                       Visibility="{Binding Local, Converter={StaticResource EditorVisibility}}" />
                                                             <MenuItem Header="{DynamicResource EditorCopy}" Click="OnCopyPet" />
@@ -254,6 +289,18 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
+                                    <TextBlock Text="{DynamicResource NoPetsFound}" HorizontalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=CatalogItems}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </StackPanel>
                             </ScrollViewer>
                         </DockPanel>
@@ -281,16 +328,40 @@
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,12">
                                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
-                                            <ComboBox x:Name="InteractionBox" SelectedValue="{Binding Interaction, Mode=TwoWay}" Width="180" AutomationProperties.Name="{DynamicResource Interaction}">
-                                                <ComboBoxItem Tag="Friendly" Content="{DynamicResource Friendly}" />
-                                                <ComboBoxItem Tag="Avoid" Content="{DynamicResource Avoid}" />
-                                                <ComboBoxItem Tag="Observe" Content="{DynamicResource Observe}" />
+                                            <ComboBox x:Name="InteractionBox" SelectedValue="{Binding Interaction, Mode=TwoWay}" Width="180"
+                                                      Loaded="OnInteractionLoaded" AutomationProperties.Name="{DynamicResource Interaction}">
+                                                <ComboBox.ItemContainerStyle>
+                                                    <Style TargetType="ComboBoxItem" BasedOn="{StaticResource RoundedComboBoxItemStyle}">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="ComboBoxItem">
+                                                                    <Border x:Name="Chrome" Padding="{TemplateBinding Padding}" CornerRadius="4" Background="Transparent">
+                                                                        <TextBlock>
+                                                                            <Run Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" /><Run Text=" - " Foreground="{DynamicResource TextSecondaryBrush}" /><Run Text="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                                        </TextBlock>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsHighlighted" Value="True">
+                                                                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource HoverBrush}" />
+                                                                        </Trigger>
+                                                                        <Trigger Property="IsSelected" Value="True">
+                                                                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource SelectedBrush}" />
+                                                                        </Trigger>
+                                                                        <Trigger Property="IsEnabled" Value="False">
+                                                                            <Setter Property="Opacity" Value="0.4" />
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </ComboBox.ItemContainerStyle>
+                                                <ComboBoxItem Tag="Friendly" Content="{DynamicResource Friendly}" AutomationProperties.HelpText="{DynamicResource FriendlyHint}" />
+                                                <ComboBoxItem Tag="Avoid" Content="{DynamicResource Avoid}" AutomationProperties.HelpText="{DynamicResource AvoidHint}" />
+                                                <ComboBoxItem Tag="Observe" Content="{DynamicResource Observe}" AutomationProperties.HelpText="{DynamicResource ObserveHint}" />
                                             </ComboBox>
                                         </StackPanel>
-                                        <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource Interaction}" />
-                                            <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource InteractionHint}" />
-                                        </StackPanel>
+                                        <TextBlock Style="{StaticResource Heading}" Margin="0" VerticalAlignment="Center" Text="{DynamicResource Interaction}" />
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,4">
                                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
@@ -326,15 +397,6 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
-                                    <DockPanel Margin="0,0,0,12" IsEnabled="{Binding BoundaryEnabled}">
-                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
-                                            <ToggleButton Style="{StaticResource SwitchStyle}" IsChecked="{Binding Draft.ForceBoundary}" AutomationProperties.Name="{DynamicResource ForceBoundary}" />
-                                        </StackPanel>
-                                        <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource ForceBoundary}" />
-                                            <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource ForceBoundaryHint}" />
-                                        </StackPanel>
-                                    </DockPanel>
                                     <DockPanel Margin="0,0,0,12">
                                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
                                             <Button x:Name="Boundary" Content="{DynamicResource BoundaryEdit}" MinWidth="76" Click="OnBoundary" IsEnabled="{Binding BoundaryEnabled}" />
@@ -343,6 +405,15 @@
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource WalkingBoundary}" />
                                             <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource WalkingBoundaryHint}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <DockPanel Margin="0,0,0,12" IsEnabled="{Binding BoundaryEnabled}">
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
+                                            <ToggleButton Style="{StaticResource SwitchStyle}" IsChecked="{Binding Draft.ForceBoundary}" AutomationProperties.Name="{DynamicResource ForceBoundary}" />
+                                        </StackPanel>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource ForceBoundary}" />
+                                            <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource ForceBoundaryHint}" />
                                         </StackPanel>
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,12">

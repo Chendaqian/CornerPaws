@@ -24,7 +24,7 @@ public partial class PetEditorView : UserControl
 
     internal event Action<PetInfo> Saved;
 
-    private PetPackageService Packages => new PetPackageService(PetLoader.LocalFolder, PetManager.PetInfo);
+    private PetPackageService Packages => new PetPackageService(PetLoader.LocalFolder, App.Catalog);
 
     public PetEditorView()
     {
@@ -34,7 +34,7 @@ public partial class PetEditorView : UserControl
         {
             if (IsVisible)
             {
-                Picker.ItemsSource = PetManager.PetInfo.Values.OrderBy(pet => pet.Name).ToArray();
+                Picker.ItemsSource = App.Catalog.Values.OrderBy(pet => pet.Name).ToArray();
                 foreach (EditorAnimation animation in _draft.Animations)
                     animation.Translate();
             }
@@ -95,7 +95,7 @@ public partial class PetEditorView : UserControl
             or ArgumentException or FormatException or OverflowException or NotSupportedException or InvalidCastException
             or InvalidOperationException or System.Runtime.InteropServices.ExternalException or Newtonsoft.Json.JsonException or Win32Exception)
         {
-            Debug.WriteLine(error);
+            AppLog.Write(error);
             string detail = error is InvalidDataException ? error.Message : App.Text("EditorProblem") + Environment.NewLine + error.Message;
             Host.ShowPrompt("EditorTitle", detail, "EditorOK");
         }

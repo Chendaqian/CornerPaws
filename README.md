@@ -6,7 +6,7 @@
 [![WPF](https://img.shields.io/badge/UI-WPF-purple)](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/)
 [![Windows](https://img.shields.io/badge/Platform-Windows-0078d4)](https://www.microsoft.com/windows)
 [![GitHub Release](https://img.shields.io/github/v/release/Chendaqian/CornerPaws?label=Release)](https://github.com/Chendaqian/CornerPaws/releases/latest)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/Chendaqian/CornerPaws/release.yml?label=Build)](https://github.com/Chendaqian/CornerPaws/actions/workflows/release.yml)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/Chendaqian/CornerPaws/ci.yml?label=Build)](https://github.com/Chendaqian/CornerPaws/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.txt)
 [![GitHub Stars](https://img.shields.io/github/stars/Chendaqian/CornerPaws?style=flat)](https://github.com/Chendaqian/CornerPaws/stargazers)
 [![GitHub Downloads](https://img.shields.io/github/downloads/Chendaqian/CornerPaws/total?style=flat)](https://github.com/Chendaqian/CornerPaws/releases/latest)
@@ -22,14 +22,14 @@ CornerPaws is a Windows desktop companion. Up to 12 animated pets can roam along
 2. Extract the entire archive and run `CornerPaws.exe`.
 3. Left-click the notification area icon to open **Pets**, or right-click it for **Settings** and **Exit**. Check the hidden icons menu if needed.
 
-On first launch, six pets are ready to use. The initial profile uses Simplified Chinese, the light theme, and **Shy** mode, in which pets move away from the pointer. Pets stay on top and hide on any display running a full-screen app. Start with Windows is off by default.
+On first launch, four pets are ready to roam across adjacent displays. The initial profile uses Simplified Chinese, the light theme, and **Shy** mode, in which pets move away from the pointer. Pets stay on top and hide on any display running a full-screen app. Start with Windows is off by default.
 
 ## Settings
 
 ![宠物选择页，包含已选槽位和宠物图鉴](https://raw.githubusercontent.com/Chendaqian/CornerPaws/refs/heads/master/wiki/Images/settings-pets.png)
 
 - **General (常规)** changes the display language, theme, and startup behavior. Choose **English** here to switch from Simplified Chinese.
-- **Pets (宠物)** lets you add, remove, and preview pets. Drag selected pets between the two rows of six slots, or double-click a selected pet in the catalog to remove it.
+- **Pets (宠物)** lets you search by Chinese or English name, preview pets, and filter by favorites or selection. Right-click a pet to toggle its favorite status, then click **Apply** or **Save**. Drag selected pets between the two rows of six slots, or double-click a selected pet in the catalog to remove it.
 - **Editor (编辑器)** creates a pet from a name and an idle PNG or GIF. You can also copy a bundled pet, edit a local pet, and share pets as ZIP files. Right-click a local pet in the collection to delete it. After saving, pick the pet in the collection and click **Apply** to put it on your desktop.
 - **Behavior (行为)** sets speed and size (1× to 10×) for each pet, interaction mode, roaming boundaries, and pointer avoidance distance. Speed, size, and interaction changes take effect and save automatically. In interactive modes, left-drag to pick up or throw a pet and right-click to pet it. Pets follow the Windows scaling for each display.
 - **Displays (显示器)** lets you enable individual screens, pin pets to a screen, allow roaming between adjacent displays, and control full-screen hiding.

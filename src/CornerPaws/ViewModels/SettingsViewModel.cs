@@ -47,27 +47,8 @@ internal sealed class PetTile : ObservableObject
     public string Hint => Pet == null ? Name : $"{Name}\n{Pet.Desc}";
 
     private BitmapSource _preview;
-    private BitmapSource _icon;
-    private bool _iconLoaded;
 
-    /// <summary>
-    /// 卡片图标，优先使用悬浮预览帧
-    /// </summary>
-    public BitmapSource Icon
-    {
-        get
-        {
-            if (_preview != null)
-                return _preview;
-            if (Pet != null && !_iconLoaded)
-            {
-                _icon = PetLoader.LoadIcon(Pet);
-                _iconLoaded = true;
-            }
-
-            return _icon;
-        }
-    }
+    public BitmapSource Icon => _preview ?? (Pet == null ? null : PetLoader.LoadIcon(Pet));
 
     /// <summary>
     /// 更新悬浮预览帧
@@ -91,6 +72,15 @@ internal sealed class PetTile : ObservableObject
     /// 是否存在宠物
     /// </summary>
     public bool HasPet => Pet != null;
+
+    public bool Favorite => HasPet && _owner.Draft.Favorites.Contains(Pet.Id);
+    public string FavoriteAction => App.Text(Favorite ? "RemoveFavorite" : "AddFavorite");
+
+    internal void RefreshFavorite()
+    {
+        OnPropertyChanged(nameof(Favorite));
+        OnPropertyChanged(nameof(FavoriteAction));
+    }
 
     public bool Local => Pet?.WorkshopFolder != null &&
         string.Equals(Pet.WorkshopFolder, System.IO.Path.Combine(PetLoader.LocalFolder, Pet.Id.ToString()), StringComparison.OrdinalIgnoreCase);
@@ -209,6 +199,7 @@ internal sealed class PetTile : ObservableObject
     {
         OnPropertyChanged(nameof(Name));
         OnPropertyChanged(nameof(Hint));
+        OnPropertyChanged(nameof(FavoriteAction));
     }
 }
 
@@ -328,12 +319,71 @@ internal sealed class SettingsViewModel : ObservableObject
     /// </summary>
     public PetTile[] Catalog { get; private set; }
 
+    private string _search = string.Empty;
+    private bool _favoritesOnly;
+    private bool _selectedOnly;
+
+    public string Search
+    {
+        get => _search;
+        set
+        {
+            if (SetProperty(ref _search, value))
+                OnPropertyChanged(nameof(VisibleCatalog));
+        }
+    }
+
+    public bool FavoritesOnly
+    {
+        get => _favoritesOnly;
+        set
+        {
+            if (SetProperty(ref _favoritesOnly, value))
+                OnPropertyChanged(nameof(VisibleCatalog));
+        }
+    }
+
+    public bool SelectedOnly
+    {
+        get => _selectedOnly;
+        set
+        {
+            if (SetProperty(ref _selectedOnly, value))
+                OnPropertyChanged(nameof(VisibleCatalog));
+        }
+    }
+
+    public PetTile[] VisibleCatalog
+    {
+        get
+        {
+            string query = Search.Trim();
+            if (query.Length == 0 && !FavoritesOnly && !SelectedOnly)
+                return Catalog;
+
+            return Catalog.Where(tile => (!SelectedOnly || tile.Selected) && (!FavoritesOnly || tile.Favorite) &&
+                (query.Length == 0 || tile.Pet.I18Ns.Any(item =>
+                    item.Info.Name.Contains(query, StringComparison.OrdinalIgnoreCase)))).ToArray();
+        }
+    }
+
+    internal void ToggleFavorite(PetTile tile)
+    {
+        if (!Draft.Favorites.Add(tile.Pet.Id))
+            Draft.Favorites.Remove(tile.Pet.Id);
+        tile.RefreshFavorite();
+        Slots.FirstOrDefault(slot => slot.Pet == tile.Pet)?.RefreshFavorite();
+        if (FavoritesOnly)
+            OnPropertyChanged(nameof(VisibleCatalog));
+        Message = string.Empty;
+    }
+
     internal void RemoveFromCatalog(PetInfo pet)
     {
         Remove(pet);
         Draft.RemovePet(pet.Id);
         Catalog = Catalog.Where(tile => tile.Pet.Id != pet.Id).ToArray();
-        OnPropertyChanged(nameof(Catalog));
+        OnPropertyChanged(nameof(VisibleCatalog));
         Message = App.Text("EditorDeleted");
     }
 
@@ -351,7 +401,7 @@ internal sealed class SettingsViewModel : ObservableObject
                 Slots[slot] = new PetTile(pet, this);
         }
         RefreshSelection();
-        OnPropertyChanged(nameof(Catalog));
+        OnPropertyChanged(nameof(VisibleCatalog));
 
         return tile;
     }
@@ -381,10 +431,12 @@ internal sealed class SettingsViewModel : ObservableObject
     /// </summary>
     internal void Reset()
     {
-        Settings defaults = Settings.CreateDefaults(PetManager.PetInfo);
-        Load(defaults, PetLoader.RestoreSelectedPets(defaults.Pets, PetManager.PetInfo));
-        PetManager.Min_X = Math.Clamp(defaults.MinX, 5, Desktop.Width - 105);
-        PetManager.Max_X = Math.Clamp(defaults.MaxX, PetManager.Min_X + 100, Desktop.Width - 5);
+        Settings defaults = Settings.CreateDefaults(App.Catalog);
+        Load(defaults, PetLoader.RestoreSelectedPets(defaults.Pets, App.Catalog));
+        foreach (PetTile tile in Catalog)
+            tile.RefreshFavorite();
+        OnPropertyChanged(nameof(VisibleCatalog));
+        PetManager.SetBounds(defaults.MinX, defaults.MaxX);
     }
 
     /// <summary>
@@ -472,6 +524,8 @@ internal sealed class SettingsViewModel : ObservableObject
     {
         foreach (PetTile tile in Catalog)
             tile.Selected = Slots.Any(slot => slot.Pet == tile.Pet);
+        if (SelectedOnly)
+            OnPropertyChanged(nameof(VisibleCatalog));
         Message = string.Empty;
     }
 
@@ -481,8 +535,8 @@ internal sealed class SettingsViewModel : ObservableObject
     internal void Apply()
     {
         Settings preferences = Draft.Copy();
-        preferences.MinX = PetManager.Min_X;
-        preferences.MaxX = PetManager.Max_X;
+        preferences.MinX = PetManager.MinX;
+        preferences.MaxX = PetManager.MaxX;
         preferences.Pets = Slots.Select(slot => slot.Pet?.Id ?? -1).ToArray();
         using RegistryKey key = preferences.Startup == Settings.Default.Startup
             ? null

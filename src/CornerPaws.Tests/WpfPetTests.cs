@@ -6,10 +6,12 @@ using CornerPaws.ViewModels;
 using CornerPaws.Views;
 using System;
 using System.Collections;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Resources;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media.Imaging;
 using Xunit;
 using Rectangle = System.Drawing.Rectangle;
@@ -126,7 +128,7 @@ public sealed class WpfPetTests
     [Fact]
     public void FrozenFramesKeepAlphaAndLoopWithoutCloning()
     {
-        BitmapSource sheet = PictureTranslator.DecodeSpriteImage("2|1\n#123456 #t");
+        BitmapSource sheet = BitmapSource.Create(2, 1, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, new int[] { unchecked((int)0xff123456), 0 }, 8);
         Sprite sprite = new Sprite(sheet, 2, 1);
         int completed = 0;
         sprite.AnimationEnd += () => completed++;
@@ -155,7 +157,7 @@ public sealed class WpfPetTests
     [InlineData(1.25, 10)]
     public void ClickCoordinatesMatchScaledPet(double dpi, float scale)
     {
-        BitmapSource frame = PictureTranslator.DecodeSpriteImage("2|2\n#123456 #123456\n#123456 #123456");
+        BitmapSource frame = BitmapSource.Create(2, 2, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, new int[4], 8);
         Pet pet = new Pet { Position = new System.Drawing.Point(90, 0), Scale = 1 };
         pet.RefreshHitArea(frame, 100, scale);
         Point pointer = PetOverlayWindow.ToPixels(new Point(90 / dpi, 99 / dpi), new DpiScale(dpi, dpi));
@@ -214,13 +216,13 @@ public sealed class WpfPetTests
         model.Slots[0].Size = 4;
         model.Slots[0].Speed = 10;
         model.Interaction = "Friendly";
-        model.BoundaryEnabled = false;
+        model.BoundaryEnabled = true;
         Assert.Equal(4, live.ScaleFor(pet.Id));
         Assert.Equal(10, live.PetSpeeds[pet.Id]);
         Assert.Equal("Friendly", live.Interaction);
-        Assert.False(live.BoundaryEnabled);
-        model.BoundaryEnabled = true;
         Assert.True(live.BoundaryEnabled);
+        model.BoundaryEnabled = false;
+        Assert.False(live.BoundaryEnabled);
         Assert.Equal(originalOffset, live.Spaces);
         model.Slots[0].UseDefaultSize();
         Assert.Equal(7, live.ScaleFor(pet.Id));
@@ -232,7 +234,7 @@ public sealed class WpfPetTests
     [Fact]
     public void SmallestSizeKeepsTinySpritesVisibleAndClickable()
     {
-        BitmapSource frame = PictureTranslator.DecodeSpriteImage("1|1\n#123456");
+        BitmapSource frame = SinglePixel();
         Pet pet = new Pet { Position = new System.Drawing.Point(50, 0), Scale = 0.5f };
         Settings settings = new Settings { PetScale = 1 };
         pet.RefreshHitArea(frame, 100, settings.ScaleFor(1));
@@ -357,6 +359,11 @@ public sealed class WpfPetTests
         Assert.Equal(4.5f, model.Slots[3].Size);
     }
 
+    private static BitmapSource SinglePixel()
+    {
+        return BitmapSource.Create(1, 1, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, new int[] { -1 }, 4);
+    }
+
     /// <summary>
     /// 创建用于移动和交互测试的宠物实例
     /// </summary>
@@ -364,7 +371,7 @@ public sealed class WpfPetTests
     /// <returns>已初始化动作的宠物</returns>
     private static Pet CreateGhost(int x)
     {
-        BitmapSource frame = PictureTranslator.DecodeSpriteImage("1|1\n#123456");
+        BitmapSource frame = SinglePixel();
         Sprite sprite = new Sprite(frame, 1, 1);
         Pet ghost = new Pet(3414413443, "Spooks", sprite, sprite, sprite, sprite)
         {
@@ -515,13 +522,57 @@ public sealed class WpfPetTests
         Assert.Equal(160, ghost.EdgeMargin);
     }
 
+    [Fact]
+    public void CatalogCombinesTranslatedSearchFavoritesAndSelection()
+    {
+        PetInfo cat = new PetInfo
+        {
+            Id = 901,
+            I18Ns = [new I18n { Name = "en-US", Info = new Info { Name = "Ginger" } },
+                new I18n { Name = "zh-CN", Info = new Info { Name = "橘猫" } }]
+        };
+        PetInfo dog = new PetInfo { Id = 902, I18Ns = [new I18n { Name = "en-US", Info = new Info { Name = "Dog" } }] };
+        SettingsViewModel model = new SettingsViewModel([cat, dog], [dog, null]);
+        model.ToggleFavorite(model.Catalog[0]);
+        model.Search = " GINGER ";
+        Assert.Same(cat, Assert.Single(model.VisibleCatalog).Pet);
+        model.Search = "橘";
+        model.FavoritesOnly = true;
+        Assert.Same(cat, Assert.Single(model.VisibleCatalog).Pet);
+        model.SelectedOnly = true;
+        Assert.Empty(model.VisibleCatalog);
+        model.Select(cat);
+        Assert.Same(cat, Assert.Single(model.VisibleCatalog).Pet);
+        model.ToggleFavorite(model.Catalog[0]);
+        Assert.Empty(model.VisibleCatalog);
+        Assert.Equal(2, model.Catalog.Length);
+    }
+
+    [Fact]
+    public void StaticPettingReturnsToIdleAfterHalfASecond()
+    {
+        BitmapSource frame = SinglePixel();
+        Sprite idle = new Sprite(frame, 1, 0);
+        Pet pet = new Pet(1, "Test", idle, idle, idle, new Sprite(frame, 1, 0));
+        Settings settings = new Settings();
+        pet.InitializeMotion();
+        pet.Petcontroler.OnPetClicked();
+        for (int index = 0; index < Settings.FramesPerSecond / 2; index++)
+        {
+            pet.Petcontroler.AdvanceMotion(null, 250, 1250, settings);
+            Assert.Equal(PetStates.pet, pet.Petcontroler.state);
+            pet.GetCurrentImage();
+        }
+        Assert.Equal(PetStates.idle, pet.Petcontroler.state);
+    }
+
     /// <summary>
     /// 抚摸动画结束一次后回到待机状态
     /// </summary>
     [Fact]
     public void PettingEndsOnceAndReturnsToIdle()
     {
-        BitmapSource frame = PictureTranslator.DecodeSpriteImage("1|1\n#123456");
+        BitmapSource frame = SinglePixel();
         Sprite idle = new Sprite(frame, 1, 1);
         Pet pet = new Pet(1, "Test", idle, idle, idle, new Sprite(frame, 1, 1));
         pet.InitializeMotion();
@@ -530,5 +581,38 @@ public sealed class WpfPetTests
         Assert.Equal(PetStates.pet, pet.Petcontroler.state);
         pet.GetCurrentImage();
         Assert.Equal(PetStates.idle, pet.Petcontroler.state);
+    }
+
+    /// <summary>
+    /// 交互模式下拉列表按右边缘对齐，并在下方空间不足时向上展开
+    /// </summary>
+    [Fact]
+    public void InteractionPopupAlignsWithRightEdgeOfComboBox()
+    {
+        CustomPopupPlacement[] placements = SettingsWindow.AlignInteractionPopup(
+            new Size(320, 96),
+            new Size(180, 32),
+            new Point(0, 0));
+
+        Assert.Equal(2, placements.Length);
+        Assert.Equal(new Point(-140, 32), placements[0].Point);
+        Assert.Equal(new Point(-140, -96), placements[1].Point);
+    }
+
+    /// <summary>
+    /// 中英文资源均包含交互模式的名称和下拉说明
+    /// </summary>
+    /// <param name="cultureName">语言代码</param>
+    [Theory]
+    [InlineData("en-US")]
+    [InlineData("zh-CN")]
+    public void InteractionModesProvideLocalizedLabelsAndDescriptions(string cultureName)
+    {
+        ResourceManager manager = new ResourceManager("CornerPaws.SettingsMenu", typeof(App).Assembly);
+        CultureInfo culture = CultureInfo.GetCultureInfo(cultureName);
+        string[] keys = ["Friendly", "FriendlyHint", "Avoid", "AvoidHint", "Observe", "ObserveHint"];
+
+        foreach (string key in keys)
+            Assert.False(string.IsNullOrWhiteSpace(manager.GetString(key, culture)), key);
     }
 }

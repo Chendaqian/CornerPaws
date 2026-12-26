@@ -42,12 +42,23 @@ namespace CornerPaws.Tests
 
             Assert.True(catalog.TryGetValue(1, out PetInfo pet));
             Assert.Equal(1L, pet.Id);
+            Assert.Null(pet.CachedIcon);
             Assert.NotNull(pet.Icon);
+            Assert.Same(pet.Icon, PetLoader.LoadIcon(pet));
             Assert.NotNull(pet.IdleSpriteSheet);
             Assert.NotNull(pet.WalkSpriteSheet);
             Assert.NotNull(pet.RunSpriteSheet);
             Assert.NotNull(pet.PetSpriteSheet);
             Assert.NotNull(pet.MenuSpriteSheet);
+            foreach (PetInfo entry in catalog.Values.Where(item => item.WorkshopFolder == null))
+            {
+                Assert.NotNull(entry.Icon);
+                Assert.NotNull(entry.IdleSpriteSheet);
+                Assert.NotNull(entry.WalkSpriteSheet);
+                Assert.NotNull(entry.RunSpriteSheet);
+                Assert.NotNull(entry.PetSpriteSheet);
+                Assert.NotNull(entry.MenuSpriteSheet);
+            }
         }
 
         /// <summary>
@@ -75,6 +86,7 @@ namespace CornerPaws.Tests
                 }
                 Assert.Null(pet.Icon);
                 BitmapSource icon = PetLoader.LoadIcon(pet);
+                Assert.Same(icon, PetLoader.LoadIcon(pet));
                 Assert.True(icon.IsFrozen);
                 Assert.Equal(48, icon.PixelWidth);
                 Assert.True(pet.IdleLength > 0 && pet.WalkLength > 0 && pet.RunLength > 0 && pet.PetLength > 0);
@@ -94,6 +106,33 @@ namespace CornerPaws.Tests
             }
         }
 
+        [Fact]
+        public void EveryBundledSheetDecodesWithItsDeclaredFrameCount()
+        {
+            foreach (string folder in Directory.GetDirectories(PetLoader.BundledFolder))
+            {
+                long id = long.Parse(Path.GetFileName(folder));
+                PetInfo pet = PetLoader.LoadPetFolder(folder, id, null);
+                Assert.True(pet != null, folder);
+                foreach (string file in Directory.GetFiles(folder, "*.png"))
+                {
+                    string action = Path.GetFileNameWithoutExtension(file);
+                    int frames = action switch
+                    {
+                        "icon" => pet.WorkshopIconLength,
+                        "idle" => pet.IdleLength,
+                        "walk" => pet.WalkLength,
+                        "run" => pet.RunLength,
+                        "pet" => pet.PetLength,
+                        "drag" => pet.DragAnimation.Length,
+                        "fall" => pet.FallAnimation.Length,
+                        _ => 0
+                    };
+                    Assert.True(frames > 0 && PetLoader.TryLoadSheet(folder, action, frames) != null, file);
+                }
+            }
+        }
+
         private static void AssertAnimation(Sprite sprite, int length)
         {
             CroppedBitmap frame = Assert.IsType<CroppedBitmap>(sprite.AdvanceFrame());
@@ -102,36 +141,42 @@ namespace CornerPaws.Tests
         }
 
         /// <summary>
-        /// 没有外部素材时默认选择六只随包宠物，并带上速度和大小
+        /// 没有外部素材时默认选择四只随包宠物，并带上速度和大小
         /// </summary>
         [Fact]
-        public void ReleaseSelectsTheSixPreferredPetsWithNoExternalAssets()
+        public void ReleaseSelectsTheFourPreferredPetsWithNoExternalAssets()
         {
             Dictionary<long, PetInfo> catalog = PetLoader.LoadPetCatalog();
             Assert.Equal(125, catalog.Count);
             Settings defaults = Settings.CreateDefaults(catalog);
-            long[] preferred = [1000000001800L, 10, 3415082229L, 1000000000300L, 3416551360L, 1000000002119L];
-            Assert.Equal(preferred, defaults.Pets[..6]);
+            long[] preferred = [1000000001800L, 10, 1000000002115L, 3414166175L];
+            Assert.Equal(preferred, defaults.Pets[..4]);
             Assert.Equal(12, defaults.Pets.Length);
-            Assert.All(defaults.Pets[6..], id => Assert.Equal(-1, id));
-            foreach (PetInfo pet in PetLoader.RestoreSelectedPets(defaults.Pets, catalog)[..6])
+            Assert.All(defaults.Pets[4..], id => Assert.Equal(-1, id));
+            foreach (PetInfo pet in PetLoader.RestoreSelectedPets(defaults.Pets, catalog)[..4])
             {
                 Assert.NotNull(pet);
                 Assert.NotNull(PetLoader.CreatePet(pet).GetCurrentImage());
             }
 
-            foreach (long id in new long[] { preferred[0], preferred[2], preferred[4], preferred[5] })
+            foreach (long id in new long[] { preferred[0], preferred[2], preferred[3] })
                 catalog.Remove(id);
             Settings fallback = Settings.CreateDefaults(catalog);
-            Assert.Equal(new long[] { 1000000000401L, 10, 1000000001400L, 1000000000300L, 1000000000801L, 1000000000302L }, fallback.Pets[..6]);
+            Assert.Equal(new long[] { 1000000000401L, 10, 1000000000302L, 1000000000301L }, fallback.Pets[..4]);
 
-            int[] speeds = [10, 3, 1, 4, 3, 6];
-            float[] sizes = [1.6f, 1.6f, 2.4f, 2.5f, 1f, 2.5f];
+            Assert.False(defaults.PetSpeeds.ContainsKey(preferred[0]));
+            Assert.False(fallback.PetSpeeds.ContainsKey(fallback.Pets[0]));
+            int[] speeds = [3, 5, 4];
+            for (int index = 0; index < speeds.Length; index++)
+            {
+                Assert.Equal(speeds[index], defaults.PetSpeeds[preferred[index + 1]]);
+                Assert.Equal(speeds[index], fallback.PetSpeeds[fallback.Pets[index + 1]]);
+            }
+
+            float[] sizes = [1.6f, 2.5f, 2.5f, 1.8f];
             for (int index = 0; index < preferred.Length; index++)
             {
-                Assert.Equal(speeds[index], defaults.PetSpeeds[preferred[index]]);
                 Assert.Equal(sizes[index], defaults.ScaleFor(preferred[index]));
-                Assert.Equal(speeds[index], fallback.PetSpeeds[fallback.Pets[index]]);
                 Assert.Equal(sizes[index], fallback.ScaleFor(fallback.Pets[index]));
             }
         }

@@ -11,6 +11,7 @@ public sealed class Sprite
 {
     private readonly BitmapSource[] _frames;
     private readonly float _speed;
+    private int _holdFrames;
     private float _index;
 
     /// <summary>
@@ -58,12 +59,21 @@ public sealed class Sprite
     /// </summary>
     internal void Reset() => _index = 0;
 
+    internal void StartPetting()
+    {
+        Reset();
+        if (_speed == 0)
+            _holdFrames = Properties.Settings.FramesPerSecond / 2;
+    }
+
     /// <summary>
     /// 推进动画并返回当前帧，播放完一轮时回到开头
     /// </summary>
     /// <returns>当前帧图像</returns>
     public BitmapSource AdvanceFrame()
     {
+        if (_holdFrames > 0 && --_holdFrames == 0)
+            AnimationEnd?.Invoke();
         _index += _speed;
         if (_index >= _frames.Length)
         {

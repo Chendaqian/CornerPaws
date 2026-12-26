@@ -44,12 +44,6 @@ public class PetInfo
     public float Scale;
 
     /// <summary>
-    /// 待机动作的文本位图，仅内置目录使用
-    /// </summary>
-    [JsonProperty("idleSpriteText")]
-    public string IdleSpriteText;
-
-    /// <summary>
     /// 待机动作的帧数
     /// </summary>
     [JsonProperty("idleLength")]
@@ -60,12 +54,6 @@ public class PetInfo
     /// </summary>
     [JsonProperty("idleSpeed")]
     public float IdleSpeed = 0.2f;
-
-    /// <summary>
-    /// 行走动作的文本位图，仅内置目录使用
-    /// </summary>
-    [JsonProperty("walkSpriteText")]
-    public string WalkSpriteText;
 
     /// <summary>
     /// 行走动作的帧数
@@ -80,12 +68,6 @@ public class PetInfo
     public float WalkSpeed = 0.2f;
 
     /// <summary>
-    /// 奔跑动作的文本位图，仅内置目录使用
-    /// </summary>
-    [JsonProperty("runSpriteText")]
-    public string RunSpriteText;
-
-    /// <summary>
     /// 奔跑动作的帧数
     /// </summary>
     [JsonProperty("runLength")]
@@ -97,53 +79,21 @@ public class PetInfo
     [JsonProperty("runSpeed")]
     public float RunSpeed = 0.2f;
 
-    /// <summary>
-    /// 行走动作的精灵表，加载目录后解码填充
-    /// </summary>
-    [NonSerialized]
-    public BitmapSource WalkSpriteSheet;
+    internal BitmapSource CachedIcon { get; set; }
 
-    /// <summary>
-    /// 抚摸动作的精灵表，加载目录后解码填充
-    /// </summary>
-    [NonSerialized]
-    public BitmapSource PetSpriteSheet;
+    internal BitmapSource Icon => WorkshopFolder == null ? PetLoader.LoadIcon(this) : null;
+    internal BitmapSource IdleSpriteSheet => Embedded("idle");
+    internal BitmapSource WalkSpriteSheet => Embedded("walk");
+    internal BitmapSource RunSpriteSheet => Embedded("run");
+    internal BitmapSource PetSpriteSheet => Embedded("pet");
+    internal BitmapSource MenuSpriteSheet => Embedded("menu");
 
-    /// <summary>
-    /// 选择列表预览用的精灵表，加载目录后解码填充
-    /// </summary>
-    [NonSerialized]
-    public BitmapSource MenuSpriteSheet;
-
-    /// <summary>
-    /// 奔跑动作的精灵表，加载目录后解码填充
-    /// </summary>
-    [NonSerialized]
-    public BitmapSource RunSpriteSheet;
-
-    /// <summary>
-    /// 宠物图标，取自动作素材的首帧
-    /// </summary>
-    [NonSerialized]
-    public BitmapSource Icon;
-
-    /// <summary>
-    /// 待机动作的精灵表，加载目录后解码填充
-    /// </summary>
-    [NonSerialized]
-    public BitmapSource IdleSpriteSheet;
-
-    /// <summary>
-    /// 图标的文本位图，仅内置目录使用
-    /// </summary>
-    [JsonProperty("iconSpriteText")]
-    public string IconSpriteText;
-
-    /// <summary>
-    /// 抚摸动作的文本位图，仅内置目录使用
-    /// </summary>
-    [JsonProperty("petSpriteText")]
-    public string PetSpriteText;
+    internal BitmapSource Embedded(string action)
+    {
+        return WorkshopFolder == null
+            ? PictureTranslator.LoadEmbedded(Id, action)
+            : null;
+    }
 
     /// <summary>
     /// 抚摸动作的帧数
@@ -156,12 +106,6 @@ public class PetInfo
     /// </summary>
     [JsonProperty("petSpeed")]
     public float PetSpeed = 0.2f;
-
-    /// <summary>
-    /// 选择列表预览的文本位图，仅内置目录使用
-    /// </summary>
-    [JsonProperty("menuSpriteText")]
-    public string MenuSpriteText;
 
     /// <summary>
     /// 选择列表预览的帧数

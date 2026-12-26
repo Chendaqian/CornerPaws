@@ -66,14 +66,15 @@ namespace CornerPaws.Tests
             Assert.Equal("Light", first.Theme);
             Assert.Equal("Avoid", first.Interaction);
             Assert.False(first.ForceBoundary);
-            Assert.True(first.BoundaryEnabled);
-            Assert.Equal("Selected", first.DisplayMode);
+            Assert.False(first.BoundaryEnabled);
+            Assert.Equal("Roam", first.DisplayMode);
             Assert.Empty(first.DisabledDisplays);
             Assert.Empty(first.PetDisplays);
             Assert.True(first.TopMost);
             Assert.True(first.HideFullscreen);
             Assert.False(first.Startup);
-            Assert.Equal(3, first.Spaces);
+            Assert.False(first.AlignToTaskbarTop);
+            Assert.Equal(0, first.Spaces);
             Assert.Equal(150, first.AvoidZone);
             Assert.Equal(3f, first.PetScale);
             Assert.Equal(5, first.MinX);
@@ -304,6 +305,71 @@ namespace CornerPaws.Tests
             Assert.Equal(1, loaded.PetScales[2]);
             Assert.False(loaded.PetScales.ContainsKey(3));
             Assert.Equal(3, loaded.ScaleFor(4));
+        }
+
+        [Fact]
+        public void FavoritesSurviveReloadWithoutSharingDraftOrDeletedPets()
+        {
+            string path = Path.Combine(_root, "settings.json");
+            Settings settings = new Settings();
+            settings.Favorites.Add(1000000002115L);
+            Settings draft = settings.Copy();
+            draft.RemovePet(1000000002115L);
+            Assert.Empty(draft.Favorites);
+            settings.Write(path);
+            Assert.Equal(1000000002115L, Assert.Single(Settings.Load(path, _root).Favorites));
+        }
+
+        [Fact]
+        public void AppearanceAndFavoritesKeepWindowsButChangingDisplayOrSelectionRepositions()
+        {
+            Settings original = Settings.CreateDefaults();
+            Settings draft = original.Copy();
+            draft.Language = "en-US";
+            draft.Theme = "Dark";
+            draft.Favorites.Add(10);
+            Assert.False(draft.RequiresReposition(original));
+            draft.PetDisplays[10] = "other";
+            Assert.True(draft.RequiresReposition(original));
+            draft.PetDisplays.Clear();
+            draft.Pets[0] = 0;
+            Assert.True(draft.RequiresReposition(original));
+        }
+
+        [Fact]
+        public void LockedPrimaryStillUsesBackupAndDoesNotOverwriteItOnRetry()
+        {
+            string path = Path.Combine(_root, "settings.json");
+            Settings settings = new Settings { Theme = "Dark" };
+            settings.Write(path);
+            settings.Write(path);
+            File.WriteAllText(path, "{", Encoding.UTF8);
+            using (FileStream locked = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                settings = Settings.Load(path, _root);
+                Assert.Equal("Dark", settings.Theme);
+                Assert.Equal("{", File.ReadAllText(path, Encoding.UTF8));
+            }
+            settings.Copy().Write(path);
+            Assert.Equal("Dark", Settings.Load(path + ".bak", _root).Theme);
+        }
+
+        [Fact]
+        public void RecoveryRepairsPrimaryAndPreservesLastGoodBackup()
+        {
+            string path = Path.Combine(_root, "settings.json");
+            Settings settings = new Settings { Theme = "Dark" };
+            settings.Write(path);
+            settings.Write(path);
+            File.WriteAllText(path, "{", Encoding.UTF8);
+
+            Settings restored = Settings.Load(path, _root);
+            Assert.Equal("Dark", restored.Theme);
+            Assert.Equal(File.ReadAllText(path + ".bak", Encoding.UTF8), File.ReadAllText(path, Encoding.UTF8));
+            restored.Theme = "Light";
+            restored.Write(path);
+            File.WriteAllText(path, "{", Encoding.UTF8);
+            Assert.Equal("Dark", Settings.Load(path, _root).Theme);
         }
 
         /// <summary>

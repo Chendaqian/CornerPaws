@@ -4,6 +4,7 @@ using Hardcodet.Wpf.TaskbarNotification;
 using Microsoft.Win32;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Resources;
@@ -43,6 +44,8 @@ internal static class Program
 public partial class App : Application
 {
     private static readonly ResourceManager _strings = new ResourceManager("CornerPaws.SettingsMenu", typeof(App).Assembly);
+    internal static Dictionary<long, PetInfo> Catalog { get; private set; }
+
     private TaskbarIcon _tray;
     private SettingsWindow _settings;
     private PetDesktop _overlay;
@@ -60,13 +63,14 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        PetManager.LoadCatalog();
+        Catalog = PetLoader.LoadPetCatalog(PetLoader.LocalFolder);
         try
         {
-            Settings.Initialize(PetManager.PetInfo);
+            Settings.Initialize(Catalog);
         }
         catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
         {
+            AppLog.Write(error);
             MessageBox.Show(Text("LoadFailed") + Environment.NewLine + error.Message,
                 Settings.AppName, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
@@ -76,7 +80,7 @@ public partial class App : Application
         SetTheme(preferences.Theme);
         SystemEvents.UserPreferenceChanged += OnPreferencesChanged;
         PetManager.Configure(preferences);
-        PetManager.RestoreSelection();
+        PetManager.ApplySelection(PetLoader.RestoreSelectedPets(preferences.Pets, Catalog));
 
         _tray = (TaskbarIcon)FindResource("TrayIcon");
         _tray.TrayLeftMouseDown += (sender, args) => ShowSettings(true);

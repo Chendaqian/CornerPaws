@@ -103,6 +103,8 @@ internal sealed class Settings
     /// </summary>
     public Dictionary<long, int> PetSpeeds { get; set; } = new Dictionary<long, int>(PetLimit);
 
+    public HashSet<long> Favorites { get; set; } = new HashSet<long>();
+
     /// <summary>
     /// 是否让宠物贴齐各显示器的工作区底边
     /// </summary>
@@ -169,9 +171,8 @@ internal sealed class Settings
     internal static Settings CreateDefaults(IReadOnlyDictionary<long, PetInfo> catalog = null)
     {
         long rabbit = Available(1000000001800L, 1000000000401L); // 白兔子、白狐
-        long hedgehog = Available(3415082229L, 1000000001400L); // 斯派克、蜗牛
-        long redPanda = Available(3416551360L, 1000000000801L); // 格雷格、棕熊猫
-        long calico = Available(1000000002119L, 1000000000302L); // 三花猫、棕小狗
+        long gingerCat = Available(1000000002115L, 1000000000302L); // 橘白猫、棕小狗
+        long husky = Available(3414166175L, 1000000000301L); // 阿吉、黑小狗
 
         return new Settings
         {
@@ -182,15 +183,39 @@ internal sealed class Settings
             HideFullscreen = true,
             Interaction = "Avoid",
             ForceBoundary = false,
-            DisplayMode = "Selected",
-            Spaces = 3,
+            BoundaryEnabled = false,
+            DisplayMode = "Roam",
+            AlignToTaskbarTop = false,
+            Spaces = 0,
             AvoidZone = 150,
             PetScale = 3,
             MinX = 5,
             MaxX = 1631,
-            Pets = CreateSlots(rabbit, 10, hedgehog, 1000000000300L, redPanda, calico),
-            PetSpeeds = { [10] = 3, [2] = 3, [redPanda] = 3, [rabbit] = 10, [hedgehog] = 1, [1000000000300L] = 4, [calico] = 6 },
-            PetScales = { [redPanda] = 1, [rabbit] = 1.6f, [10] = 1.6f, [hedgehog] = 2.4f, [1000000000300L] = 2.5f, [calico] = 2.5f }
+            Pets = CreateSlots(rabbit, 10, gingerCat, husky),
+            PetSpeeds =
+            {
+                [10] = 3,
+                [2] = 3,
+                [3416551360L] = 5,
+                [3415082229L] = 1,
+                [1000000000300L] = 4,
+                [1000000002119L] = 6,
+                [3414371515L] = 4,
+                [gingerCat] = 5,
+                [husky] = 4
+            },
+            PetScales =
+            {
+                [3416551360L] = 1f,
+                [10] = 2.5f,
+                [3415082229L] = 2.6f,
+                [1000000000300L] = 2.8f,
+                [1000000002119L] = 3f,
+                [rabbit] = 1.6f,
+                [3414371515L] = 2f,
+                [husky] = 1.8f,
+                [gingerCat] = 2.5f
+            }
         };
 
         long Available(long preferred, long bundled)
@@ -218,7 +243,13 @@ internal sealed class Settings
     /// <returns>加载后的设置</returns>
     internal static Settings Load(string path, string legacyFolder, IReadOnlyDictionary<long, PetInfo> catalog = null)
     {
-        Settings settings = ReadJson(path) ?? ReadJson(path + ".bak");
+        Settings settings = ReadJson(path);
+        bool recovered = false;
+        if (settings == null)
+        {
+            settings = ReadJson(path + ".bak");
+            recovered = settings != null;
+        }
         if (settings == null && !File.Exists(path))
             settings = ReadLegacy(legacyFolder);
 
@@ -234,6 +265,7 @@ internal sealed class Settings
             settings.DisplayMode = "Primary";
         settings.DisabledDisplays ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         settings.PetDisplays ??= new Dictionary<long, string>(PetLimit);
+        settings.Favorites ??= new HashSet<long>();
         settings.PetSpeeds = settings.PetSpeeds?
             .Where(pair => pair.Value is >= 1 and <= 10)
             .ToDictionary(pair => pair.Key, pair => pair.Value) ?? new Dictionary<long, int>(PetLimit);
@@ -249,7 +281,19 @@ internal sealed class Settings
         else if (settings.Pets.Length != PetLimit)
             settings.Pets = CreateSlots(settings.Pets);
 
-        if (!File.Exists(path))
+        if (recovered)
+        {
+            settings._preserveBackup = true;
+            try
+            {
+                settings.Write(path);
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                AppLog.Write(error);
+            }
+        }
+        else if (!File.Exists(path))
             settings.Write(path);
 
         return settings;
@@ -271,8 +315,11 @@ internal sealed class Settings
 
             return values == null ? null : ReadValues(values);
         }
-        catch (JsonException)
+        catch (JsonException error)
         {
+            if (path == FilePath)
+                AppLog.Write(error);
+
             return null;
         }
     }
@@ -368,6 +415,15 @@ internal sealed class Settings
         return PetScales.TryGetValue(id, out float scale) ? scale : PetScale;
     }
 
+    internal bool RequiresReposition(Settings previous)
+    {
+        return TopMost != previous.TopMost || Spaces != previous.Spaces ||
+            AlignToTaskbarTop != previous.AlignToTaskbarTop || DisplayMode != previous.DisplayMode ||
+            !Pets.SequenceEqual(previous.Pets) || !DisabledDisplays.SetEquals(previous.DisabledDisplays) ||
+            PetDisplays.Count != previous.PetDisplays.Count ||
+            PetDisplays.Any(pair => !previous.PetDisplays.TryGetValue(pair.Key, out string id) || pair.Value != id);
+    }
+
     internal void RemovePet(long id)
     {
         for (int index = 0; index < Pets.Length; index++)
@@ -375,6 +431,7 @@ internal sealed class Settings
             if (Pets[index] == id)
                 Pets[index] = -1;
         }
+        Favorites.Remove(id);
         PetSpeeds.Remove(id);
         PetScales.Remove(id);
         PetDisplays.Remove(id);
@@ -391,6 +448,7 @@ internal sealed class Settings
         copy.PetDisplays = new Dictionary<long, string>(PetDisplays);
         copy.PetSpeeds = new Dictionary<long, int>(PetSpeeds);
         copy.PetScales = new Dictionary<long, float>(PetScales);
+        copy.Favorites = new HashSet<long>(Favorites);
         copy.Pets = (long[])Pets.Clone();
 
         return copy;
@@ -405,6 +463,8 @@ internal sealed class Settings
         Default = this;
     }
 
+    private bool _preserveBackup;
+
     /// <summary>
     /// 原子写入设置文件，已有文件时保留 .bak 备份
     /// </summary>
@@ -417,9 +477,10 @@ internal sealed class Settings
         {
             File.WriteAllText(temp, JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented), new UTF8Encoding(false));
             if (File.Exists(path))
-                File.Replace(temp, path, path + ".bak");
+                File.Replace(temp, path, _preserveBackup ? null : path + ".bak");
             else
                 File.Move(temp, path);
+            _preserveBackup = false;
         }
         finally
         {

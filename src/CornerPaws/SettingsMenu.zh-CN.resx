@@ -267,14 +267,20 @@
   <data name="Interaction" xml:space="preserve">
     <value>交互模式</value>
   </data>
-  <data name="InteractionHint" xml:space="preserve">
-    <value>左键拖动或甩出，右键抚摸。躲避模式下宠物会避开鼠标，观赏模式可穿透。</value>
+  <data name="FriendlyHint" xml:space="preserve">
+    <value>不避开鼠标，左键拖动或甩出，右键抚摸</value>
   </data>
   <data name="Avoid" xml:space="preserve">
     <value>躲避模式</value>
   </data>
+  <data name="AvoidHint" xml:space="preserve">
+    <value>靠近时避开鼠标，左键拖动或甩出，右键抚摸</value>
+  </data>
   <data name="Observe" xml:space="preserve">
     <value>观赏模式</value>
+  </data>
+  <data name="ObserveHint" xml:space="preserve">
+    <value>鼠标穿透，不响应点击与拖动</value>
   </data>
   <data name="Speed" xml:space="preserve">
     <value>速度</value>
@@ -304,7 +310,7 @@
     <value>宠物图鉴</value>
   </data>
   <data name="CatalogHint" xml:space="preserve">
-    <value>单击添加，双击已选宠物可移除。最多 12 只。</value>
+    <value>单击添加，双击已选宠物可移除，右键可收藏。</value>
   </data>
   <data name="FullSlots" xml:space="preserve">
     <value>已选满，拖动可替换</value>
@@ -431,4 +437,10 @@
   <data name="EditorOK" xml:space="preserve"><value>知道了</value></data>
   <data name="EditorTextLanguage" xml:space="preserve"><value>文案语言</value></data>
   <data name="EditorTranslationNameRequired" xml:space="preserve"><value>请为填写了描述的语言补上名称，或清空该描述。</value></data>
+  <data name="FavoritesOnly" xml:space="preserve"><value>仅收藏</value></data>
+  <data name="SelectedOnly" xml:space="preserve"><value>仅已选</value></data>
+  <data name="AddFavorite" xml:space="preserve"><value>☆ 添加收藏</value></data>
+  <data name="RemoveFavorite" xml:space="preserve"><value>★ 取消收藏</value></data>
+  <data name="NoPetsFound" xml:space="preserve"><value>没有匹配的宠物，请调整搜索词或筛选条件。</value></data>
+  <data name="SearchPets" xml:space="preserve"><value>搜索宠物名称</value></data>
 </root>
